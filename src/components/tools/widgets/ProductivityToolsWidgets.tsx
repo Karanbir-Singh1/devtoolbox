@@ -592,8 +592,16 @@ export function AgeCalculatorWidget() {
     setAsOfDate(today);
   }, []);
 
-  const computed = useMemo(() => {
-    if (!birthDate || !asOfDate) return { error: "Select both Birth Date and Target Date." };
+  const computed = useMemo<
+    | { ok: false; error: string }
+    | {
+        ok: true;
+        span: ReturnType<typeof calculateCalendarSpan>;
+        bornWeekday: string;
+        daysUntilBirthday: number;
+      }
+  >(() => {
+    if (!birthDate || !asOfDate) return { ok: false, error: "Select both Birth Date and Target Date." };
     try {
       const span = calculateCalendarSpan(birthDate, asOfDate, false);
       const [by, bm, bd] = birthDate.split("-").map(Number);
@@ -613,16 +621,15 @@ export function AgeCalculatorWidget() {
         (nextBirthday.getTime() - asOfUtc.getTime()) / (1000 * 60 * 60 * 24)
       );
 
-      return { span, bornWeekday, daysUntilBirthday };
+      return { ok: true, span, bornWeekday, daysUntilBirthday };
     } catch (err) {
-      return { error: err instanceof Error ? err.message : "Invalid date range." };
+      return { ok: false, error: err instanceof Error ? err.message : "Invalid date range." };
     }
   }, [birthDate, asOfDate]);
 
-  const summary =
-    "span" in computed
-      ? `Age: ${computed.span.years} years, ${computed.span.months} months, ${computed.span.days} days (${computed.span.totalDays} total days). Born on ${computed.bornWeekday}. Next birthday in ${computed.daysUntilBirthday} days.`
-      : "";
+  const summary = computed.ok
+    ? `Age: ${computed.span.years} years, ${computed.span.months} months, ${computed.span.days} days (${computed.span.totalDays} total days). Born on ${computed.bornWeekday}. Next birthday in ${computed.daysUntilBirthday} days.`
+    : "";
 
   return (
     <div className="space-y-4">
@@ -647,7 +654,7 @@ export function AgeCalculatorWidget() {
         </label>
       </div>
 
-      {"error" in computed ? (
+      {!computed.ok ? (
         <div
           role="alert"
           className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive"
@@ -700,19 +707,21 @@ export function DateDifferenceWidget() {
   const [endDate, setEndDate] = useState("2026-12-31");
   const [inclusive, setInclusive] = useState(false);
 
-  const computed = useMemo(() => {
-    if (!startDate || !endDate) return { error: "Please select both start and end dates." };
+  const computed = useMemo<
+    | { ok: false; error: string }
+    | { ok: true; span: ReturnType<typeof calculateCalendarSpan> }
+  >(() => {
+    if (!startDate || !endDate) return { ok: false, error: "Please select both start and end dates." };
     try {
-      return { span: calculateCalendarSpan(startDate, endDate, inclusive) };
+      return { ok: true, span: calculateCalendarSpan(startDate, endDate, inclusive) };
     } catch (err) {
-      return { error: err instanceof Error ? err.message : "Invalid date selection." };
+      return { ok: false, error: err instanceof Error ? err.message : "Invalid date selection." };
     }
   }, [startDate, endDate, inclusive]);
 
-  const summary =
-    "span" in computed
-      ? `Duration: ${computed.span.years} years, ${computed.span.months} months, ${computed.span.days} days | Total days: ${computed.span.totalDays} | Weeks: ${computed.span.weeks}w ${computed.span.remainingDays}d | Business days (Mon–Fri): ${computed.span.businessDays}`
-      : "";
+  const summary = computed.ok
+    ? `Duration: ${computed.span.years} years, ${computed.span.months} months, ${computed.span.days} days | Total days: ${computed.span.totalDays} | Weeks: ${computed.span.weeks}w ${computed.span.remainingDays}d | Business days (Mon–Fri): ${computed.span.businessDays}`
+    : "";
 
   return (
     <div className="space-y-4">
@@ -746,7 +755,7 @@ export function DateDifferenceWidget() {
         </label>
       </div>
 
-      {"error" in computed ? (
+      {!computed.ok ? (
         <div
           role="alert"
           className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive"
