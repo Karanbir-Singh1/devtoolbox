@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/config";
+import { getSitemapBaseUrl } from "@/lib/config";
 
 export default function robots(): MetadataRoute.Robots {
+  const baseUrl = getSitemapBaseUrl();
+
   return {
     rules: [
       {
@@ -10,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/admin/", "/api/"],
       },
     ],
-    sitemap: `${siteConfig.url}/sitemap.xml`,
-    host: siteConfig.url,
+    sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }

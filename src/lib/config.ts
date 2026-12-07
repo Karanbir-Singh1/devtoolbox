@@ -1,6 +1,59 @@
+export const PRODUCTION_SITE_URL = "https://www.devtool.quest";
+
+function isNonCanonicalProductionHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  return (
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "0.0.0.0" ||
+    host === "::1" ||
+    host === "[::1]" ||
+    host.endsWith(".local") ||
+    host.endsWith(".example.com") ||
+    host === "example.com" ||
+    host.endsWith(".vercel.app")
+  );
+}
+
+function normalizeSiteUrl(rawValue: string | undefined, requireProductionHttps: boolean): string {
+  const raw = (rawValue || "").trim().replace(/\/+$/, "");
+  if (!raw) {
+    return PRODUCTION_SITE_URL;
+  }
+
+  try {
+    const parsed = new URL(raw);
+    const hostname = parsed.hostname.toLowerCase();
+
+    // Always canonicalize apex/http variants of the production domain to https://www.devtool.quest
+    if (hostname === "devtool.quest" || hostname === "www.devtool.quest") {
+      return PRODUCTION_SITE_URL;
+    }
+
+    if (requireProductionHttps) {
+      if (isNonCanonicalProductionHost(hostname) || parsed.protocol !== "https:") {
+        return PRODUCTION_SITE_URL;
+      }
+    } else if (hostname.endsWith(".example.com") || hostname === "example.com") {
+      return PRODUCTION_SITE_URL;
+    }
+
+    return parsed.origin;
+  } catch {
+    return PRODUCTION_SITE_URL;
+  }
+}
+
+export function getSitemapBaseUrl(): string {
+  return normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL, true);
+}
+
 export const siteConfig = {
   name: process.env.NEXT_PUBLIC_SITE_NAME || "DevToolBox",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://devtoolbox.example.com").replace(/\/+$/, ""),
+  url: normalizeSiteUrl(
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.NODE_ENV === "production"
+  ),
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@devtoolbox.example.com",
   tagline: "Free Online Tools for Developers and Everyday Productivity",
   description:
