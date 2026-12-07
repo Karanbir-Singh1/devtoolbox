@@ -5,7 +5,6 @@ import { siteConfig } from "@/lib/config";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { ConsentProvider } from "@/components/consent/ConsentManager";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
-import { AdSenseScriptLoader } from "@/components/ads/AdSlot";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { getActiveAnnouncement } from "@/lib/content-service";
@@ -52,6 +51,13 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3256696272897164"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen flex flex-col font-sans">
         <ThemeProvider>
           <ConsentProvider>
@@ -67,7 +73,6 @@ export default async function RootLayout({
             </main>
             <SiteFooter />
             <GoogleAnalytics />
-            <AdSenseScriptLoader />
           </ConsentProvider>
         </ThemeProvider>
       </body>
