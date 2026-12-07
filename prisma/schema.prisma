@@ -1,0 +1,83 @@
+// Prisma Schema for DevToolBox
+// Used strictly for persistent administrative & CMS data (articles, categories,
+// tool overrides, site announcements, contact submissions).
+// Browser-side developer & productivity tools NEVER store user inputs in the database.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ArticleCategory {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  articles    Article[]
+}
+
+model Article {
+  id             String          @id @default(cuid())
+  slug           String          @unique
+  title          String
+  excerpt        String
+  content        String          @db.Text
+  tags           String[]
+  authorName     String          @default("DevToolBox Editorial Team")
+  authorRole     String          @default("Senior Software Engineer")
+  readingTimeMin Int             @default(6)
+  published      Boolean         @default(true)
+  featured       Boolean         @default(false)
+  relatedTools   String[]
+  publishedAt    DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  categoryId     String
+  category       ArticleCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([published, publishedAt])
+  @@index([categoryId])
+}
+
+model ToolOverride {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  description String?
+  featured    Boolean  @default(false)
+  popular     Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+}
+
+model SiteAnnouncement {
+  id        String   @id @default(cuid())
+  message   String
+  linkLabel String?
+  linkHref  String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  ipHash    String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  confirmed Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

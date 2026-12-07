@@ -1,0 +1,27 @@
+export interface Article {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  categorySlug: string;
+  tags: string[];
+  authorName: string;
+  authorRole: string;
+  publishedAt: string;
+  updatedAt: string;
+  readingTimeMin: number;
+  featured?: boolean;
+  relatedToolSlugs: string[];
+  relatedArticleSlugs: string[];
+  content: string;
+}
+
+export interface TutorialTrack {
+  id: string;
+  title: string;
+  level: "Beginner" | "Intermediate" | "Practical Guide";
+  description: string;
+  estimatedTime: string;
+  articleSlugs: string[];
+  toolSlugs: string[];
+}

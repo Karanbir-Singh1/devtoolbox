@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --background-rgb: 255 255 255;
+  --foreground: #0f172a;
+  --foreground-rgb: 15 23 42;
+  --card: #ffffff;
+  --card-rgb: 255 255 255;
+  --card-foreground: #0f172a;
+  --card-foreground-rgb: 15 23 42;
+  --muted: #f1f5f9;
+  --muted-rgb: 241 245 249;
+  --muted-foreground: #475569;
+  --muted-foreground-rgb: 71 85 105;
+  --border: #e2e8f0;
+  --border-rgb: 226 232 240;
+  --primary: #2563eb;
+  --primary-rgb: 37 99 235;
+  --primary-foreground: #ffffff;
+  --primary-foreground-rgb: 255 255 255;
+  --secondary: #f8fafc;
+  --secondary-rgb: 248 250 252;
+  --secondary-foreground: #0f172a;
+  --secondary-foreground-rgb: 15 23 42;
+  --accent: #eff6ff;
+  --accent-rgb: 239 246 255;
+  --accent-foreground: #1d4ed8;
+  --accent-foreground-rgb: 29 78 216;
+  --destructive: #dc2626;
+  --destructive-rgb: 220 38 38;
+  --destructive-foreground: #ffffff;
+  --destructive-foreground-rgb: 255 255 255;
+}
+
+.dark {
+  --background: #090d16;
+  --background-rgb: 9 13 22;
+  --foreground: #f1f5f9;
+  --foreground-rgb: 241 245 249;
+  --card: #0f172a;
+  --card-rgb: 15 23 42;
+  --card-foreground: #f1f5f9;
+  --card-foreground-rgb: 241 245 249;
+  --muted: #1e293b;
+  --muted-rgb: 30 41 59;
+  --muted-foreground: #94a3b8;
+  --muted-foreground-rgb: 148 163 184;
+  --border: #1e293b;
+  --border-rgb: 30 41 59;
+  --primary: #3b82f6;
+  --primary-rgb: 59 130 246;
+  --primary-foreground: #ffffff;
+  --primary-foreground-rgb: 255 255 255;
+  --secondary: #111827;
+  --secondary-rgb: 17 24 39;
+  --secondary-foreground: #f8fafc;
+  --secondary-foreground-rgb: 248 250 252;
+  --accent: #172554;
+  --accent-rgb: 23 37 84;
+  --accent-foreground: #93c5fd;
+  --accent-foreground-rgb: 147 197 253;
+  --destructive: #ef4444;
+  --destructive-rgb: 239 68 68;
+  --destructive-foreground: #ffffff;
+  --destructive-foreground-rgb: 255 255 255;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/15 selection:text-primary;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+.article-prose {
+  @apply text-foreground leading-relaxed;
+}
+
+.article-prose h2 {
+  @apply mt-10 mb-4 text-2xl font-bold tracking-tight text-foreground scroll-mt-24;
+}
+
+.article-prose h3 {
+  @apply mt-7 mb-3 text-xl font-semibold tracking-tight text-foreground scroll-mt-24;
+}
+
+.article-prose p {
+  @apply mb-4 text-base leading-7 text-muted-foreground;
+}
+
+.article-prose ul {
+  @apply mb-5 list-disc pl-6 space-y-2 text-muted-foreground;
+}
+
+.article-prose ol {
+  @apply mb-5 list-decimal pl-6 space-y-2 text-muted-foreground;
+}
+
+.article-prose li strong {
+  @apply text-foreground font-semibold;
+}
+
+.article-prose pre {
+  @apply my-5 overflow-x-auto rounded-lg border border-border bg-slate-950 p-4 text-sm text-slate-100 font-mono;
+}
+
+.article-prose code {
+  @apply rounded bg-muted px-1.5 py-0.5 text-sm font-mono text-foreground;
+}
+
+.article-prose pre code {
+  @apply bg-transparent p-0 text-slate-100;
+}
+
+.article-prose blockquote {
+  @apply my-6 border-l-4 border-primary bg-accent/50 px-4 py-3 rounded-r-lg text-sm text-foreground;
+}
+
+.article-prose a {
+  @apply text-primary underline underline-offset-4 hover:opacity-80;
+}

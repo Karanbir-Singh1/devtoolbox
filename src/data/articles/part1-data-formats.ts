@@ -1,0 +1,348 @@
+import type { Article } from "@/types/article";
+
+export const PART1_DATA_FORMAT_ARTICLES: Article[] = [
+  {
+    slug: "what-is-json-and-how-does-it-work",
+    title: "What Is JSON and How Does It Work?",
+    excerpt:
+      "Learn the structure, data types, syntax rules, and real-world uses of JSON (JavaScript Object Notation) across web APIs and configuration files.",
+    category: "Data Formats & APIs",
+    categorySlug: "data-formats-apis",
+    tags: ["JSON", "APIs", "Data Interchange", "Web Development"],
+    authorName: "Arjun Mehta",
+    authorRole: "Staff Backend Engineer",
+    publishedAt: "2026-10-14",
+    updatedAt: "2026-11-28",
+    readingTimeMin: 7,
+    featured: true,
+    relatedToolSlugs: ["json-formatter", "json-validator", "base64-encoder-decoder"],
+    relatedArticleSlugs: [
+      "how-to-format-json-online",
+      "how-to-validate-json-data",
+      "what-is-rest-api",
+    ],
+    content: `## Why JSON Became the Language of Modern APIs
+
+Every time a web application fetches a user profile, submits a checkout form, or reads a project configuration file like \`package.json\`, there is a high chance the underlying data travels as **JSON (JavaScript Object Notation)**. Originally derived from JavaScript object syntax by Douglas Crockford in the early 2000s, JSON is now an independent, language-agnostic open standard specified in **RFC 8259**.
+
+Before JSON, XML dominated web services. While XML is expressive, its opening and closing tags add significant verbosity and parsing overhead. JSON replaced much of that boilerplate with lightweight key-value pairs and ordered lists that map almost one-to-one onto dictionaries, hash maps, and arrays in Python, Go, Java, Rust, TypeScript, and C#.
+
+## The Six Supported JSON Data Types
+
+JSON intentionally keeps its type system small so any programming language can parse it predictably:
+
+1. **String:** Text enclosed in double quotes, such as \`"DevToolBox"\`. Special characters like newlines (\`\\n\`) or quotes (\`\\"\`) must be escaped with a backslash.
+2. **Number:** Integer or floating-point numbers such as \`42\` or \`3.1415\`. JSON does not distinguish between integers and floats, and values like \`NaN\` or \`Infinity\` are not valid JSON.
+3. **Boolean:** Either \`true\` or \`false\` in lowercase.
+4. **Null:** Written literally as \`null\` to represent an intentionally empty value.
+5. **Array:** An ordered list wrapped in square brackets, for example \`["json", "base64", "uuid"]\`.
+6. **Object:** An unordered collection of key-value pairs wrapped in curly braces, where every key must be a double-quoted string.
+
+## A Practical JSON Example
+
+Here is how an API might represent a customer order using nested objects and arrays:
+
+\`\`\`json
+{
+  "orderId": "ord_94821",
+  "paid": true,
+  "totalUsd": 49.5,
+  "customer": {
+    "name": "Maya Lin",
+    "email": "maya@example.com"
+  },
+  "items": [
+    { "sku": "BOOK-JS", "qty": 1 },
+    { "sku": "STICKER-DEV", "qty": 2 }
+  ],
+  "notes": null
+}
+\`\`\`
+
+## Strict Syntax Rules Every Developer Should Remember
+
+Because JSON is a strict interchange format rather than JavaScript code, several patterns that work in JS source files will fail in a JSON parser:
+
+- **Double quotes only:** Both object keys and string values must use \`"\` rather than single quotes \`'\`.
+- **No trailing commas:** Placing a comma after the last item in an array or object causes a parse error.
+- **No comments:** Standard JSON does not support \`//\` or \`/* */\` comments. Use JSONC or YAML if human annotations are required.
+
+## Parsing and Serializing JSON in Code
+
+In browser JavaScript and Node.js, conversion between text and live objects uses two built-in methods:
+
+\`\`\`javascript
+// Convert a JSON string into a JavaScript object
+const parsed = JSON.parse('{"tool":"JSON Formatter","ready":true}');
+
+// Convert a JavaScript object back into a JSON string
+const compact = JSON.stringify(parsed);
+const pretty = JSON.stringify(parsed, null, 2);
+\`\`\`
+
+> Tip: When inspecting compact payloads returned by network requests, paste them into the [DevToolBox JSON Formatter](/tools/json-formatter) or verify structure with the [JSON Validator](/tools/json-validator) directly in your browser without sending sensitive payloads to third-party servers.`,
+  },
+  {
+    slug: "how-to-format-json-online",
+    title: "How to Format JSON Online Safely and Readably",
+    excerpt:
+      "Discover why APIs return minified JSON, how pretty-printing and alphabetical key sorting speed up debugging, and how to keep private payloads in your browser.",
+    category: "Data Formats & APIs",
+    categorySlug: "data-formats-apis",
+    tags: ["JSON", "Debugging", "Developer Workflow", "Privacy"],
+    authorName: "Arjun Mehta",
+    authorRole: "Staff Backend Engineer",
+    publishedAt: "2026-10-18",
+    updatedAt: "2026-11-29",
+    readingTimeMin: 6,
+    featured: false,
+    relatedToolSlugs: ["json-formatter", "json-validator", "url-encoder-decoder"],
+    relatedArticleSlugs: [
+      "what-is-json-and-how-does-it-work",
+      "how-to-validate-json-data",
+      "how-apis-work",
+    ],
+    content: `## Why Production JSON Arrives Minified
+
+Open your browser DevTools Network tab on any modern web application and inspect an XHR or Fetch response. Instead of neat indentation, you will usually see one dense wall of characters with every space and newline stripped out. Servers minify JSON because removing whitespace trims 15% to 40% of raw payload bytes—saving bandwidth and speeding up parsing over mobile connections.
+
+While minification is great for machines, reading a 3,000-character single-line payload during an incident or integration test is exhausting. That is where formatting (often called pretty-printing) comes in.
+
+## Step-by-Step: Formatting JSON Without Exposing Sensitive Data
+
+Many developers habitually paste API responses—sometimes containing bearer tokens, internal hostnames, or customer test records—into random websites. Before using any online utility, check whether it processes text locally in your browser or uploads it to a backend API.
+
+With the [DevToolBox JSON Formatter](/tools/json-formatter), every transformation executes locally via JavaScript inside your browser tab:
+
+1. **Paste your raw payload:** Copy the compact response from your terminal, log viewer, or browser network inspector and paste it into the input pane.
+2. **Select indentation width:** Choose **2 spaces** for compact JavaScript/TypeScript configs, **4 spaces** for high visual contrast, or **Tabs** if your repository prefers tab indentation.
+3. **Toggle Alphabetical Key Sorting (Optional):** Enable **Sort keys A–Z** when comparing two large payloads so identical fields line up predictably regardless of backend serialization order.
+4. **Format, Copy, or Download:** Click **Format JSON**, inspect the indented tree, and copy or download the \`.json\` file.
+
+## Example: Before and After Formatting
+
+Minified input:
+
+\`\`\`json
+{"status":"ok","page":1,"items":[{"id":10,"active":true},{"id":11,"active":false}]}
+\`\`\`
+
+Formatted with 2-space indentation:
+
+\`\`\`json
+{
+  "status": "ok",
+  "page": 1,
+  "items": [
+    {
+      "id": 10,
+      "active": true
+    },
+    {
+      "id": 11,
+      "active": false
+    }
+  ]
+}
+\`\`\`
+
+## Re-Minifying JSON for Environment Variables and Payloads
+
+Once you finish editing a formatted configuration object, you often need to collapse it back onto a single line—for example when storing a JSON config block inside a Docker environment variable or a \`curl\` request body. Switching from Format to **Minify JSON** strips unnecessary whitespace again in one click.
+
+## Troubleshooting Common Formatting Failures
+
+If formatting fails with a syntax error, check for these three frequent culprits:
+
+- **Escaped JSON inside a string:** Logs often wrap JSON in outer quotes with \`\\"\`. Unescape the string first before formatting.
+- **JavaScript object literals:** Unquoted keys like \`{ id: 1 }\` are valid JS, not valid JSON.
+- **Single quotes or trailing commas:** Replace single quotes with double quotes and remove the comma after the final property.
+
+For deeper error line diagnostics, run your snippet through our [JSON Validator](/tools/json-validator).`,
+  },
+  {
+    slug: "base64-encoding-explained",
+    title: "Base64 Encoding Explained: How It Works and When to Use It",
+    excerpt:
+      "Understand why Base64 exists, how binary bytes convert to 64 ASCII characters, the difference with URL-safe Base64, and why Base64 is not encryption.",
+    category: "Data Formats & APIs",
+    categorySlug: "data-formats-apis",
+    tags: ["Base64", "Encoding", "HTTP", "Security Basics"],
+    authorName: "Elena Novak",
+    authorRole: "Security & Platform Architect",
+    publishedAt: "2026-10-22",
+    updatedAt: "2026-12-01",
+    readingTimeMin: 7,
+    featured: true,
+    relatedToolSlugs: ["base64-encoder-decoder", "url-encoder-decoder", "password-generator"],
+    relatedArticleSlugs: [
+      "how-url-encoding-works",
+      "how-apis-work",
+      "how-to-generate-secure-passwords",
+    ],
+    content: `## What Problem Does Base64 Solve?
+
+Text-based protocols such as SMTP email, HTTP headers, JSON payloads, and URLs were historically designed to carry printable ASCII characters safely. When you try to embed raw binary bytes—like an image thumbnail, a cryptographic signature, or non-ASCII text—directly inside a text-only channel, control bytes or character-set conversions can corrupt the data.
+
+**Base64** solves this by translating any sequence of raw 8-bit bytes into a restricted alphabet of **64 printable ASCII characters**: uppercase letters (\`A–Z\`), lowercase letters (\`a–z\`), digits (\`0–9\`), plus two symbols (\`+\` and \`/\`), with \`=\` used for padding at the end.
+
+## How the Byte-to-Character Math Works
+
+Every ASCII character in Base64 represents **6 bits** of data (because 2^6 = 64). Standard bytes contain **8 bits**. The least common multiple of 6 and 8 is **24 bits**, so Base64 groups input bytes in chunks of 3 bytes (24 bits) and splits each chunk into 4 Base64 characters (4 × 6 = 24 bits):
+
+1. Take the ASCII text \`Man\`. Its 3 bytes are \`77\`, \`97\`, \`110\` (\`01001101 01100001 01101110\`).
+2. Re-group those 24 bits into four 6-bit numbers: \`010011\` (19), \`010110\` (22), \`000101\` (5), \`101110\` (46).
+3. Look up each index in the Base64 table: \`T\`, \`W\`, \`F\`, \`u\`. Result: \`TWFu\`.
+
+If the input length is not divisible by 3, Base64 appends one or two \`=\` padding characters so decoders know the exact boundary. Because 3 bytes expand into 4 characters, Base64 output is always roughly **33% larger** than the original binary input.
+
+## Standard Base64 vs. URL-Safe Base64
+
+Standard Base64 includes \`+\`, \`/\`, and \`=\`, which have special meaning in URLs and query strings (\`+\` often decodes as a space, \`/\` separates path segments). **URL-safe Base64** (defined in RFC 4648 Section 5) swaps \`+\` for \`-\` and \`/\` for \`_\`, and commonly omits trailing \`=\` padding. This is the exact variant used inside **JSON Web Tokens (JWTs)**.
+
+## Common Real-World Uses of Base64
+
+- **HTTP Basic Authentication:** Clients encode \`username:password\` in Base64 after \`Authorization: Basic ...\`.
+- **Data URIs:** Embedding tiny inline SVG or PNG icons directly inside CSS or HTML (\`data:image/png;base64,...\`).
+- **Email Attachments (MIME):** Safely transporting PDFs and images across mail servers.
+- **Cryptographic Tokens & Webhooks:** Encoding binary HMAC signatures or public keys as copyable strings.
+
+## Crucial Warning: Base64 Is Encoding, Not Encryption
+
+> Never use Base64 to hide passwords, API keys, or sensitive customer data. Anyone can reverse a Base64 string in milliseconds without a key.
+
+Want to test UTF-8 text, emojis, or URL-safe Base64 tokens right now? Try the [DevToolBox Base64 Encoder & Decoder](/tools/base64-encoder-decoder), which handles multi-byte UTF-8 characters cleanly using \`TextEncoder\`.`,
+  },
+  {
+    slug: "how-url-encoding-works",
+    title: "How URL Encoding Works (Percent-Encoding Explained)",
+    excerpt:
+      "Learn why spaces and symbols break URLs, how percent-encoding translates UTF-8 bytes, and when to use encodeURI versus encodeURIComponent.",
+    category: "Data Formats & APIs",
+    categorySlug: "data-formats-apis",
+    tags: ["URLs", "HTTP", "SEO", "Web Standards"],
+    authorName: "Arjun Mehta",
+    authorRole: "Staff Backend Engineer",
+    publishedAt: "2026-10-25",
+    updatedAt: "2026-12-01",
+    readingTimeMin: 6,
+    featured: false,
+    relatedToolSlugs: ["url-encoder-decoder", "text-to-slug", "base64-encoder-decoder"],
+    relatedArticleSlugs: [
+      "base64-encoding-explained",
+      "understanding-http-status-codes",
+      "how-apis-work",
+    ],
+    content: `## Why Certain Characters Cannot Appear Raw in URLs
+
+Look closely at a search URL in your browser address bar:
+
+\`https://example.com/search?q=json%20formatter%20%26%20validator\`
+
+Notice how spaces became \`%20\` and the ampersand \`&\` inside the query value became \`%26\`. That transformation is called **URL encoding** or **percent-encoding** (standardized in RFC 3986).
+
+URLs reserve specific characters to act as structural delimiters:
+
+- \`?\` starts the query string.
+- \`&\` separates key-value pairs.
+- \`=\` separates a parameter name from its value.
+- \`#\` introduces a client-side fragment identifier.
+- \`/\` separates path segments.
+
+If a user searches for \`C++ & JavaScript\` and your code appends it raw as \`?q=C++ & JavaScript\`, the server assumes \`& JavaScript\` is a separate empty parameter and truncates the search term at the ampersand.
+
+## How Percent-Encoding Represents Characters
+
+Percent-encoding converts a character into its **UTF-8 byte sequence** and writes each byte as a \`%\` followed by two uppercase hexadecimal digits:
+
+- Space (ASCII 32, hex \`0x20\`) → \`%20\`
+- Ampersand \`&\` (ASCII 38, hex \`0x26\`) → \`%26\`
+- Slash \`/\` (ASCII 47, hex \`0x2F\`) → \`%2F\`
+- Euro sign \`€\` (3 UTF-8 bytes: \`E2 82 AC\`) → \`%E2%82%AC\`
+
+Only **unreserved characters**—\`A–Z\`, \`a–z\`, \`0–9\`, hyphen \`-\`, underscore \`_\`, period \`.\`, and tilde \`~\`—are guaranteed never to need encoding.
+
+## encodeURI vs. encodeURIComponent in JavaScript
+
+One of the most frequent bugs in frontend code is picking the wrong built-in encoder:
+
+\`\`\`javascript
+const redirectUrl = "https://devtoolbox.example.com/tools?cat=text&sort=asc";
+
+// WRONG for query parameter values: leaves ? & = unencoded
+encodeURI(redirectUrl);
+
+// RIGHT for query parameter values: escapes ?, &, =, :, /
+const safeLink = "/login?next=" + encodeURIComponent(redirectUrl);
+\`\`\`
+
+Use **encodeURIComponent** whenever you encode a single query parameter value, path segment, or nested URL. Use **encodeURI** only when fixing an entire URL whose protocol, domain, and slashes should stay intact.
+
+## Percent-Encoding vs. SEO Slugs
+
+While percent-encoding ensures technical validity for query parameters and dynamic inputs, human-facing blog and tool URLs should avoid encoded symbols altogether. Using lowercase words separated by hyphens creates readable, shareable permalinks—something you can generate instantly with our [Text to Slug Converter](/tools/text-to-slug) or inspect using the [URL Encoder & Decoder](/tools/url-encoder-decoder).`,
+  },
+  {
+    slug: "how-to-validate-json-data",
+    title: "How to Validate JSON Data: Syntax Rules, Line Diagnostics & Schemas",
+    excerpt:
+      "Stop debugging cryptic JSON parse failures by understanding syntax validation vs. schema validation, common pitfalls, and local validation workflows.",
+    category: "Data Formats & APIs",
+    categorySlug: "data-formats-apis",
+    tags: ["JSON", "Validation", "Testing", "APIs"],
+    authorName: "Arjun Mehta",
+    authorRole: "Staff Backend Engineer",
+    publishedAt: "2026-11-26",
+    updatedAt: "2026-12-03",
+    readingTimeMin: 6,
+    featured: false,
+    relatedToolSlugs: ["json-validator", "json-formatter", "javascript-minifier"],
+    relatedArticleSlugs: [
+      "what-is-json-and-how-does-it-work",
+      "how-to-format-json-online",
+      "what-is-rest-api",
+    ],
+    content: `## Syntax Validation vs. Structural Validation
+
+When teams talk about "validating JSON," they usually mean one of two complementary checks:
+
+1. **Syntax Validation:** Verifying that a string follows RFC 8259 grammar rules so \`JSON.parse()\` can turn it into an in-memory object without throwing a \`SyntaxError\`.
+2. **Schema Validation:** Verifying that the parsed object actually matches your application's contract—checking required fields, types, string formats, and numeric ranges using tools like **Zod** or **JSON Schema**.
+
+Syntax errors break requests immediately at the parser boundary. Schema mismatches silently corrupt business logic if left unchecked.
+
+## Five Common Reasons JSON Fails Syntax Validation
+
+Even experienced developers run into JSON parse errors when editing configs by hand:
+
+- **Trailing commas:** \`{"port": 3000,}\` is rejected by standard parsers.
+- **Single-quoted keys or strings:** \`{'env': 'prod'}\` must use double quotes \`"\`.
+- **Unescaped newlines or tabs inside strings:** Multiline strings must use \`\\n\` rather than literal line breaks.
+- **Unquoted object keys:** \`{ debug: true }\` is JavaScript syntax, not JSON.
+- **BOM or smart quotes:** Pasting text from word processors often sneaks in curly quotes (\`“”\`) that break parsers.
+
+## Pinpointing Line and Column Errors Quickly
+
+Native error messages like \`Unexpected token } in JSON at position 418\` are frustrating on large files because character offsets do not show which line broke. Running the payload through the [DevToolBox JSON Validator](/tools/json-validator) converts parser positions into exact **line and column coordinates** while summarizing object depth, key count, and byte size.
+
+## Validating JSON Safely in Your Backend Code
+
+Never trust incoming request JSON blindly in API routes. Parse safely and validate against a strict schema before touching a database:
+
+\`\`\`typescript
+import { z } from "zod";
+
+const CreateArticleSchema = z.object({
+  title: z.string().min(5).max(160),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  published: z.boolean().default(true),
+});
+
+export function parseArticlePayload(raw: unknown) {
+  return CreateArticleSchema.safeParse(raw);
+}
+\`\`\`
+
+Combining fast browser-side syntax checks during development with server-side schema validation in production keeps API boundaries resilient against malformed requests and unexpected client updates.`,
+  },
+];
