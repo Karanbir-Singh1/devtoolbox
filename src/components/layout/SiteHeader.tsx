@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { CommandPalette } from "@/components/layout/CommandPalette";
+import { ScrollProgressBar } from "@/components/motion/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -26,92 +28,40 @@ export function SiteHeader({
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-      {announcement && (
-        <div className="bg-primary px-4 py-2 text-center text-xs font-medium text-primary-foreground">
-          <span>{announcement.message}</span>
-          {announcement.linkHref && announcement.linkLabel && (
-            <Link
-              href={announcement.linkHref}
-              className="ml-2 underline underline-offset-2 font-semibold hover:opacity-90"
-            >
-              {announcement.linkLabel}
-            </Link>
-          )}
-        </div>
-      )}
-
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Logo />
-
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
-          {NAV_LINKS.map((item) => {
-            const active =
-              item.href === "/tools"
-                ? pathname === "/tools"
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-border/80 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
+        {announcement && (
+          <div className="bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-600 px-4 py-2 text-center text-xs font-medium text-white">
+            <span>{announcement.message}</span>
+            {announcement.linkHref && announcement.linkLabel && (
               <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                  active
-                    ? "bg-accent text-accent-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
+                href={announcement.linkHref}
+                className="ml-2 font-semibold underline underline-offset-2 hover:opacity-90"
               >
-                {item.label}
+                {announcement.linkLabel}
               </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href="/tools#tool-search"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-            aria-label="Search tools"
-          >
-            <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Search Tools</span>
-          </Link>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-secondary text-foreground hover:bg-muted transition-colors"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
             )}
-          </button>
+          </div>
+        )}
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-menu"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-secondary text-foreground hover:bg-muted lg:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Logo />
 
-      {mobileOpen && (
-        <nav
-          id="mobile-nav-menu"
-          aria-label="Mobile navigation"
-          className="border-t border-border bg-background px-4 py-3 lg:hidden"
-        >
-          <div className="flex flex-col space-y-1">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 rounded-full border border-border/70 bg-secondary/60 p-1">
             {NAV_LINKS.map((item) => {
               const active =
                 item.href === "/tools"
@@ -121,28 +71,102 @@ export function SiteHeader({
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+                    "relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200",
                     active
-                      ? "bg-accent text-accent-foreground"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      ? "bg-card text-foreground shadow-sm ring-1 ring-border"
+                      : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {item.label}
                 </Link>
               );
             })}
-            <Link
-              href="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Open quick tool search"
+              className="group inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/80 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-primary/40 hover:bg-card hover:text-foreground"
             >
-              Contact
-            </Link>
+              <Search className="h-3.5 w-3.5 text-primary transition-transform group-hover:scale-110" aria-hidden="true" />
+              <span className="hidden sm:inline">Quick Search</span>
+              <kbd className="hidden md:inline-flex items-center rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                ⌘K
+              </kbd>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-secondary/80 text-foreground transition-all hover:border-primary/40 hover:bg-card"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4 text-blue-600" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-menu"
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-secondary/80 text-foreground hover:bg-muted lg:hidden"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
-        </nav>
-      )}
-    </header>
+        </div>
+
+        <ScrollProgressBar />
+
+        {mobileOpen && (
+          <nav
+            id="mobile-nav-menu"
+            aria-label="Mobile navigation"
+            className="border-t border-border bg-background/95 px-4 py-3 backdrop-blur-xl lg:hidden"
+          >
+            <div className="flex flex-col space-y-1">
+              {NAV_LINKS.map((item) => {
+                const active =
+                  item.href === "/tools"
+                    ? pathname === "/tools"
+                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                      active
+                        ? "bg-primary/15 text-primary"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                Contact
+              </Link>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+    </>
   );
 }

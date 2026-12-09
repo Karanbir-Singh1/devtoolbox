@@ -31,7 +31,7 @@ export default async function BlogPage({
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -39,28 +39,39 @@ export default async function BlogPage({
         }}
       />
 
-      <div>
-        <Breadcrumbs items={breadcrumbItems} />
+      <div className="relative border-b border-border bg-secondary/40 hero-mesh">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-dev-grid opacity-35 [mask-image:linear-gradient(to_bottom,#000_40%,transparent_100%)]"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 lg:px-8">
+          <Breadcrumbs items={breadcrumbItems} />
 
-        <header className="max-w-3xl">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            DevToolBox Engineering Blog &amp; Guides
-          </h1>
-          <p className="mt-3 text-base text-muted-foreground leading-relaxed">
-            Practical, example-driven guides to web fundamentals, data formats, security hygiene,
-            and software engineering productivity.
-          </p>
-        </header>
+          <header className="max-w-3xl">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+              Technical Editorial · {articles.length} Guides
+            </span>
+            <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              DevTool.quest Engineering Blog &amp; Guides
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+              Practical, example-driven guides to web fundamentals, data formats, security hygiene,
+              and software engineering productivity.
+            </p>
+          </header>
+        </div>
       </div>
 
-      <AdSlot placement="header" />
+      <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
+        <AdSlot placement="header" />
 
-      <BlogDirectory
-        articles={articles}
-        categories={categories}
-        initialQuery={initialQuery}
-        initialCategory={initialCategory}
-      />
+        <BlogDirectory
+          articles={articles}
+          categories={categories}
+          initialQuery={initialQuery}
+          initialCategory={initialCategory}
+        />
+      </div>
     </div>
   );
 }

@@ -59,18 +59,18 @@ export function RecentlyUsedTools() {
 
   if (!consent?.preferences) {
     return (
-      <div className="rounded-xl border border-dashed border-border bg-secondary/40 p-4 text-sm text-muted-foreground flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="flex flex-col gap-3 rounded-xl border border-dashed border-border bg-secondary/40 px-4 py-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
-          <Clock className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+          <Clock className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <span>
-            Enable <strong>Tool History &amp; Preferences</strong> in cookie settings to see your
-            recently used tools locally.
+            Enable <strong className="text-foreground">Tool History &amp; Preferences</strong> in
+            cookie settings to keep recently used tools handy locally.
           </span>
         </div>
         <button
           type="button"
           onClick={openSettings}
-          className="shrink-0 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
+          className="shrink-0 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-muted"
         >
           Manage Preferences
         </button>
@@ -83,40 +83,38 @@ export function RecentlyUsedTools() {
   }
 
   return (
-    <section aria-labelledby="recent-tools-heading" className="rounded-xl border border-border bg-card p-5 shadow-card">
-      <div className="flex items-center justify-between gap-4 mb-4">
+    <div
+      aria-labelledby="recent-tools-heading"
+      className="rounded-2xl border border-border bg-card p-4 shadow-card"
+    >
+      <div className="mb-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <Clock className="h-4 w-4 text-primary" aria-hidden="true" />
-          <h2 id="recent-tools-heading" className="text-base font-semibold text-foreground">
-            Recently Used Tools
-          </h2>
+          <h3 id="recent-tools-heading" className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
+            Recently Used
+          </h3>
         </div>
         <button
           type="button"
           onClick={clearRecent}
-          className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-destructive transition-colors"
+          className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-destructive"
         >
           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-          Clear history
+          Clear
         </button>
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="flex flex-wrap gap-2">
         {recentTools.map((tool) => (
           <Link
             key={tool.slug}
             href={`/tools/${tool.slug}`}
-            className="flex items-center gap-3 rounded-lg border border-border bg-secondary/40 p-3 hover:border-primary/40 hover:bg-accent/40 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/60 px-3 py-2 text-xs font-medium text-foreground transition-all hover:border-primary/40 hover:bg-primary/10"
           >
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground">
-              <ToolIcon name={tool.iconName} className="h-4 w-4" />
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-foreground">{tool.name}</p>
-              <p className="truncate text-xs text-muted-foreground">{tool.categoryLabel}</p>
-            </div>
+            <ToolIcon name={tool.iconName} className="h-3.5 w-3.5 text-primary" />
+            <span>{tool.name}</span>
           </Link>
         ))}
       </div>
-    </section>
+    </div>
   );
 }

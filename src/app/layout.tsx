@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/config";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
@@ -7,7 +7,14 @@ import { ConsentProvider } from "@/components/consent/ConsentManager";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { PageTransition } from "@/components/motion/MotionPrimitives";
 import { getActiveAnnouncement } from "@/lib/content-service";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -50,7 +57,11 @@ export default async function RootLayout({
   const announcement = await getActiveAnnouncement();
 
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           async
@@ -58,7 +69,7 @@ export default async function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-screen flex flex-col font-sans">
+      <body className="min-h-screen flex flex-col font-sans bg-background text-foreground">
         <ThemeProvider>
           <ConsentProvider>
             <a
@@ -69,7 +80,7 @@ export default async function RootLayout({
             </a>
             <SiteHeader announcement={announcement} />
             <main id="main-content" className="flex-1">
-              {children}
+              <PageTransition>{children}</PageTransition>
             </main>
             <SiteFooter />
             <GoogleAnalytics />

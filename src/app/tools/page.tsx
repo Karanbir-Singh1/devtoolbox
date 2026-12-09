@@ -6,7 +6,7 @@ import { ToolSearchDirectory } from "@/components/tools/ToolSearchDirectory";
 export const metadata = buildMetadata({
   title: "All Developer, Text & Productivity Tools",
   description:
-    "Browse all 22 free browser-based tools on DevToolBox including JSON Formatter, Base64 Encoder, QR Code Generator, Word Counter, and Password Generator.",
+    "Browse all 22 free browser-based tools on DevTool.quest including JSON Formatter, Base64 Encoder, QR Code Generator, Word Counter, and Password Generator.",
   path: "/tools",
 });
 
@@ -23,7 +23,7 @@ export default async function AllToolsPage({
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -31,19 +31,32 @@ export default async function AllToolsPage({
         }}
       />
 
-      <Breadcrumbs items={breadcrumbItems} />
+      <div className="relative border-b border-border bg-secondary/40 hero-mesh">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-dev-grid opacity-35 [mask-image:linear-gradient(to_bottom,#000_40%,transparent_100%)]"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 lg:px-8">
+          <Breadcrumbs items={breadcrumbItems} />
 
-      <header className="mb-8 max-w-3xl">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          All Developer, Text &amp; Productivity Tools
-        </h1>
-        <p className="mt-3 text-base text-muted-foreground leading-relaxed">
-          Search across all {tools.length} free utilities. Every tool runs locally inside your
-          browser without uploading or storing your text.
-        </p>
-      </header>
+          <header className="max-w-3xl">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+              Complete Utility Directory
+            </span>
+            <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              All Developer, Text &amp; Productivity Tools
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+              Search across all {tools.length} free utilities. Every tool runs locally inside your
+              browser without uploading or storing your text.
+            </p>
+          </header>
+        </div>
+      </div>
 
-      <ToolSearchDirectory tools={tools} initialQuery={initialQuery} />
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <ToolSearchDirectory tools={tools} initialQuery={initialQuery} />
+      </div>
     </div>
   );
 }

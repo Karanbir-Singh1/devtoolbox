@@ -11,48 +11,57 @@ export function Logo({ className, showTagline = false }: LogoProps) {
     <Link
       href="/"
       className={cn(
-        "inline-flex items-center gap-2.5 font-semibold tracking-tight text-foreground hover:opacity-90 transition-opacity",
+        "dtq-logo-mark group inline-flex items-center gap-3 font-semibold tracking-tight text-foreground transition-opacity hover:opacity-95",
         className
       )}
-      aria-label="DevToolBox Home"
+      aria-label="DevTool.quest Home"
     >
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
+      <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-500 text-white shadow-glow ring-1 ring-white/15">
+        <span
+          aria-hidden="true"
+          className="animate-dtq-pulse-ring pointer-events-none absolute -inset-0.5 rounded-xl bg-gradient-to-br from-blue-500/40 via-violet-500/30 to-cyan-400/40 blur-sm"
+        />
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 32 32"
           fill="none"
-          className="h-5 w-5"
+          className="relative h-5 w-5"
           aria-hidden="true"
         >
           <path
-            d="M11 10L6 16L11 22"
+            className="dtq-bracket-left"
+            d="M11.5 10L6 16L11.5 22"
             stroke="currentColor"
-            strokeWidth="2.5"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
-            d="M21 10L26 16L21 22"
+            className="dtq-bracket-right"
+            d="M20.5 10L26 16L20.5 22"
             stroke="currentColor"
-            strokeWidth="2.5"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
-            d="M17.5 8.5L14.5 23.5"
-            stroke="#BFDBFE"
-            strokeWidth="2.5"
+            className="dtq-slash"
+            d="M17.8 8.5L14.2 23.5"
+            stroke="#A5F3FC"
+            strokeWidth="2.4"
             strokeLinecap="round"
           />
         </svg>
       </span>
+
       <span className="flex flex-col leading-none">
-        <span className="text-lg font-bold tracking-tight">
-          Dev<span className="text-primary">ToolBox</span>
+        <span className="font-display text-[17px] font-bold tracking-tight">
+          DevTool
+          <span className="text-gradient-universe font-extrabold">.quest</span>
         </span>
         {showTagline && (
-          <span className="text-[11px] font-normal text-muted-foreground mt-0.5">
-            Developer &amp; Productivity Suite
+          <span className="mt-0.5 text-[11px] font-normal text-muted-foreground">
+            The Developer Universe · 22 Free Utilities
           </span>
         )}
       </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ShieldCheck, Terminal } from "lucide-react";
 import type { ToolDefinition } from "@/types/tool";
 import { useRecordRecentTool } from "@/components/tools/RecentlyUsedTools";
 import {
@@ -87,8 +88,26 @@ export function ToolWorkbench({ tool }: { tool: ToolDefinition }) {
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-card">
-      {renderWidget()}
+    <div className="dtq-border-beam overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
+      {/* Precision Workspace Window Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-secondary/75 px-4 py-2.5 sm:px-6">
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-rose-500/75" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/75" />
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/75" />
+          <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+            <Terminal className="h-3 w-3 text-primary" aria-hidden="true" />
+            <span>devtool.quest/tools/{tool.slug}</span>
+          </span>
+        </div>
+
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+          <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+          CLIENT-SIDE · 0 UPLOADS
+        </span>
+      </div>
+
+      <div className="p-5 sm:p-6">{renderWidget()}</div>
     </div>
   );
 }

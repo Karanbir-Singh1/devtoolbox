@@ -32,7 +32,6 @@ export function ToolActionBar({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback for older clipboard contexts
       const textarea = document.createElement("textarea");
       textarea.value = output;
       textarea.style.position = "fixed";
@@ -47,14 +46,14 @@ export function ToolActionBar({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border/70 pt-4">
       <div className="flex flex-wrap items-center gap-2">
         {extraActions}
         {onLoadExample && (
           <button
             type="button"
             onClick={onLoadExample}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-secondary px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-secondary/80 px-3.5 py-2 text-xs font-semibold text-foreground transition-all hover:border-primary/40 hover:bg-muted active:scale-[0.98]"
           >
             <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             Load Example
@@ -68,16 +67,18 @@ export function ToolActionBar({
           onClick={handleCopy}
           disabled={!output}
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors",
-            output
-              ? "border-border bg-secondary text-foreground hover:bg-muted"
-              : "border-border/50 bg-muted/40 text-muted-foreground cursor-not-allowed"
+            "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.98]",
+            copied
+              ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+              : output
+              ? "border-primary/30 bg-primary/10 text-primary hover:bg-primary/15"
+              : "cursor-not-allowed border-border/50 bg-muted/40 text-muted-foreground"
           )}
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-              Copied
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              Copied to Clipboard
             </>
           ) : (
             <>
@@ -93,10 +94,10 @@ export function ToolActionBar({
             onClick={() => output && downloadTextFile(output, downloadFilename, downloadMimeType)}
             disabled={!output}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors",
+              "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.98]",
               output
-                ? "border-border bg-secondary text-foreground hover:bg-muted"
-                : "border-border/50 bg-muted/40 text-muted-foreground cursor-not-allowed"
+                ? "border-border bg-secondary/80 text-foreground hover:border-primary/40 hover:bg-muted"
+                : "cursor-not-allowed border-border/50 bg-muted/40 text-muted-foreground"
             )}
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -107,7 +108,7 @@ export function ToolActionBar({
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:scale-[0.98]"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           Reset

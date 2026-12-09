@@ -11,7 +11,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "light",
+  theme: "dark",
   setTheme: () => {},
   toggleTheme: () => {},
 });
@@ -19,18 +19,17 @@ const ThemeContext = createContext<ThemeContextValue>({
 const STORAGE_KEY = "devtoolbox_theme";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<Theme>("dark");
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY) as Theme | null;
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       const resolved: Theme =
-        saved === "light" || saved === "dark" ? saved : prefersDark ? "dark" : "light";
+        saved === "light" || saved === "dark" ? saved : "dark";
       setThemeState(resolved);
       document.documentElement.classList.toggle("dark", resolved === "dark");
     } catch {
-      // Ignore storage access errors in restricted browsers
+      document.documentElement.classList.add("dark");
     }
   }, []);
 
