@@ -26,6 +26,7 @@ export function buildMetadata({
 }: BuildMetadataOptions): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = `${siteConfig.url}${normalizedPath === "/" ? "" : normalizedPath}`;
+  const ogImageUrl = `${siteConfig.url}/og-image.png`;
 
   return {
     title,
@@ -53,6 +54,15 @@ export function buildMetadata({
       siteName: siteConfig.name,
       locale: "en_US",
       type,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          type: "image/png",
+          alt: title,
+        },
+      ],
       ...(type === "article" && publishedTime
         ? {
             publishedTime,
@@ -66,6 +76,7 @@ export function buildMetadata({
       card: "summary_large_image",
       title,
       description,
+      images: [ogImageUrl],
     },
   };
 }
@@ -88,13 +99,34 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
   };
 }
 
+export function buildOrganizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${siteConfig.url}/#organization`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteConfig.url}/logo.png`,
+      width: 512,
+      height: 512,
+    },
+    image: `${siteConfig.url}/og-image.png`,
+  };
+}
+
 export function buildWebSiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
+    publisher: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
     potentialAction: {
       "@type": "SearchAction",
       target: {

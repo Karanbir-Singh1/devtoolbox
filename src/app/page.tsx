@@ -18,7 +18,12 @@ import {
 import { TUTORIAL_TRACKS } from "@/data/articles";
 import { getAllArticles, getAllToolsWithOverrides } from "@/lib/content-service";
 import { siteConfig } from "@/lib/config";
-import { buildFaqJsonLd, buildMetadata, buildWebSiteJsonLd } from "@/lib/seo";
+import {
+  buildFaqJsonLd,
+  buildMetadata,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+} from "@/lib/seo";
 import { HeroUniverse } from "@/components/home/HeroUniverse";
 import { LivePlayground } from "@/components/home/LivePlayground";
 import { InteractiveToolExplorer } from "@/components/home/InteractiveToolExplorer";
@@ -163,7 +168,11 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([buildWebSiteJsonLd(), buildFaqJsonLd(HOME_FAQS)]),
+          __html: JSON.stringify([
+            buildOrganizationJsonLd(),
+            buildWebSiteJsonLd(),
+            buildFaqJsonLd(HOME_FAQS),
+          ]),
         }}
       />
 
