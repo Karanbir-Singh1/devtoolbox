@@ -1,4 +1,5 @@
-import { ToolCategory, ToolCategoryInfo, ToolDefinition } from "@/types/tool";
+import { ToolCategory, ToolCategoryInfo, ToolDefinition, ToolGuideContent } from "@/types/tool";
+import { TOOL_GUIDES } from "@/data/tool-guides";
 
 export const TOOL_CATEGORIES: Record<ToolCategory, ToolCategoryInfo> = {
   developer: {
@@ -219,34 +220,34 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     slug: "css-minifier",
-    name: "CSS Minifier",
-    shortDescription: "Compress stylesheets by stripping comments and redundant whitespace with byte stats.",
+    name: "CSS Minifier & Beautifier",
+    shortDescription: "Compress stylesheets or beautify minified CSS with calc() protection and byte stats.",
     description:
-      "Reduce CSS file size by removing comments, unnecessary spaces, newlines, and trailing semicolons while preserving string literals and calc() expressions.",
+      "Minify CSS by removing comments and redundant whitespace while preserving strings and calc() operators, or beautify compact stylesheets with 2- or 4-space indentation.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "FileCode2",
-    keywords: ["css", "minify", "compress", "stylesheet", "optimize", "performance"],
+    keywords: ["css", "minify", "beautify", "format", "compress", "stylesheet", "optimize"],
     supportsDownload: true,
-    exampleInput: "/* Primary card style */\n.card {\n  background-color: #ffffff;\n  border: 1px solid #e2e8f0;\n  padding: 16px 24px;\n  margin: 0px auto;\n}\n\n.card:hover {\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);\n}",
+    exampleInput: "/* Primary card style */\n.card {\n  background-color: #ffffff;\n  width: calc(100% - 24px);\n  border: 1px solid #e2e8f0;\n  padding: 16px 24px;\n}\n\n.card:hover {\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);\n}",
     instructions: [
-      "Paste your CSS rules into the input box or click Load Example.",
-      "Click Minify CSS to strip comments and redundant whitespace.",
-      "Inspect the original vs. minified byte count and percentage saved.",
-      "Copy the output or download it as a .min.css file.",
+      "Paste your CSS rules or minified bundle into the Source CSS editor.",
+      "Choose Minify CSS to strip comments and whitespace, or Beautify CSS (with 2 or 4 spaces) to expand compact rules.",
+      "Inspect the original vs. output byte count and percentage saved.",
+      "Copy the result or download it as a .min.css or .css file.",
     ],
     explanation: [
       "CSS files are render-blocking resources: browsers must download and parse stylesheets before painting styled content. Smaller stylesheets improve First Contentful Paint (FCP) and overall page speed.",
-      "Our browser-side CSS minifier safely strips /* ... */ comments, collapses whitespace around braces, colons, and semicolons, and removes unnecessary trailing semicolons inside declaration blocks.",
+      "Conversely, inspecting minified third-party bundles requires clean line breaks and indentation. Our dual-mode CSS engine handles both minification and beautification locally while protecting string literals and calc() math spacing.",
     ],
     faqs: [
       {
         question: "Does CSS minification break calc() or media queries?",
-        answer: "Standard minifiers keep required spaces inside calc() operators and media query conditions intact. Always test your minified stylesheet in your target browsers.",
+        answer: "No. Our minifier preserves spaces around math operators inside calc(...) as well as quoted string literals.",
       },
       {
-        question: "How much size does CSS minification typically save?",
-        answer: "Depending on comments and formatting, CSS minification commonly reduces raw file size by 15% to 35% before Gzip or Brotli compression.",
+        question: "Can I format minified CSS back to readable lines?",
+        answer: "Yes. Click Beautify CSS and pick 2-space or 4-space indentation to expand single-line CSS cleanly.",
       },
     ],
     relatedToolSlugs: ["javascript-minifier", "html-formatter", "json-formatter"],
@@ -816,6 +817,414 @@ export const TOOLS: ToolDefinition[] = [
     relatedToolSlugs: ["percentage-calculator", "date-difference-calculator", "age-calculator"],
     relatedArticleSlugs: ["how-to-improve-website-performance", "javascript-fundamentals", "useful-developer-tools-for-beginners"],
   },
+  // =========================================================================
+  // ADDITIONAL DEVELOPER, DATA, SECURITY & CODE TOOLS (11)
+  // =========================================================================
+  {
+    slug: "json-to-csv",
+    name: "JSON to CSV Converter",
+    shortDescription: "Convert JSON arrays into RFC 4180 CSV or TSV with nested object flattening and download.",
+    description:
+      "Transform JSON arrays of objects into clean CSV or TSV files locally in your browser, with automatic dot-notation flattening for nested objects, live table preview, and instant .csv download.",
+    category: "developer",
+    categoryLabel: "Developer Tools",
+    iconName: "Table",
+    keywords: ["json to csv", "json", "csv", "tsv", "export", "flatten", "spreadsheet"],
+    popular: true,
+    recentlyAdded: true,
+    supportsDownload: true,
+    exampleInput:
+      '[\n  { "id": 1, "name": "Ada Lovelace", "plan": "pro", "meta": { "country": "UK", "active": true } },\n  { "id": 2, "name": "Linus Torvalds", "plan": "team", "meta": { "country": "FI", "active": true } },\n  { "id": 3, "name": "Grace Hopper", "plan": "pro", "meta": { "country": "US", "active": false } }\n]',
+    instructions: [
+      "Paste a JSON array of objects (or a single JSON object) into the Input JSON Array panel.",
+      "Choose your delimiter (Comma, Semicolon, or Tab) and whether to flatten nested objects into dot-notation columns.",
+      "Inspect the generated CSV text and the rendered spreadsheet preview table below.",
+      "Click Copy CSV or Download to save the result as a .csv or .tsv file.",
+    ],
+    explanation: [
+      "REST APIs and document databases return nested JSON objects, while stakeholders, analysts, and spreadsheet apps expect flat tabular CSV files. Manually mapping deeply nested fields is tedious.",
+      "DevToolBox builds a unified header set across every record in your JSON array, optionally flattens nested objects (e.g. meta.country), and quotes cells containing commas, quotes, or line breaks according to RFC 4180.",
+    ],
+    faqs: [
+      {
+        question: "How are nested JSON objects handled?",
+        answer: "When 'Flatten nested objects' is enabled, nested keys become dot-separated columns such as meta.country. Nested arrays are serialized as compact JSON strings inside the cell.",
+      },
+      {
+        question: "What happens if objects in the array have different keys?",
+        answer: "All unique keys across every object are collected into the header row, and objects missing a key receive an empty cell.",
+      },
+      {
+        question: "Is my JSON payload sent to a backend server?",
+        answer: "No. Conversion and CSV file generation happen strictly in browser memory.",
+      },
+    ],
+    relatedToolSlugs: ["csv-to-json", "json-formatter", "json-schema-validator"],
+    relatedArticleSlugs: ["what-is-json-and-how-does-it-work", "how-to-format-json-online", "how-to-validate-json-data"],
+  },
+  {
+    slug: "csv-to-json",
+    name: "CSV to JSON Converter",
+    shortDescription: "Parse RFC 4180 CSV data into formatted JSON arrays with auto type detection.",
+    description:
+      "Convert comma-, semicolon-, or tab-delimited CSV data into cleanly indented JSON arrays using a stateful RFC 4180 parser that handles quoted fields, escaped quotes, and multiline cells.",
+    category: "developer",
+    categoryLabel: "Developer Tools",
+    iconName: "FileSpreadsheet",
+    keywords: ["csv to json", "csv", "tsv", "parser", "json", "spreadsheet"],
+    recentlyAdded: true,
+    supportsDownload: true,
+    exampleInput:
+      'id,name,role,active,score\n1,"Ada, Lovelace",Architect,true,98.5\n2,"Grace Hopper","Compiler ""Pioneer""",true,99\n3,Alan Turing,Researcher,false,97',
+    instructions: [
+      "Paste your CSV or TSV text into the Input CSV panel.",
+      "Select the delimiter and toggle whether the first row contains column headers.",
+      "Enable or disable automatic number/boolean/null type detection depending on whether you want typed JSON or raw strings.",
+      "Copy the formatted JSON array or download it as converted.json.",
+    ],
+    explanation: [
+      "Simple string splitting fails on real-world CSV files whenever a value contains a comma inside quotes, escaped double quotes (\"\"), or embedded newlines.",
+      "Our stateful parser scans character by character per RFC 4180, optionally converts numeric, boolean, and null cells into native JSON primitives, and formats the output cleanly.",
+    ],
+    faqs: [
+      {
+        question: "How do I preserve leading zeros like '00123' or zip codes?",
+        answer: "Uncheck 'Auto-detect numbers & booleans' so every cell stays a JSON string.",
+      },
+      {
+        question: "Does it support semicolon-delimited or TSV files?",
+        answer: "Yes. Switch the Delimiter dropdown between Comma (,), Semicolon (;), or Tab (TSV).",
+      },
+    ],
+    relatedToolSlugs: ["json-to-csv", "json-formatter", "json-validator"],
+    relatedArticleSlugs: ["what-is-json-and-how-does-it-work", "how-to-validate-json-data", "introduction-to-sql"],
+  },
+  {
+    slug: "json-schema-validator",
+    name: "JSON Schema Validator",
+    shortDescription: "Validate JSON payloads against a JSON Schema with JSON Pointer error paths.",
+    description:
+      "Check whether a JSON document satisfies types, required properties, numeric bounds, regex patterns, enums, formats (email, uuid, date, uri, ipv4), and combinators defined in a JSON Schema.",
+    category: "developer",
+    categoryLabel: "Developer Tools",
+    iconName: "FileCheck2",
+    keywords: ["json schema", "validator", "contract", "api validation", "draft-07", "2020-12"],
+    recentlyAdded: true,
+    supportsDownload: false,
+    exampleInput:
+      '{\n  "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",\n  "email": "ada@devtool.quest",\n  "plan": "pro",\n  "seats": 5,\n  "tags": ["dev", "api"]\n}',
+    instructions: [
+      "Paste the JSON Document you want to test on the left.",
+      "Paste or edit your JSON Schema definition on the right.",
+      "Review the live validation banner: passing payloads show checked node counts, while failures list each JSON Pointer path (#/field) and violated rule.",
+    ],
+    explanation: [
+      "Syntax validation only proves a file is parseable JSON—it does not verify whether required fields exist, integers fall in range, or strings match expected formats like email or UUID.",
+      "Validating payloads against a JSON Schema catches API contract mismatches early before deploying backend endpoints or webhooks.",
+    ],
+    faqs: [
+      {
+        question: "Which JSON Schema keywords are supported?",
+        answer: "It supports type, required, properties, additionalProperties, items, minItems, maxItems, uniqueItems, minimum, maximum, exclusiveMinimum/Maximum, minLength, maxLength, pattern, enum, const, format (email, uuid, date, date-time, uri, ipv4), allOf, anyOf, and oneOf.",
+      },
+      {
+        question: "Are external $ref URLs fetched?",
+        answer: "No. Everything runs offline in your browser without network requests; inline schemas are validated directly.",
+      },
+    ],
+    relatedToolSlugs: ["json-validator", "json-formatter", "json-to-csv"],
+    relatedArticleSlugs: ["how-to-validate-json-data", "what-is-rest-api", "what-is-json-and-how-does-it-work"],
+  },
+  {
+    slug: "xml-formatter",
+    name: "XML Formatter & Validator",
+    shortDescription: "Format, minify, and validate XML syntax using the browser XML parser.",
+    description:
+      "Pretty-print XML documents with 2- or 4-space indentation, compress XML by removing whitespace and comments, and check well-formed syntax via DOMParser.",
+    category: "developer",
+    categoryLabel: "Developer Tools",
+    iconName: "Code",
+    keywords: ["xml", "formatter", "validator", "pretty print", "minify", "soap", "rss"],
+    recentlyAdded: true,
+    supportsDownload: true,
+    exampleInput:
+      '<?xml version="1.0" encoding="UTF-8"?><sitemapindex><url><loc>https://www.devtool.quest/</loc><priority>1.0</priority></url><url><loc>https://www.devtool.quest/tools</loc><priority>0.9</priority></url></sitemapindex>',
+    instructions: [
+      "Paste raw or minified XML markup into the Input XML editor.",
+      "Switch between Format XML (with 2- or 4-space indentation) and Minify XML.",
+      "Check the status badge for Valid XML element counts or parser error diagnostics.",
+      "Copy or download the resulting .xml file.",
+    ],
+    explanation: [
+      "XML remains widespread in sitemaps, RSS/Atom feeds, SVG assets, Maven configs, and enterprise SOAP APIs. Because XML is strict about matching closing tags and escaped ampersands, a single syntax error breaks downstream parsers.",
+      "DevToolBox validates well-formedness locally with DOMParser('application/xml') and formats nested elements cleanly.",
+    ],
+    faqs: [
+      {
+        question: "Why does my XML fail with an entity error on '&'?",
+        answer: "In XML, literal ampersands inside text or attribute URLs must be escaped as &amp;.",
+      },
+      {
+        question: "Does this validator execute external DTDs?",
+        answer: "No. Browser DOMParser disables external DTD network loading by default.",
+      },
+    ],
+    relatedToolSlugs: ["html-formatter", "json-formatter", "html-entity-encoder-decoder"],
+    relatedArticleSlugs: ["what-is-json-and-how-does-it-work", "how-apis-work", "html-vs-css-vs-javascript"],
+  },
+  {
+    slug: "unix-timestamp-converter",
+    name: "Unix Timestamp Converter",
+    shortDescription: "Convert Unix epoch seconds/milliseconds to UTC & local dates and back.",
+    description:
+      "Bidirectional Unix epoch converter displaying UTC, your local browser timezone, ISO 8601 strings, and relative time offsets alongside a live ticking epoch clock.",
+    category: "developer",
+    categoryLabel: "Developer Tools",
+    iconName: "Clock",
+    keywords: ["unix timestamp", "epoch", "utc", "iso 8601", "seconds", "milliseconds", "date"],
+    popular: true,
+    recentlyAdded: true,
+    supportsDownload: false,
+    exampleInput: "1765886400",
+    instructions: [
+      "Enter a Unix timestamp in seconds or milliseconds (or click Use Current Timestamp).",
+      "Leave Unit on Auto-detect or manually lock Seconds / Milliseconds.",
+      "Use Section 2 to pick any calendar date and time (UTC or local) and convert it back to Unix seconds and milliseconds.",
+    ],
+    explanation: [
+      "Unix time tracks the number of non-leap seconds elapsed since 1970-01-01T00:00:00Z. APIs, JWT claims (exp, iat), and databases frequently store timestamps as 10-digit seconds or 13-digit milliseconds.",
+      "Seeing both UTC and local timezone representations side-by-side prevents off-by-timezone bugs during incident debugging.",
+    ],
+    faqs: [
+      {
+        question: "How does Auto-detect tell seconds from milliseconds?",
+        answer: "Values with magnitude >= 100,000,000,000 (1e11, roughly 1973 in ms or year 5138 in seconds) are treated as milliseconds; smaller values are treated as seconds.",
+      },
+      {
+        question: "Can I convert a date back into Unix epoch format?",
+        answer: "Yes. Section 2 converts any date/time input into both Unix seconds and milliseconds, with an optional UTC interpretation toggle.",
+      },
+    ],
+    relatedToolSlugs: ["cron-expression-generator", "date-difference-calculator", "age-calculator"],
+    relatedArticleSlugs: ["common-programming-mistakes", "how-apis-work", "javascript-fundamentals"],
+  },
+  {
+    slug: "cron-expression-generator",
+    name: "Cron Expression Generator",
+    shortDescription: "Build 5-field cron schedules, explain fields, and preview next 5 run times.",
+    description:
+      "Create and validate standard 5-field cron expressions with one-click presets, per-field breakdowns, plain-English summaries, and the next 5 execution times in UTC and local time.",
+    category: "developer",
+    categoryLabel: "Developer Tools",
+    iconName: "CalendarClock",
+    keywords: ["cron", "crontab", "schedule", "vercel cron", "github actions", "utc"],
+    recentlyAdded: true,
+    supportsDownload: false,
+    exampleInput: "0 9 * * 1-5",
+    instructions: [
+      "Click a preset schedule or edit the 5-field expression directly (Minute Hour Day Month Weekday).",
+      "Review the plain-English Schedule Summary and per-field breakdown table.",
+      "Verify the next 5 upcoming execution times in both UTC and your local timezone before deploying.",
+    ],
+    explanation: [
+      "Standard Unix cron uses five space-separated fields to define recurring jobs in Linux crontabs, GitHub Actions, Kubernetes CronJobs, and Vercel Cron. A single misplaced asterisk can turn an hourly task into a per-minute flood.",
+      "Because almost all cloud schedulers evaluate cron in UTC, viewing both UTC and local preview timestamps makes schedule verification straightforward.",
+    ],
+    faqs: [
+      {
+        question: "Which timezone do cloud cron schedulers use?",
+        answer: "Most cloud platforms—including Vercel Cron, GitHub Actions, and AWS EventBridge—evaluate cron schedules in UTC by default unless explicitly configured otherwise.",
+      },
+      {
+        question: "What happens if both Day-of-Month and Day-of-Week are set?",
+        answer: "In standard POSIX cron, specifying both runs the job when EITHER day-of-month OR day-of-week matches.",
+      },
+    ],
+    relatedToolSlugs: ["unix-timestamp-converter", "date-difference-calculator", "regex-tester"],
+    relatedArticleSlugs: ["programming-productivity-tips", "useful-developer-tools-for-beginners", "common-programming-mistakes"],
+  },
+  {
+    slug: "regex-tester",
+    name: "Regex Tester",
+    shortDescription: "Test JavaScript regular expressions with live match highlights and capture groups.",
+    description:
+      "Evaluate ECMAScript regular expressions against sample text with interactive g, i, m, s, and u flags, inline match highlighting, and a detailed capture group table.",
+    category: "developer",
+    categoryLabel: "Developer Tools",
+    iconName: "Regex",
+    keywords: ["regex", "regular expression", "pattern", "capture group", "match", "javascript"],
+    popular: true,
+    recentlyAdded: true,
+    supportsDownload: false,
+    exampleInput:
+      "Support emails: dev@devtool.quest, alerts@example.org\nBackup contact: admin@localhost.localdomain",
+    instructions: [
+      "Type your regular expression pattern between the /.../ delimiters.",
+      "Toggle flags (g, i, m, s, u) as needed.",
+      "Paste sample input into Test String to inspect highlighted matches and capture groups ($1, $2, ...).",
+    ],
+    explanation: [
+      "Regular expressions are concise pattern-matching tools used for validation, log parsing, and search-and-replace. Testing edge cases visually prevents subtle greedy-quantifier or missing-anchor bugs.",
+      "Matches are highlighted using safe React elements inside your browser without injecting raw HTML.",
+    ],
+    faqs: [
+      {
+        question: "Which regex engine does this tester use?",
+        answer: "It executes your browser's native JavaScript (ECMAScript) RegExp engine.",
+      },
+      {
+        question: "Why does only one match appear?",
+        answer: "Ensure the 'g' (global) flag is enabled if you want to find all occurrences rather than stopping after the first match.",
+      },
+    ],
+    relatedToolSlugs: ["text-diff-checker", "json-schema-validator", "url-encoder-decoder"],
+    relatedArticleSlugs: ["javascript-fundamentals", "common-programming-mistakes", "useful-developer-tools-for-beginners"],
+  },
+  {
+    slug: "base64-image-converter",
+    name: "Base64 Image Encoder & Decoder",
+    shortDescription: "Convert images to Base64 Data URLs or preview & download decoded Base64 images.",
+    description:
+      "Encode PNG, JPEG, WebP, GIF, or SVG images into Base64 Data URLs locally using FileReader, or paste an image Data URL to preview and download the decoded image.",
+    category: "developer",
+    categoryLabel: "Developer Tools",
+    iconName: "Image",
+    keywords: ["base64 image", "data url", "png to base64", "svg to base64", "image decoder"],
+    recentlyAdded: true,
+    supportsDownload: false,
+    exampleInput:
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0iIzI1NjNlYiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE0IiBmaWxsPSIjZmZmIi8+PC9zdmc+",
+    instructions: [
+      "In Image → Base64 mode, click the upload area to select a local PNG, JPG, WebP, GIF, or SVG file (up to 5 MB).",
+      "Copy either the raw Base64 payload or full Data URL.",
+      "Switch to Base64 → Image Preview mode to inspect and download an existing image Data URL.",
+    ],
+    explanation: [
+      "Data URLs let browsers render small icons or assets inline without extra HTTP round-trips. Base64 encoding increases payload size by ~33%, so it works best for tiny assets rather than large photos.",
+      "All file reading and preview rendering stay strictly inside your browser tab.",
+    ],
+    faqs: [
+      {
+        question: "Are uploaded images sent to a server?",
+        answer: "No. Images are read locally with window.FileReader and never leave your device.",
+      },
+      {
+        question: "What Data URL format is required for decoding?",
+        answer: "Provide a valid image Data URL starting with data:image/png|jpeg|gif|webp|svg+xml;base64,...",
+      },
+    ],
+    relatedToolSlugs: ["base64-encoder-decoder", "qr-code-generator", "html-formatter"],
+    relatedArticleSlugs: ["base64-encoding-explained", "how-to-improve-website-performance", "html-vs-css-vs-javascript"],
+  },
+  {
+    slug: "sha-hash-generator",
+    name: "SHA Hash Generator",
+    shortDescription: "Compute SHA-1, SHA-256, SHA-384, and SHA-512 hashes locally via Web Crypto.",
+    description:
+      "Generate cryptographic SHA-1, SHA-256, SHA-384, and SHA-512 hex digests from UTF-8 text using the browser Web Crypto API, and compare outputs against an expected hash.",
+    category: "developer",
+    categoryLabel: "Developer Tools",
+    iconName: "Shield",
+    keywords: ["sha256", "sha512", "sha1", "sha384", "hash", "digest", "checksum", "web crypto"],
+    popular: true,
+    recentlyAdded: true,
+    supportsDownload: false,
+    exampleInput: "DevToolBox integrity check payload",
+    instructions: [
+      "Enter or paste any UTF-8 text into the input editor.",
+      "Inspect the generated SHA-256, SHA-384, SHA-512, and legacy SHA-1 digests.",
+      "Optionally paste an expected hash into the comparison box to verify an exact match.",
+    ],
+    explanation: [
+      "Cryptographic hash functions map arbitrary input text into a fixed-length deterministic fingerprint. Unlike encryption or Base64, hashing is strictly one-way—you cannot recover the original input from a SHA digest.",
+      "Using Web Crypto subtle.digest ensures fast, standards-compliant hashing right inside your browser.",
+    ],
+    faqs: [
+      {
+        question: "Can a SHA-256 hash be decrypted?",
+        answer: "No. SHA algorithms are one-way cryptographic digests, not reversible encryption.",
+      },
+      {
+        question: "Should I use bare SHA-256 to store user passwords?",
+        answer: "No. For password storage, use a slow salted key-derivation function such as Argon2id, scrypt, or bcrypt.",
+      },
+      {
+        question: "Why is SHA-1 labeled deprecated?",
+        answer: "Practical collision attacks exist against SHA-1. Use SHA-256 or SHA-512 for security integrity checks.",
+      },
+    ],
+    relatedToolSlugs: ["password-generator", "base64-encoder-decoder", "uuid-generator"],
+    relatedArticleSlugs: ["how-to-generate-secure-passwords", "base64-encoding-explained", "common-programming-mistakes"],
+  },
+  {
+    slug: "text-diff-checker",
+    name: "Text Diff Checker",
+    shortDescription: "Compare two text or code blocks line-by-line with added/removed highlights.",
+    description:
+      "Find exact line additions, deletions, and unchanged rows between two versions of text, JSON, or configuration files using an LCS diff algorithm with whitespace and case options.",
+    category: "text",
+    categoryLabel: "Text Utilities",
+    iconName: "Diff",
+    keywords: ["diff", "text compare", "file compare", "changes", "patch"],
+    recentlyAdded: true,
+    supportsDownload: true,
+    exampleInput: '{\n  "service": "gateway",\n  "port": 3000,\n  "cache": false,\n  "region": "iad1"\n}',
+    instructions: [
+      "Paste the baseline text in Original Text and the updated version in Modified Text.",
+      "Toggle 'Ignore extra whitespace' or 'Case-insensitive' to reduce formatting noise.",
+      "Review the color-coded diff and +/- summary counts, or export changes.diff.",
+    ],
+    explanation: [
+      "Comparing config files, prompt revisions, or API outputs by eye is error-prone. A Longest Common Subsequence (LCS) line diff aligns matching lines automatically and highlights only real insertions and deletions.",
+    ],
+    faqs: [
+      {
+        question: "Does this upload my code or configs to compare them?",
+        answer: "No. The LCS diff runs 100% locally in your browser.",
+      },
+      {
+        question: "How do I ignore indentation differences?",
+        answer: "Enable 'Ignore extra whitespace' above the editors.",
+      },
+    ],
+    relatedToolSlugs: ["duplicate-line-remover", "text-sorter", "json-formatter"],
+    relatedArticleSlugs: ["introduction-to-git-and-github", "programming-productivity-tips", "how-to-format-json-online"],
+  },
+  {
+    slug: "html-entity-encoder-decoder",
+    name: "HTML Entity Encoder & Decoder",
+    shortDescription: "Encode HTML characters to entities or decode named and numeric HTML entities.",
+    description:
+      "Safely escape <, >, &, quotes, and optional non-ASCII Unicode characters into HTML entities, or decode named and numeric entities without executing embedded markup.",
+    category: "text",
+    categoryLabel: "Text Utilities",
+    iconName: "Code2",
+    keywords: ["html entities", "escape html", "unescape", "encode", "decode", "xss"],
+    recentlyAdded: true,
+    supportsDownload: true,
+    exampleInput: '<div class="banner">DevTool &amp; "Friends" — 2026 ©</div>',
+    instructions: [
+      "Choose Encode Entities or Decode Entities.",
+      "Optionally enable 'Encode non-ASCII' to convert accented characters and symbols into numeric entities (&#...;).",
+      "Paste your snippet and copy or swap the converted output.",
+    ],
+    explanation: [
+      "Displaying HTML snippets literally inside tutorials, emails, or XML documents requires escaping syntax characters such as < (&lt;), > (&gt;), and & (&amp;).",
+      "Our decoder uses a pure lookup dictionary and Unicode code-point parser rather than innerHTML, avoiding DOM script injection risks.",
+    ],
+    faqs: [
+      {
+        question: "Is decoding untrusted HTML entities safe here?",
+        answer: "Yes. Decoding runs purely in string memory without assigning innerHTML.",
+      },
+      {
+        question: "What is the difference between &quot; and &#34;?",
+        answer: "&quot; is a named entity and &#34; is its decimal numeric equivalent—both represent a double quotation mark.",
+      },
+    ],
+    relatedToolSlugs: ["html-formatter", "url-encoder-decoder", "markdown-previewer"],
+    relatedArticleSlugs: ["html-vs-css-vs-javascript", "how-url-encoding-works", "introduction-to-web-development"],
+  },
 ];
 
 export function getToolBySlug(slug: string): ToolDefinition | undefined {
@@ -832,6 +1241,10 @@ export function getPopularTools(): ToolDefinition[] {
 
 export function getRecentlyAddedTools(): ToolDefinition[] {
   return TOOLS.filter((t) => t.recentlyAdded);
+}
+
+export function getToolGuide(slug: string): ToolGuideContent | undefined {
+  return TOOL_GUIDES[slug];
 }
 
 export function getRelatedTools(tool: ToolDefinition): ToolDefinition[] {

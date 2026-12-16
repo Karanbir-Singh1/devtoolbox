@@ -1,8 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookOpen, CheckCircle2, HelpCircle, Info, ShieldCheck } from "lucide-react";
-import { TOOLS, TOOL_CATEGORIES, getRelatedTools, getToolBySlug } from "@/data/tools";
+import {
+  BookOpen,
+  CheckCircle2,
+  Code2,
+  FileCheck2,
+  HelpCircle,
+  Info,
+  Lock,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  Zap,
+} from "lucide-react";
+import { TOOLS, TOOL_CATEGORIES, getRelatedTools, getToolBySlug, getToolGuide } from "@/data/tools";
 import { getArticlesForTool } from "@/data/articles";
 import { getAllToolsWithOverrides } from "@/lib/content-service";
 import { siteConfig } from "@/lib/config";
@@ -53,6 +65,7 @@ export default async function ToolDetailPage({
   }
 
   const categoryInfo = TOOL_CATEGORIES[tool.category];
+  const guide = tool.guide ?? getToolGuide(tool.slug);
   const relatedTools = getRelatedTools(tool);
   const relatedArticles = getArticlesForTool(tool.slug, tool.relatedArticleSlugs);
 
@@ -65,12 +78,13 @@ export default async function ToolDetailPage({
 
   const webAppJsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "SoftwareApplication",
     name: tool.name,
     description: tool.description,
     url: `${siteConfig.url}/tools/${tool.slug}`,
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Any",
+    isAccessibleForFree: true,
     offers: {
       "@type": "Offer",
       price: "0",
@@ -137,6 +151,26 @@ export default async function ToolDetailPage({
         {/* Educational Documentation & Instructions */}
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <section
+            aria-labelledby="about-tool-heading"
+            className="rounded-2xl border border-border bg-card p-6 shadow-card"
+          >
+            <div className="mb-4 flex items-center gap-2.5">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-500">
+                <Info className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <h2 id="about-tool-heading" className="font-display text-lg font-bold text-foreground">
+                What Is {tool.name} &amp; What Does It Do?
+              </h2>
+            </div>
+            <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+              {guide?.whatIs && <p className="text-foreground/90">{guide.whatIs}</p>}
+              {tool.explanation.map((para, index) => (
+                <p key={index}>{para}</p>
+              ))}
+            </div>
+          </section>
+
+          <section
             aria-labelledby="how-to-use-heading"
             className="rounded-2xl border border-border bg-card p-6 shadow-card"
           >
@@ -145,7 +179,7 @@ export default async function ToolDetailPage({
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               </span>
               <h2 id="how-to-use-heading" className="font-display text-lg font-bold text-foreground">
-                How to Use {tool.name}
+                How to Use {tool.name} (Step-by-Step)
               </h2>
             </div>
             <ol className="space-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -159,26 +193,177 @@ export default async function ToolDetailPage({
               ))}
             </ol>
           </section>
-
-          <section
-            aria-labelledby="about-tool-heading"
-            className="rounded-2xl border border-border bg-card p-6 shadow-card"
-          >
-            <div className="mb-4 flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-500">
-                <Info className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <h2 id="about-tool-heading" className="font-display text-lg font-bold text-foreground">
-                About This Utility
-              </h2>
-            </div>
-            <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
-              {tool.explanation.map((para, index) => (
-                <p key={index}>{para}</p>
-              ))}
-            </div>
-          </section>
         </div>
+
+        {/* Practical Input & Output Example */}
+        {guide?.sampleExample && (
+          <section
+            aria-labelledby="sample-example-heading"
+            className="mt-8 rounded-2xl border border-border bg-card p-6 shadow-card"
+          >
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/10 text-violet-500">
+                  <Code2 className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h2
+                  id="sample-example-heading"
+                  className="font-display text-lg font-bold text-foreground"
+                >
+                  Practical Example: {guide.sampleExample.title}
+                </h2>
+              </div>
+              <span className="rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                Input &amp; Output Reference
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <div className="overflow-hidden rounded-xl border border-border bg-secondary/40">
+                <div className="border-b border-border bg-secondary/70 px-3.5 py-2 font-mono text-xs font-semibold text-foreground">
+                  {guide.sampleExample.inputLabel}
+                </div>
+                <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-foreground">
+                  <code>{guide.sampleExample.input}</code>
+                </pre>
+              </div>
+              <div className="overflow-hidden rounded-xl border border-border bg-secondary/40">
+                <div className="border-b border-border bg-secondary/70 px-3.5 py-2 font-mono text-xs font-semibold text-primary">
+                  {guide.sampleExample.outputLabel}
+                </div>
+                <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-foreground">
+                  <code>{guide.sampleExample.output}</code>
+                </pre>
+              </div>
+            </div>
+
+            {guide.sampleExample.notes && (
+              <p className="mt-4 rounded-xl border border-border bg-secondary/40 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                <strong className="font-semibold text-foreground">Implementation note: </strong>
+                {guide.sampleExample.notes}
+              </p>
+            )}
+          </section>
+        )}
+
+        {/* Important Features & Real-World Developer Use Cases */}
+        {guide && (
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <section
+              aria-labelledby="key-features-heading"
+              className="rounded-2xl border border-border bg-card p-6 shadow-card"
+            >
+              <div className="mb-4 flex items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500">
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h2
+                  id="key-features-heading"
+                  className="font-display text-lg font-bold text-foreground"
+                >
+                  Important Features
+                </h2>
+              </div>
+              <ul className="space-y-2.5 text-sm leading-relaxed text-muted-foreground">
+                {guide.keyFeatures.map((feature, index) => (
+                  <li key={index} className="flex items-start gap-2.5">
+                    <Zap className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-500" aria-hidden="true" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section
+              aria-labelledby="use-cases-heading"
+              className="rounded-2xl border border-border bg-card p-6 shadow-card"
+            >
+              <div className="mb-4 flex items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <Terminal className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h2
+                  id="use-cases-heading"
+                  className="font-display text-lg font-bold text-foreground"
+                >
+                  Real-World Developer Use Cases
+                </h2>
+              </div>
+              <ul className="space-y-2.5 text-sm leading-relaxed text-muted-foreground">
+                {guide.useCases.map((useCase, index) => (
+                  <li key={index} className="flex items-start gap-2.5">
+                    <FileCheck2
+                      className="mt-1 h-3.5 w-3.5 shrink-0 text-primary"
+                      aria-hidden="true"
+                    />
+                    <span>{useCase}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        )}
+
+        {/* Common Mistakes & Limitations / Security Considerations */}
+        {guide && (
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <section
+              aria-labelledby="common-mistakes-heading"
+              className="rounded-2xl border border-border bg-card p-6 shadow-card"
+            >
+              <div className="mb-4 flex items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500">
+                  <Info className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h2
+                  id="common-mistakes-heading"
+                  className="font-display text-lg font-bold text-foreground"
+                >
+                  Common Mistakes to Avoid
+                </h2>
+              </div>
+              <ul className="space-y-2.5 text-sm leading-relaxed text-muted-foreground">
+                {guide.commonMistakes.map((mistake, index) => (
+                  <li key={index} className="flex items-start gap-2.5">
+                    <span
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"
+                      aria-hidden="true"
+                    />
+                    <span>{mistake}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section
+              aria-labelledby="security-limitations-heading"
+              className="rounded-2xl border border-border bg-card p-6 shadow-card"
+            >
+              <div className="mb-4 flex items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-500">
+                  <Lock className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h2
+                  id="security-limitations-heading"
+                  className="font-display text-lg font-bold text-foreground"
+                >
+                  Limitations &amp; Security Considerations
+                </h2>
+              </div>
+              <ul className="space-y-2.5 text-sm leading-relaxed text-muted-foreground">
+                {guide.limitationsAndSecurity.map((item, index) => (
+                  <li key={index} className="flex items-start gap-2.5">
+                    <ShieldCheck
+                      className="mt-1 h-3.5 w-3.5 shrink-0 text-cyan-500"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        )}
 
         {/* Tool-specific FAQs */}
         <section aria-labelledby="tool-faq-heading" className="mt-12">

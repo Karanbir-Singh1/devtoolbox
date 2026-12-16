@@ -20,7 +20,7 @@ export function SiteFooter() {
           <div className="space-y-4">
             <Logo showTagline />
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Your entire development workflow, intelligently simplified. 22 browser-side tools and
+              Your entire development workflow, intelligently simplified. 33 browser-side tools and
               20 original engineering guides — free forever.
             </p>
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
@@ -36,7 +36,7 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
               <li>
                 <Link href="/tools" className="transition-colors hover:text-primary">
-                  All Tools (22)
+                  All Tools (33)
                 </Link>
               </li>
               <li>
@@ -57,6 +57,21 @@ export function SiteFooter() {
               <li>
                 <Link href="/tools/json-formatter" className="transition-colors hover:text-primary">
                   JSON Formatter
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/json-to-csv" className="transition-colors hover:text-primary">
+                  JSON to CSV Converter
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/regex-tester" className="transition-colors hover:text-primary">
+                  Regex Tester
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/sha-hash-generator" className="transition-colors hover:text-primary">
+                  SHA Hash Generator
                 </Link>
               </li>
               <li>

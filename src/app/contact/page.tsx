@@ -17,6 +17,9 @@ export default function ContactPage() {
     { name: "Contact Us", href: "/contact" },
   ];
 
+  const hasConfiguredEmail =
+    Boolean(siteConfig.contactEmail) && !siteConfig.contactEmail.includes("example.com");
+
   return (
     <div>
       <script
@@ -54,21 +57,34 @@ export default function ContactPage() {
           <ContactForm />
 
           <aside className="space-y-4">
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-card space-y-3">
-              <div className="flex items-center gap-2 font-display font-bold text-foreground">
-                <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
-                <h2>Direct Email</h2>
+            {hasConfiguredEmail ? (
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-card space-y-3">
+                <div className="flex items-center gap-2 font-display font-bold text-foreground">
+                  <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <h2>Direct Email</h2>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  For privacy inquiries, copyright notices, or technical support, email:
+                </p>
+                <a
+                  href={`mailto:${siteConfig.contactEmail}`}
+                  className="block break-all font-mono text-xs font-medium text-primary underline underline-offset-4"
+                >
+                  {siteConfig.contactEmail}
+                </a>
               </div>
-              <p className="text-sm text-muted-foreground">
-                For privacy inquiries, copyright notices, or technical support, email:
-              </p>
-              <a
-                href={`mailto:${siteConfig.contactEmail}`}
-                className="block break-all font-mono text-xs font-medium text-primary underline underline-offset-4"
-              >
-                {siteConfig.contactEmail}
-              </a>
-            </div>
+            ) : (
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-card space-y-3">
+                <div className="flex items-center gap-2 font-display font-bold text-foreground">
+                  <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <h2>How to Reach Us</h2>
+                </div>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Use the interactive contact form on this page to send bug reports, tool requests,
+                  content corrections, or privacy inquiries directly to our team.
+                </p>
+              </div>
+            )}
 
             <div className="rounded-2xl border border-border bg-secondary/60 p-6 space-y-2">
               <div className="flex items-center gap-2 font-display text-sm font-bold text-foreground">

@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, Download, RotateCcw, Sparkles } from "lucide-react";
+import { Check, Copy, Download, RotateCcw, Sparkles, Trash2 } from "lucide-react";
 import { cn, downloadTextFile } from "@/lib/utils";
 
 interface ToolActionBarProps {
   output?: string;
   onReset: () => void;
+  onClear?: () => void;
   onLoadExample?: () => void;
   downloadFilename?: string;
   downloadMimeType?: string;
@@ -17,6 +18,7 @@ interface ToolActionBarProps {
 export function ToolActionBar({
   output = "",
   onReset,
+  onClear,
   onLoadExample,
   downloadFilename,
   downloadMimeType = "text/plain;charset=utf-8",
@@ -102,6 +104,17 @@ export function ToolActionBar({
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Download
+          </button>
+        )}
+
+        {onClear && (
+          <button
+            type="button"
+            onClick={onClear}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:scale-[0.98]"
+          >
+            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+            Clear
           </button>
         )}
 

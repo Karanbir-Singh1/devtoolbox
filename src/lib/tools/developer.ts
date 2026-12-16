@@ -195,11 +195,18 @@ export function minifyHtmlMarkup(html: string): string {
 }
 
 export function minifyCssCode(css: string): string {
-  // Preserve strings while stripping comments and collapsing whitespace safely
+  // Preserve strings and calc() expressions while stripping comments and redundant whitespace safely
   const strings: string[] = [];
   let tokenized = css.replace(/(["'])(?:\\.|(?!\1)[^\\])*\1/g, (match) => {
     const idx = strings.push(match) - 1;
     return `__CSS_STR_${idx}__`;
+  });
+
+  const calcs: string[] = [];
+  tokenized = tokenized.replace(/calc\(([^()]+)\)/gi, (_, expr: string) => {
+    const cleaned = expr.replace(/\s+/g, " ").trim();
+    const idx = calcs.push(`calc(${cleaned})`) - 1;
+    return `__CSS_CALC_${idx}__`;
   });
 
   tokenized = tokenized
@@ -209,7 +216,83 @@ export function minifyCssCode(css: string): string {
     .replace(/;}/g, "}")
     .trim();
 
+  tokenized = tokenized.replace(/__CSS_CALC_(\d+)__/g, (_, i) => calcs[Number(i)]);
   return tokenized.replace(/__CSS_STR_(\d+)__/g, (_, i) => strings[Number(i)]);
+}
+
+export function beautifyCssCode(css: string, indentSize = 2): string {
+  const indentUnit = " ".repeat(indentSize);
+  const strings: string[] = [];
+  let src = css.replace(/(["'])(?:\\.|(?!\1)[^\\])*\1/g, (match) => {
+    const idx = strings.push(match) - 1;
+    return `__CSS_STR_${idx}__`;
+  });
+
+  const comments: string[] = [];
+  src = src.replace(/\/\*[\s\S]*?\*\//g, (match) => {
+    const idx = comments.push(match.trim()) - 1;
+    return `\n__CSS_CMT_${idx}__\n`;
+  });
+
+  let out = "";
+  let depth = 0;
+  let current = "";
+
+  const flushLine = () => {
+    const trimmed = current.replace(/\s+/g, " ").trim();
+    if (trimmed) {
+      out += `${indentUnit.repeat(depth)}${trimmed}\n`;
+    }
+    current = "";
+  };
+
+  for (let i = 0; i < src.length; i += 1) {
+    const ch = src[i];
+    if (ch === "{") {
+      const selector = current.replace(/\s+/g, " ").trim();
+      if (selector) {
+        out += `${indentUnit.repeat(depth)}${selector} {\n`;
+      } else {
+        out += `${indentUnit.repeat(depth)}{\n`;
+      }
+      depth += 1;
+      current = "";
+    } else if (ch === "}") {
+      flushLine();
+      depth = Math.max(0, depth - 1);
+      out += `${indentUnit.repeat(depth)}}\n`;
+      if (depth === 0) out += "\n";
+    } else if (ch === ";") {
+      const decl = current.replace(/\s+/g, " ").trim();
+      if (decl) {
+        const colonIdx = decl.indexOf(":");
+        if (colonIdx > 0 && !decl.startsWith("@")) {
+          const prop = decl.slice(0, colonIdx).trim();
+          const val = decl.slice(colonIdx + 1).trim();
+          out += `${indentUnit.repeat(depth)}${prop}: ${val};\n`;
+        } else {
+          out += `${indentUnit.repeat(depth)}${decl};\n`;
+        }
+      }
+      current = "";
+    } else if (ch === "\n") {
+      if (current.trim().startsWith("__CSS_CMT_")) {
+        flushLine();
+      } else {
+        current += " ";
+      }
+    } else {
+      current += ch;
+    }
+  }
+
+  flushLine();
+
+  return out
+    .replace(/__CSS_CMT_(\d+)__/g, (_, i) => comments[Number(i)])
+    .replace(/__CSS_STR_(\d+)__/g, (_, i) => strings[Number(i)])
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 export function minifyJsCode(code: string): string {

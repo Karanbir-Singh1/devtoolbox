@@ -236,10 +236,11 @@ function formatInlineMarkdown(text: string): string {
   let s = escapeHtml(text);
   // Inline code
   s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
-  // Bold + italic
+  // Bold, italic, and strikethrough
   s = s.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  s = s.replace(/~~([^~]+)~~/g, "<del>$1</del>");
   // Safe links (http, https, mailto, relative /)
   s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label: string, url: string) => {
     const trimmed = url.trim();
@@ -257,6 +258,18 @@ export function markdownToSafeHtml(markdown: string): string {
   let codeLines: string[] = [];
   let listType: "ul" | "ol" | null = null;
 
+  const parseTableRow = (row: string) =>
+    row
+      .trim()
+      .replace(/^\|/, "")
+      .replace(/\|$/, "")
+      .split("|")
+      .map((cell) => cell.trim());
+
+  const isTableSeparator = (row: string) =>
+    /^\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?$/.test(row.trim()) ||
+    /^\|(\s*:?-{3,}:?\s*\|)+$/.test(row.trim());
+
   const closeList = () => {
     if (listType) {
       html.push(`</${listType}>`);
@@ -264,7 +277,8 @@ export function markdownToSafeHtml(markdown: string): string {
     }
   };
 
-  for (const line of lines) {
+  for (let idx = 0; idx < lines.length; idx += 1) {
+    const line = lines[idx];
     if (line.trim().startsWith("```")) {
       closeList();
       if (!inCodeBlock) {
@@ -285,6 +299,34 @@ export function markdownToSafeHtml(markdown: string): string {
     const trimmed = line.trim();
     if (!trimmed) {
       closeList();
+      continue;
+    }
+
+    // GFM-style Markdown tables
+    if (trimmed.includes("|") && idx + 1 < lines.length && isTableSeparator(lines[idx + 1])) {
+      closeList();
+      const headers = parseTableRow(trimmed);
+      idx += 2; // skip header & separator
+      const bodyRows: string[][] = [];
+      while (idx < lines.length && lines[idx].trim().includes("|") && !lines[idx].trim().startsWith("```")) {
+        bodyRows.push(parseTableRow(lines[idx]));
+        idx += 1;
+      }
+      idx -= 1;
+
+      html.push("<table><thead><tr>");
+      for (const h of headers) {
+        html.push(`<th>${formatInlineMarkdown(h)}</th>`);
+      }
+      html.push("</tr></thead><tbody>");
+      for (const row of bodyRows) {
+        html.push("<tr>");
+        for (let c = 0; c < headers.length; c += 1) {
+          html.push(`<td>${formatInlineMarkdown(row[c] ?? "")}</td>`);
+        }
+        html.push("</tr>");
+      }
+      html.push("</tbody></table>");
       continue;
     }
 

@@ -29,6 +29,7 @@ import { LivePlayground } from "@/components/home/LivePlayground";
 import { InteractiveToolExplorer } from "@/components/home/InteractiveToolExplorer";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
+import { ToolCard } from "@/components/tools/ToolCard";
 import { ArticleCard } from "@/components/blog/ArticleCard";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ToolIcon } from "@/components/icons/ToolIcon";
@@ -44,7 +45,7 @@ const HOME_FAQS = [
   {
     question: "Are all DevTool.quest utilities really free to use?",
     answer:
-      "Yes. All 22 developer, text, and productivity tools plus all 3 learning tracks and 20 engineering guides are completely free with no paywalls, limits, or sign-up gates.",
+      "Yes. All 33 developer, text, data conversion, and productivity tools plus all 3 learning tracks and 20 engineering guides are completely free with no paywalls, usage caps, or sign-up gates.",
   },
   {
     question: "Does DevTool.quest upload or store the code or text I paste into tools?",
@@ -156,10 +157,14 @@ export default async function HomePage() {
   ]);
 
   const flagshipTool = tools.find((t) => t.slug === "json-formatter") || tools[0];
-  const supportingSlugs = ["base64-encoder-decoder", "uuid-generator", "password-generator"];
+  const supportingSlugs = ["base64-encoder-decoder", "regex-tester", "sha-hash-generator"];
   const supportingTools = supportingSlugs
     .map((slug) => tools.find((t) => t.slug === slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+  const popularTools = tools.filter((t) => t.popular).slice(0, 6);
+  const flaggedRecent = tools.filter((t) => t.recentlyAdded);
+  const recentTools = (flaggedRecent.length > 0 ? flaggedRecent : tools.slice(-6)).slice(0, 6);
 
   const latestArticles = articles.slice(0, 6);
 
@@ -403,10 +408,76 @@ export default async function HomePage() {
           </section>
         </Reveal>
 
-        {/* D. Signature Interactive Tool Explorer (All 22 Tools, 7 Categories, Live Search & Previews) */}
+        {/* D. Signature Interactive Tool Explorer (All Tools, 7 Categories, Live Search & Previews) */}
         <Reveal>
           <InteractiveToolExplorer tools={tools} />
         </Reveal>
+
+        {/* Popular Tools Section */}
+        {popularTools.length > 0 && (
+          <Reveal>
+            <section aria-labelledby="popular-tools-heading">
+              <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+                    Most Used Utilities
+                  </span>
+                  <h2
+                    id="popular-tools-heading"
+                    className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+                  >
+                    Popular Developer Tools
+                  </h2>
+                </div>
+                <Link
+                  href="/tools"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  Browse all {tools.length} tools
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {popularTools.map((tool) => (
+                  <ToolCard key={tool.slug} tool={tool} />
+                ))}
+              </div>
+            </section>
+          </Reveal>
+        )}
+
+        {/* Recently Added Tools Section */}
+        {recentTools.length > 0 && (
+          <Reveal>
+            <section aria-labelledby="recent-tools-heading">
+              <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <span className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-500 dark:text-emerald-400">
+                    Recently Added
+                  </span>
+                  <h2
+                    id="recent-tools-heading"
+                    className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+                  >
+                    New Data, Security &amp; Regex Utilities
+                  </h2>
+                </div>
+                <Link
+                  href="/tools/developer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  View Developer Tools
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {recentTools.map((tool) => (
+                  <ToolCard key={tool.slug} tool={tool} />
+                ))}
+              </div>
+            </section>
+          </Reveal>
+        )}
 
         {/* C. Why DevTool.quest — Asymmetric Architectural Bento */}
         <Reveal>
@@ -719,8 +790,8 @@ export default async function HomePage() {
               </h2>
 
               <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Bookmark DevTool.quest for instant access to 22 developer utilities and 20 original
-                technical guides — always free, always client-side.
+                Bookmark DevTool.quest for instant access to {tools.length} developer utilities and{" "}
+                {articles.length} original technical guides — always free, always client-side.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -728,7 +799,7 @@ export default async function HomePage() {
                   href="/tools"
                   className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-all hover:scale-[1.02] hover:brightness-110"
                 >
-                  <span>Explore All 22 Tools</span>
+                  <span>Explore All {tools.length} Tools</span>
                   <ArrowRight
                     className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"

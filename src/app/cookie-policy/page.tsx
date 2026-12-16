@@ -30,7 +30,7 @@ export default function CookiePolicyPage() {
 
       <article className="article-prose">
         <h1>Cookie Policy</h1>
-        <p className="text-sm text-muted-foreground">Last updated: December 7, 2026</p>
+        <p className="text-sm text-muted-foreground">Last updated: December 16, 2026</p>
 
         <p>
           This Cookie Policy explains how {siteConfig.name} uses cookies and browser{" "}
@@ -50,14 +50,15 @@ export default function CookiePolicyPage() {
             Preferences.&quot;
           </li>
           <li>
-            <strong>Analytics Cookies (Opt-In):</strong> If Google Analytics 4 is configured by the
-            publisher and enabled in your consent settings, GA4 sets first-party measurement cookies
-            (such as <code>_ga</code>) to understand aggregate traffic patterns.
+            <strong>Analytics &amp; Tag Management (Opt-In):</strong> We load Google Tag Manager (
+            <code>GTM-PQ9CB9FF</code>). When Google Analytics 4 is active and enabled in your
+            consent settings, GA4 sets first-party measurement cookies (such as <code>_ga</code>) to
+            understand aggregate traffic patterns.
           </li>
           <li>
-            <strong>Advertising Cookies (Opt-In):</strong> If Google AdSense is enabled after
-            publisher approval and permitted by your consent settings, Google may use advertising
-            cookies to deliver and measure ads.
+            <strong>Advertising Cookies (Opt-In):</strong> When Google AdSense ad units are active
+            and permitted by your consent settings, Google and its partners may use advertising
+            cookies to deliver, cap, and measure ads.
           </li>
         </ul>
 

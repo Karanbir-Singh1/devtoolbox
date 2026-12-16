@@ -5,6 +5,24 @@ export interface ToolFaq {
   answer: string;
 }
 
+export interface ToolSampleExample {
+  title: string;
+  inputLabel: string;
+  input: string;
+  outputLabel: string;
+  output: string;
+  notes?: string;
+}
+
+export interface ToolGuideContent {
+  whatIs: string;
+  keyFeatures: string[];
+  useCases: string[];
+  commonMistakes: string[];
+  limitationsAndSecurity: string[];
+  sampleExample: ToolSampleExample;
+}
+
 export interface ToolDefinition {
   slug: string;
   name: string;
@@ -23,6 +41,7 @@ export interface ToolDefinition {
   faqs: ToolFaq[];
   relatedToolSlugs: string[];
   relatedArticleSlugs: string[];
+  guide?: ToolGuideContent;
 }
 
 export interface ToolCategoryInfo {

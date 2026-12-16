@@ -29,7 +29,7 @@ export default function TermsPage() {
 
       <article className="article-prose">
         <h1>Terms and Conditions</h1>
-        <p className="text-sm text-muted-foreground">Last updated: December 7, 2026</p>
+        <p className="text-sm text-muted-foreground">Last updated: December 16, 2026</p>
 
         <p>
           By accessing or using {siteConfig.name} (<code>{siteConfig.url}</code>), you agree to
@@ -70,9 +70,16 @@ export default function TermsPage() {
 
         <h2>5. Updates to Terms</h2>
         <p>
-          We may revise these Terms periodically. Questions may be directed to{" "}
-          <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a> or through
-          our <Link href="/contact">Contact page</Link>.
+          We may revise these Terms periodically. Questions may be submitted through our{" "}
+          <Link href="/contact">Contact page</Link>
+          {!siteConfig.contactEmail.includes("example.com") ? (
+            <>
+              {" "}
+              or via email at{" "}
+              <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+            </>
+          ) : null}
+          .
         </p>
       </article>
     </div>

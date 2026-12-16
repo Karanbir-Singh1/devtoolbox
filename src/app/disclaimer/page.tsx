@@ -29,7 +29,7 @@ export default function DisclaimerPage() {
 
       <article className="article-prose">
         <h1>Disclaimer</h1>
-        <p className="text-sm text-muted-foreground">Last updated: December 7, 2026</p>
+        <p className="text-sm text-muted-foreground">Last updated: December 16, 2026</p>
 
         <h2>1. General &amp; Educational Information</h2>
         <p>
@@ -39,12 +39,32 @@ export default function DisclaimerPage() {
           environment before production deployment.
         </p>
 
-        <h2>2. Tool Outputs &amp; Calculations</h2>
+        <h2>2. Tool Outputs, Hashing &amp; Technical Limitations</h2>
         <p>
-          Although our developer tools, minifiers, unit converters, date calculators, and password
-          generators are carefully tested, {siteConfig.name} makes no guarantee that outputs are
-          error-free for every edge case. Do not rely solely on browser calculators for legal,
-          medical, tax, or safety-critical engineering decisions.
+          Although our developer tools, formatters, converters, validators, calculators, and
+          generators are carefully implemented, {siteConfig.name} makes no guarantee that outputs are
+          error-free for every edge case or production runtime:
+        </p>
+        <ul>
+          <li>
+            <strong>One-Way Hashing vs. Encryption:</strong> The SHA Hash Generator produces
+            one-way cryptographic digests (not encryption) via Web Crypto and should not be used by
+            itself without salt/key stretching (such as Argon2 or bcrypt) for password storage.
+          </li>
+          <li>
+            <strong>Cron &amp; Timestamps:</strong> Cron schedulers vary across Linux, Kubernetes, AWS
+            EventBridge, and GitHub Actions (including UTC vs. local timezone defaults). Verify the
+            target scheduler&apos;s syntax and timezone before deploying schedules.
+          </li>
+          <li>
+            <strong>Regex &amp; Schema Validation:</strong> Regular expressions execute in
+            JavaScript (ECMAScript) syntax rather than PCRE, and the browser JSON Schema validator
+            supports core JSON Schema keywords rather than remote <code>$ref</code> fetching.
+          </li>
+        </ul>
+        <p>
+          Do not rely solely on browser utilities without independent verification for financial,
+          legal, medical, cryptographic, or safety-critical production systems.
         </p>
 
         <h2>3. Security Notice</h2>

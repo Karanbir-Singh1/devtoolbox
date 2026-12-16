@@ -35,7 +35,7 @@ export function Logo({ className, showTagline = false }: LogoProps) {
         </span>
         {showTagline && (
           <span className="mt-0.5 text-[11px] font-normal text-muted-foreground">
-            The Developer Universe · 22 Free Utilities
+            The Developer Universe · 33 Free Utilities
           </span>
         )}
       </span>

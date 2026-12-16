@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
 
       <article className="article-prose">
         <h1>Privacy Policy</h1>
-        <p className="text-sm text-muted-foreground">Last updated: December 7, 2026</p>
+        <p className="text-sm text-muted-foreground">Last updated: December 16, 2026</p>
 
         <p>
           {siteConfig.name} (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) values your privacy.
@@ -41,11 +41,11 @@ export default function PrivacyPolicyPage() {
 
         <h2>1. Tool Input Data Processing</h2>
         <p>
-          All developer utilities, text utilities, and productivity calculators on {siteConfig.name}{" "}
-          (including the JSON Formatter, Base64 Encoder/Decoder, Password Generator, QR Code
-          Generator, and Word Counter) execute locally inside your web browser. Text, code, or
-          values you enter into these tools are <strong>not</strong> uploaded to or stored on our
-          application servers.
+          All 33 developer, data conversion, security, text, and productivity utilities on{" "}
+          {siteConfig.name} (including JSON Formatter, JSON Schema Validator, Regex Tester, SHA
+          Hash Generator, Base64 Image Converter, Password Generator, and Text Diff Checker) execute
+          locally inside your web browser. Text, files, code, hashes, or values you enter into these
+          tools are <strong>not</strong> uploaded to or stored on our application servers.
         </p>
 
         <h2>2. Information You Voluntarily Provide</h2>
@@ -79,21 +79,22 @@ export default function PrivacyPolicyPage() {
           <ManageCookiesButton />
         </div>
 
-        <h2>4. Analytics (Google Analytics 4)</h2>
+        <h2>4. Tag Management &amp; Analytics (GTM &amp; Google Analytics 4)</h2>
         <p>
-          When configured via a Google Analytics 4 Measurement ID and permitted by your consent
-          preferences, Google Analytics collects aggregate usage statistics (such as page views,
-          approximate region, browser type, and referring URLs) to help us improve site reliability
-          and educational content.
+          We use Google Tag Manager (container <code>GTM-PQ9CB9FF</code>) to load and manage site
+          tags cleanly. When Google Analytics 4 is configured via a Measurement ID and permitted by
+          your consent preferences, Google Analytics collects aggregate usage statistics (such as
+          page views, approximate region, browser type, and referring URLs) to help us improve site
+          reliability and educational content.
         </p>
 
         <h2>5. Advertising Technologies (Google AdSense)</h2>
         <p>
-          If and when Google AdSense is enabled on this site after publisher approval, Google and
-          its partners may use cookies or similar identifiers to serve and measure advertisements
-          based on your consent preferences. Users in applicable jurisdictions can review or update
-          their advertising consent choices at any time using our consent preferences modal, or manage
-          Google ad personalization via{" "}
+          Google AdSense verification is integrated on this site, and when ad delivery is active,
+          Google and third-party vendors may use cookies or similar identifiers to serve and measure
+          advertisements based on prior visits or your consent preferences. Users in applicable
+          jurisdictions can review or update advertising consent choices at any time using our
+          consent preferences modal, or opt out of personalized advertising via{" "}
           <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
             Google Ads Settings
           </a>
@@ -106,11 +107,20 @@ export default function PrivacyPolicyPage() {
           We are not responsible for the privacy practices of external websites.
         </p>
 
-        <h2>7. Your Choices &amp; Contact</h2>
+        <h2>7. Your Privacy Rights &amp; Choices</h2>
         <p>
-          You can clear browser storage at any time, withdraw non-essential consent via our Cookie
-          Settings dialog, or contact us regarding stored contact submissions at{" "}
-          <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+          Depending on your region, you may have the right to request access to, correction of, or
+          deletion of personal contact inquiry data you previously submitted, as well as the right to
+          withdraw consent for non-essential cookies and analytics at any time. You can clear browser{" "}
+          <code>localStorage</code> directly, adjust choices via our Cookie Settings dialog, or
+          reach us through our <Link href="/contact">Contact Us page</Link>
+          {!siteConfig.contactEmail.includes("example.com") ? (
+            <>
+              {" "}
+              or at <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+            </>
+          ) : null}
+          .
         </p>
       </article>
     </div>

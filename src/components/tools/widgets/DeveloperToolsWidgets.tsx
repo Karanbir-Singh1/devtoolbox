@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { AlertCircle, CheckCircle2, RefreshCw } from "lucide-react";
 import { ToolActionBar } from "@/components/tools/ToolActionBar";
 import {
+  beautifyCssCode,
   decodeBase64Utf8,
   encodeBase64Utf8,
   extractJsonErrorLocation,
@@ -151,8 +152,13 @@ export function JsonFormatterWidget({ exampleInput }: WidgetProps) {
           setInput(exampleInput);
           setError(null);
         }}
-        onReset={() => {
+        onClear={() => {
           setInput("");
+          setOutput("");
+          setError(null);
+        }}
+        onReset={() => {
+          setInput(exampleInput);
           setOutput("");
           setError(null);
         }}
@@ -442,6 +448,15 @@ export function UrlEncoderWidget({ exampleInput }: WidgetProps) {
 
       {error && <ErrorAlert message={error} />}
 
+      <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
+        <span>
+          Input Bytes: <strong className="text-foreground">{new TextEncoder().encode(input).length} B</strong>
+        </span>
+        <span>
+          Output Bytes: <strong className="text-foreground">{new TextEncoder().encode(output).length} B</strong>
+        </span>
+      </div>
+
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
           <label htmlFor="url-in" className="mb-1.5 block text-xs font-semibold text-foreground">
@@ -605,27 +620,30 @@ export function HtmlFormatterWidget({ exampleInput }: WidgetProps) {
   );
 }
 
-// 6. CSS Minifier
+// 6. CSS Minifier & Beautifier
 export function CssMinifierWidget({ exampleInput }: WidgetProps) {
   const [input, setInput] = useState(exampleInput);
+  const [mode, setMode] = useState<"minify" | "beautify">("minify");
+  const [indent, setIndent] = useState<2 | 4>(2);
   const [output, setOutput] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const handleMinify = () => {
+  const runCss = (targetMode: "minify" | "beautify") => {
     setError(null);
+    setMode(targetMode);
     if (!input.trim()) {
-      setError("Paste CSS code to minify.");
+      setError("Paste CSS code to process.");
       setOutput("");
       return;
     }
-    setOutput(minifyCssCode(input));
+    setOutput(targetMode === "minify" ? minifyCssCode(input) : beautifyCssCode(input, indent));
   };
 
   const originalBytes = new TextEncoder().encode(input).length;
-  const minifiedBytes = new TextEncoder().encode(output).length;
+  const outputBytes = new TextEncoder().encode(output).length;
   const savedPercent =
-    output && originalBytes > 0
-      ? Math.max(0, Math.round(((originalBytes - minifiedBytes) / originalBytes) * 100))
+    output && originalBytes > 0 && outputBytes <= originalBytes
+      ? Math.max(0, Math.round(((originalBytes - outputBytes) / originalBytes) * 100))
       : 0;
 
   return (
@@ -635,20 +653,45 @@ export function CssMinifierWidget({ exampleInput }: WidgetProps) {
           <span>Original: <strong className="text-foreground">{originalBytes} B</strong></span>
           {output && (
             <>
-              <span>Minified: <strong className="text-foreground">{minifiedBytes} B</strong></span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                Saved {savedPercent}%
+              <span>
+                {mode === "minify" ? "Minified" : "Formatted"}:{" "}
+                <strong className="text-foreground">{outputBytes} B</strong>
               </span>
+              {mode === "minify" && (
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                  Saved {savedPercent}%
+                </span>
+              )}
             </>
           )}
+          <label className="inline-flex items-center gap-1.5 text-foreground">
+            <span>Beautify Indent:</span>
+            <select
+              value={indent}
+              onChange={(e) => setIndent(Number(e.target.value) as 2 | 4)}
+              className="rounded-md border border-border bg-card px-2 py-1 text-xs"
+            >
+              <option value={2}>2 Spaces</option>
+              <option value={4}>4 Spaces</option>
+            </select>
+          </label>
         </div>
-        <button
-          type="button"
-          onClick={handleMinify}
-          className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
-        >
-          Minify CSS
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => runCss("minify")}
+            className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+          >
+            Minify CSS
+          </button>
+          <button
+            type="button"
+            onClick={() => runCss("beautify")}
+            className="rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted"
+          >
+            Beautify CSS
+          </button>
+        </div>
       </div>
 
       {error && <ErrorAlert message={error} />}
@@ -669,7 +712,7 @@ export function CssMinifierWidget({ exampleInput }: WidgetProps) {
         </div>
         <div>
           <label htmlFor="css-out" className="mb-1.5 block text-xs font-semibold text-foreground">
-            Minified CSS
+            {mode === "minify" ? "Minified CSS" : "Beautified CSS"}
           </label>
           <textarea
             id="css-out"
@@ -684,14 +727,19 @@ export function CssMinifierWidget({ exampleInput }: WidgetProps) {
 
       <ToolActionBar
         output={output}
-        downloadFilename="styles.min.css"
+        downloadFilename={mode === "minify" ? "styles.min.css" : "styles.css"}
         downloadMimeType="text/css;charset=utf-8"
         onLoadExample={() => {
           setInput(exampleInput);
           setError(null);
         }}
-        onReset={() => {
+        onClear={() => {
           setInput("");
+          setOutput("");
+          setError(null);
+        }}
+        onReset={() => {
+          setInput(exampleInput);
           setOutput("");
           setError(null);
         }}

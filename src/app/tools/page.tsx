@@ -6,7 +6,7 @@ import { ToolSearchDirectory } from "@/components/tools/ToolSearchDirectory";
 export const metadata = buildMetadata({
   title: "All Developer, Text & Productivity Tools",
   description:
-    "Browse all 22 free browser-based tools on DevTool.quest including JSON Formatter, Base64 Encoder, QR Code Generator, Word Counter, and Password Generator.",
+    "Browse all 33 free browser-based tools on DevTool.quest including JSON Formatter, JSON to CSV Converter, Regex Tester, SHA Hash Generator, Base64 Encoder, QR Code Generator, and Password Generator.",
   path: "/tools",
 });
 

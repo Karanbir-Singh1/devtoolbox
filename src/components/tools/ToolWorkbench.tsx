@@ -1,37 +1,161 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { ShieldCheck, Terminal } from "lucide-react";
 import type { ToolDefinition } from "@/types/tool";
 import { useRecordRecentTool } from "@/components/tools/RecentlyUsedTools";
-import {
-  Base64Widget,
-  CssMinifierWidget,
-  HtmlFormatterWidget,
-  JsMinifierWidget,
-  JsonFormatterWidget,
-  JsonValidatorWidget,
-  UrlEncoderWidget,
-  UuidGeneratorWidget,
-} from "@/components/tools/widgets/DeveloperToolsWidgets";
-import {
-  CaseConverterWidget,
-  CharacterCounterWidget,
-  DuplicateLineRemoverWidget,
-  LoremIpsumWidget,
-  MarkdownPreviewerWidget,
-  TextSorterWidget,
-  TextToSlugWidget,
-  WordCounterWidget,
-} from "@/components/tools/widgets/TextToolsWidgets";
-import {
-  AgeCalculatorWidget,
-  DateDifferenceWidget,
-  PasswordGeneratorWidget,
-  PercentageCalculatorWidget,
-  QrCodeGeneratorWidget,
-  UnitConverterWidget,
-} from "@/components/tools/widgets/ProductivityToolsWidgets";
+
+function WidgetSkeleton() {
+  return (
+    <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading tool workspace">
+      <div className="h-12 rounded-xl bg-muted/60" />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="h-56 rounded-xl bg-muted/50" />
+        <div className="h-56 rounded-xl bg-muted/50" />
+      </div>
+      <div className="h-10 rounded-xl bg-muted/40" />
+    </div>
+  );
+}
+
+// Code-split tool widget bundles by category for optimal Core Web Vitals & bundle size
+const JsonFormatterWidget = dynamic(
+  () => import("@/components/tools/widgets/DeveloperToolsWidgets").then((m) => m.JsonFormatterWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const JsonValidatorWidget = dynamic(
+  () => import("@/components/tools/widgets/DeveloperToolsWidgets").then((m) => m.JsonValidatorWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const Base64Widget = dynamic(
+  () => import("@/components/tools/widgets/DeveloperToolsWidgets").then((m) => m.Base64Widget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const UrlEncoderWidget = dynamic(
+  () => import("@/components/tools/widgets/DeveloperToolsWidgets").then((m) => m.UrlEncoderWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const HtmlFormatterWidget = dynamic(
+  () => import("@/components/tools/widgets/DeveloperToolsWidgets").then((m) => m.HtmlFormatterWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const CssMinifierWidget = dynamic(
+  () => import("@/components/tools/widgets/DeveloperToolsWidgets").then((m) => m.CssMinifierWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const JsMinifierWidget = dynamic(
+  () => import("@/components/tools/widgets/DeveloperToolsWidgets").then((m) => m.JsMinifierWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const UuidGeneratorWidget = dynamic(
+  () => import("@/components/tools/widgets/DeveloperToolsWidgets").then((m) => m.UuidGeneratorWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+
+const WordCounterWidget = dynamic(
+  () => import("@/components/tools/widgets/TextToolsWidgets").then((m) => m.WordCounterWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const CharacterCounterWidget = dynamic(
+  () => import("@/components/tools/widgets/TextToolsWidgets").then((m) => m.CharacterCounterWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const CaseConverterWidget = dynamic(
+  () => import("@/components/tools/widgets/TextToolsWidgets").then((m) => m.CaseConverterWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const TextToSlugWidget = dynamic(
+  () => import("@/components/tools/widgets/TextToolsWidgets").then((m) => m.TextToSlugWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const LoremIpsumWidget = dynamic(
+  () => import("@/components/tools/widgets/TextToolsWidgets").then((m) => m.LoremIpsumWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const MarkdownPreviewerWidget = dynamic(
+  () => import("@/components/tools/widgets/TextToolsWidgets").then((m) => m.MarkdownPreviewerWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const DuplicateLineRemoverWidget = dynamic(
+  () => import("@/components/tools/widgets/TextToolsWidgets").then((m) => m.DuplicateLineRemoverWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const TextSorterWidget = dynamic(
+  () => import("@/components/tools/widgets/TextToolsWidgets").then((m) => m.TextSorterWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+
+const QrCodeGeneratorWidget = dynamic(
+  () => import("@/components/tools/widgets/ProductivityToolsWidgets").then((m) => m.QrCodeGeneratorWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const PasswordGeneratorWidget = dynamic(
+  () => import("@/components/tools/widgets/ProductivityToolsWidgets").then((m) => m.PasswordGeneratorWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const PercentageCalculatorWidget = dynamic(
+  () => import("@/components/tools/widgets/ProductivityToolsWidgets").then((m) => m.PercentageCalculatorWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const AgeCalculatorWidget = dynamic(
+  () => import("@/components/tools/widgets/ProductivityToolsWidgets").then((m) => m.AgeCalculatorWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const DateDifferenceWidget = dynamic(
+  () => import("@/components/tools/widgets/ProductivityToolsWidgets").then((m) => m.DateDifferenceWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const UnitConverterWidget = dynamic(
+  () => import("@/components/tools/widgets/ProductivityToolsWidgets").then((m) => m.UnitConverterWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+
+const JsonToCsvWidget = dynamic(
+  () => import("@/components/tools/widgets/DataToolsWidgets").then((m) => m.JsonToCsvWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const CsvToJsonWidget = dynamic(
+  () => import("@/components/tools/widgets/DataToolsWidgets").then((m) => m.CsvToJsonWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const JsonSchemaValidatorWidget = dynamic(
+  () => import("@/components/tools/widgets/DataToolsWidgets").then((m) => m.JsonSchemaValidatorWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const XmlFormatterWidget = dynamic(
+  () => import("@/components/tools/widgets/DataToolsWidgets").then((m) => m.XmlFormatterWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+
+const UnixTimestampWidget = dynamic(
+  () => import("@/components/tools/widgets/AdvancedDevWidgets").then((m) => m.UnixTimestampWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const CronGeneratorWidget = dynamic(
+  () => import("@/components/tools/widgets/AdvancedDevWidgets").then((m) => m.CronGeneratorWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const RegexTesterWidget = dynamic(
+  () => import("@/components/tools/widgets/AdvancedDevWidgets").then((m) => m.RegexTesterWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const Base64ImageWidget = dynamic(
+  () => import("@/components/tools/widgets/AdvancedDevWidgets").then((m) => m.Base64ImageWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const ShaHashGeneratorWidget = dynamic(
+  () => import("@/components/tools/widgets/AdvancedDevWidgets").then((m) => m.ShaHashGeneratorWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const TextDiffCheckerWidget = dynamic(
+  () => import("@/components/tools/widgets/AdvancedDevWidgets").then((m) => m.TextDiffCheckerWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
+const HtmlEntityWidget = dynamic(
+  () => import("@/components/tools/widgets/AdvancedDevWidgets").then((m) => m.HtmlEntityWidget),
+  { loading: () => <WidgetSkeleton /> }
+);
 
 export function ToolWorkbench({ tool }: { tool: ToolDefinition }) {
   useRecordRecentTool(tool.slug);
@@ -82,6 +206,28 @@ export function ToolWorkbench({ tool }: { tool: ToolDefinition }) {
         return <DateDifferenceWidget />;
       case "unit-converter":
         return <UnitConverterWidget />;
+      case "json-to-csv":
+        return <JsonToCsvWidget exampleInput={tool.exampleInput} />;
+      case "csv-to-json":
+        return <CsvToJsonWidget exampleInput={tool.exampleInput} />;
+      case "json-schema-validator":
+        return <JsonSchemaValidatorWidget exampleInput={tool.exampleInput} />;
+      case "xml-formatter":
+        return <XmlFormatterWidget exampleInput={tool.exampleInput} />;
+      case "unix-timestamp-converter":
+        return <UnixTimestampWidget exampleInput={tool.exampleInput} />;
+      case "cron-expression-generator":
+        return <CronGeneratorWidget exampleInput={tool.exampleInput} />;
+      case "regex-tester":
+        return <RegexTesterWidget exampleInput={tool.exampleInput} />;
+      case "base64-image-converter":
+        return <Base64ImageWidget exampleInput={tool.exampleInput} />;
+      case "sha-hash-generator":
+        return <ShaHashGeneratorWidget exampleInput={tool.exampleInput} />;
+      case "text-diff-checker":
+        return <TextDiffCheckerWidget exampleInput={tool.exampleInput} />;
+      case "html-entity-encoder-decoder":
+        return <HtmlEntityWidget exampleInput={tool.exampleInput} />;
       default:
         return null;
     }

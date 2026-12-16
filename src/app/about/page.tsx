@@ -55,17 +55,51 @@ export default function AboutPage() {
             Why We Built DevTool.quest
           </h2>
           <p>
-            Developers and writers regularly need quick utilities—formatting a compact JSON payload,
-            checking UTF-8 Base64 output, generating a cryptographic password, or verifying
-            character limits. Too many online tools bury simple inputs under cluttered popups or
-            quietly send user-entered text to remote servers.
+            Software engineers, students, technical writers, and QA analysts regularly need fast
+            utilities—formatting a compact JSON payload, converting API exports between JSON and CSV,
+            evaluating regular expressions, verifying SHA-256 checksums, decoding Unix timestamps, or
+            inspecting character limits. Too many online tools bury simple inputs under cluttered
+            popups or quietly send user-entered text to remote servers.
           </p>
           <p>
-            DevTool.quest takes a different approach: every developer utility, text processor, and
-            calculator runs locally in your browser using standard Web APIs. We pair each utility
-            with clear instructions, practical FAQs, and original tutorials so beginners and
-            seasoned engineers alike can understand how underlying standards work.
+            DevTool.quest takes a practical, transparent approach: all 33 developer, data
+            conversion, text, security, and productivity utilities execute locally inside your
+            browser using standard Web APIs. Every tool page is paired with clear step-by-step
+            instructions, practical input/output examples, real-world use cases, common mistake
+            warnings, and original technical articles so beginners and experienced developers alike can
+            understand the underlying web standards.
           </p>
+        </section>
+
+        <section className="space-y-4 text-base leading-relaxed text-muted-foreground">
+          <h2 className="font-display text-2xl font-bold text-foreground">
+            Who DevToolBox Serves &amp; What We Offer
+          </h2>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>
+              <strong className="text-foreground">JSON, XML &amp; Data Conversion:</strong>{" "}
+              RFC 8259 JSON Formatter &amp; Validator, JSON-to-CSV and CSV-to-JSON converters, JSON
+              Schema Validator, and XML Formatter &amp; Validator.
+            </li>
+            <li>
+              <strong className="text-foreground">Security &amp; Encoding:</strong> Web Crypto SHA
+              Hash Generator (SHA-1/256/384/512), Cryptographic Password Generator, UTF-8 Base64
+              Encoder/Decoder, Base64 Image Data URL Converter, URL Percent Encoder, and HTML Entity
+              Encoder.
+            </li>
+            <li>
+              <strong className="text-foreground">Developer &amp; Code Utilities:</strong> Live
+              Regex Tester with capture groups, Unix Timestamp Converter, Cron Expression Builder,
+              UUID v4 Generator, HTML Formatter, CSS Minifier &amp; Beautifier, JavaScript
+              Minifier, and Text Diff Checker.
+            </li>
+            <li>
+              <strong className="text-foreground">Text &amp; Productivity Calculators:</strong>{" "}
+              Markdown Previewer (XSS-sanitized), Word &amp; Character Counters, Case Converter, SEO
+              Slug Generator, Duplicate Line Remover, Line Sorter, QR Code Generator (PNG/SVG), and
+              Unit/Date/Percentage Calculators.
+            </li>
+          </ul>
         </section>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
