@@ -290,113 +290,331 @@ Inspecting real API payloads becomes much faster when you pair browser DevTools 
   },
   {
     slug: "what-is-rest-api",
-    title: "What Is a REST API? Principles, Endpoints, and Best Practices",
+    title: "How to Use a REST API: Beginner's Guide with Examples",
+    seoTitle: "How to Use a REST API: Beginner's Guide with Examples",
     excerpt:
-      "Explore Representational State Transfer (REST), resource-oriented URL design, HTTP methods, idempotency, pagination, and error formatting.",
+      "Learn what a REST API is and how to call one step by step using GET, POST, PUT, PATCH, and DELETE with JavaScript fetch, cURL, headers, JSON payloads, and status codes.",
+    seoDescription:
+      "Step-by-step REST API tutorial with JavaScript fetch and cURL examples, HTTP methods (GET, POST, PUT, PATCH, DELETE), headers, authentication, JSON payloads, and troubleshooting.",
     category: "Data Formats & APIs",
     categorySlug: "data-formats-apis",
-    tags: ["REST", "APIs", "Architecture", "HTTP"],
+    tags: ["REST API", "APIs", "HTTP", "JavaScript", "cURL"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-11-12",
-    updatedAt: "2026-12-02",
-    readingTimeMin: 7,
-    featured: false,
-    relatedToolSlugs: ["json-validator", "json-formatter", "uuid-generator"],
+    updatedAt: "2026-12-16",
+    readingTimeMin: 9,
+    featured: true,
+    relatedToolSlugs: [
+      "json-formatter",
+      "json-validator",
+      "url-encoder-decoder",
+      "base64-encoder-decoder",
+      "uuid-generator",
+    ],
     relatedArticleSlugs: [
-      "how-apis-work",
       "understanding-http-status-codes",
+      "how-apis-work",
       "what-is-json-and-how-does-it-work",
     ],
-    content: `## Understanding REST Beyond Buzzwords
+    content: `## What Is a REST API?
 
-**REST (Representational State Transfer)** is an architectural style introduced by Roy Fielding in 2000 for designing scalable networked systems. In everyday engineering, a **RESTful API** organizes endpoints around **nouns (resources)** rather than verbs, and relies on standard HTTP methods to express operations.
+A **REST API (Representational State Transfer Application Programming Interface)** is a standardized way for two applications—such as a browser frontend, a mobile app, or a backend service—to exchange data over HTTP/HTTPS. Instead of calling arbitrary function names, a REST API exposes **resources** (like \`/users\`, \`/orders\`, or \`/articles\`) at predictable URLs and uses standard HTTP methods to read, create, update, or delete them.
 
-## Designing Clean Resource URLs
+## How a REST API Works
 
-Prefer plural resource nouns and hierarchical paths:
+Every REST interaction follows a stateless **request–response cycle**:
 
-- \`GET /api/articles\` — List articles (with pagination and filters)
-- \`POST /api/articles\` — Create a new article
-- \`GET /api/articles/what-is-json\` — Fetch a single article
-- \`PATCH /api/articles/what-is-json\` — Partially update an article
-- \`DELETE /api/articles/what-is-json\` — Remove an article
+1. **Client sends an HTTP request** containing a method (\`GET\`, \`POST\`, etc.), an endpoint URL, optional headers (such as \`Authorization\` and \`Content-Type\`), and an optional JSON body.
+2. **Server authenticates and validates** the request, performs the requested operation (for example, querying a database), and prepares a representation of the resource.
+3. **Server returns an HTTP response** with a 3-digit status code (like \`200 OK\` or \`201 Created\`), response headers, and a response body (most commonly JSON).
 
-Avoid RPC-style endpoints like \`/api/getAllArticles\` or \`/api/deleteArticleById\` when standard HTTP verbs already communicate the action.
+Because REST is **stateless**, each request must include all information needed to understand it—such as an API token and query filters—without relying on hidden server-side session memory.
 
-## Statelessness and Idempotency
+## How to Use a REST API Step by Step
 
-Two REST properties are essential for reliability:
+1. **Read the API documentation:** Find the base URL (e.g., \`https://api.example.com/v1\`), endpoint paths, required headers, and rate limits.
+2. **Obtain credentials (if required):** Generate an API key or OAuth Bearer token and store it in a server environment variable—never hardcode private keys in client-side code.
+3. **Build the request URL safely:** Percent-encode query parameter values containing spaces or symbols using our [URL Encoder & Decoder](/tools/url-encoder-decoder).
+4. **Choose the right HTTP method and headers:** Set \`Accept: application/json\` and, when sending a body, \`Content-Type: application/json\`.
+5. **Validate and format the JSON payload:** Verify your request or response body with our [JSON Validator](/tools/json-validator) and inspect nested fields cleanly using the [JSON Formatter](/tools/json-formatter).
+6. **Inspect the HTTP status code and handle errors:** Always check \`response.ok\` (2xx status codes) before parsing data.
 
-- **Stateless Requests:** Every request carries all authentication and context needed to process it; the server does not rely on hidden in-memory session state between calls.
-- **Idempotency:** Repeating a \`GET\`, \`PUT\`, or \`DELETE\` request yields the same server state as executing it once—making retries safe after network timeouts. \`POST\` is generally not idempotent unless an explicit \`Idempotency-Key\` header (often a UUID from a [UUID Generator](/tools/uuid-generator)) is supplied.
+## HTTP Methods: GET, POST, PUT, PATCH, and DELETE
 
-## Consistent JSON Error Envelopes
+| Method | Purpose | Request Body | Idempotent? | Typical Success Code |
+| --- | --- | --- | --- | --- |
+| \`GET\` | Retrieve a resource or list | No | Yes | \`200 OK\` |
+| \`POST\` | Create a new resource | Yes | No (unless \`Idempotency-Key\` is used) | \`201 Created\` |
+| \`PUT\` | Replace an entire resource | Yes | Yes | \`200 OK\` or \`204 No Content\` |
+| \`PATCH\` | Partially update specific fields | Yes | Usually | \`200 OK\` |
+| \`DELETE\` | Remove a resource | Optional | Yes | \`200 OK\` or \`204 No Content\` |
 
-Predictable error responses save hours of client debugging:
+Prefer plural resource nouns (\`GET /api/articles\`, \`PATCH /api/articles/42\`) rather than RPC-style URLs like \`/api/getAllArticles\`. When retrying \`POST\` calls for payments or order creation, attach an \`Idempotency-Key\` header generated with our [UUID Generator](/tools/uuid-generator).
+
+## Calling a REST API with JavaScript Fetch
+
+Here is a practical example that fetches a list of posts and creates a new record using the native browser and Node.js \`fetch\` API:
+
+\`\`\`javascript
+// 1. GET request with query parameters
+async function listArticles(category) {
+  const url = \`https://api.example.com/v1/articles?category=\${encodeURIComponent(category)}\`;
+  const response = await fetch(url, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(\`Request failed with HTTP \${response.status}\`);
+  }
+
+  return response.json();
+}
+
+// 2. POST request with JSON body and Bearer authentication
+async function createArticle(token, payload) {
+  const response = await fetch("https://api.example.com/v1/articles", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: \`Bearer \${token}\`,
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const errorBody = await response.json().catch(() => null);
+    throw new Error(errorBody?.error?.message || \`HTTP \${response.status}\`);
+  }
+
+  return response.json();
+}
+\`\`\`
+
+## Calling a REST API with cURL
+
+\`curl\` lets you test endpoints directly from any terminal before writing application code:
+
+\`\`\`bash
+# GET request
+curl -X GET "https://api.example.com/v1/articles?limit=5" \\
+  -H "Accept: application/json"
+
+# POST request with JSON payload
+curl -X POST "https://api.example.com/v1/articles" \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \\
+  -d '{"title":"REST API Guide","published":true}'
+
+# PATCH request to update one field
+curl -X PATCH "https://api.example.com/v1/articles/42" \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \\
+  -d '{"published":false}'
+\`\`\`
+
+## Request Headers and Authentication
+
+- **\`Content-Type: application/json\`:** Tells the server how to parse the request body. Omitting it often triggers \`415 Unsupported Media Type\` or \`400 Bad Request\`.
+- **\`Authorization: Bearer <token>\`:** Standard OAuth 2.0 / JWT header for authenticated user or service requests.
+- **\`Authorization: Basic <base64>\`:** Encodes \`username:password\` with Base64 (always require HTTPS; inspect or build credentials with our [Base64 Encoder & Decoder](/tools/base64-encoder-decoder)).
+- **\`X-API-Key: <key>\`:** Common header for server-to-server developer APIs.
+
+## JSON Request, Response, and Error Envelopes
+
+A well-designed REST endpoint returns consistent JSON shapes for both success and error responses:
+
+\`\`\`json
+{
+  "id": "art_1042",
+  "title": "REST API Guide",
+  "published": true,
+  "createdAt": "2026-12-16T10:30:00Z"
+}
+\`\`\`
 
 \`\`\`json
 {
   "error": {
     "code": "VALIDATION_ERROR",
-    "message": "The 'email' field must be a valid email address."
+    "message": "The 'title' field must be at least 5 characters."
   }
 }
 \`\`\`
 
-Validate outgoing and incoming contracts regularly with the [JSON Validator](/tools/json-validator).`,
+## Understanding HTTP Response Codes
+
+Always branch on the HTTP status code rather than assuming every response contains valid data:
+
+- **\`200 OK\` / \`201 Created\` / \`204 No Content\`:** Request succeeded.
+- **\`400 Bad Request\` / \`422 Unprocessable Entity\`:** Your JSON syntax or field values failed validation.
+- **\`401 Unauthorized\` / \`403 Forbidden\`:** Missing/expired credentials or insufficient permissions.
+- **\`404 Not Found\`:** Endpoint URL or resource ID does not exist.
+- **\`429 Too Many Requests\`:** Rate limit hit—back off using the \`Retry-After\` header.
+- **\`500\`–\`504\`:** Server-side error; safe to retry idempotent requests with exponential backoff.
+
+For a full breakdown of every class—including why \`3xx\` codes are redirects rather than errors—read our [HTTP Status Codes Explained Guide](/blog/understanding-http-status-codes).
+
+## Common Mistakes and Troubleshooting
+
+- **Forgetting \`response.ok\` in \`fetch()\`:** JavaScript's \`fetch()\` only rejects on network failures; \`404\` and \`500\` responses still resolve the Promise.
+- **Sending unescaped query parameters:** Symbols like \`&\`, \`+\`, or spaces in query values break URL parsing unless encoded with \`encodeURIComponent()\` or our [URL Encoder & Decoder](/tools/url-encoder-decoder).
+- **Malformed JSON bodies:** Trailing commas or single quotes cause \`400 Bad Request\`. Check payloads first with the [JSON Validator](/tools/json-validator).
+- **CORS errors in browser calls:** If a third-party API blocks browser origins, call it from a backend API route instead of exposing requests or secrets in frontend code.
+
+## Frequently Asked Questions
+
+### What is the difference between an API and a REST API?
+An API is any interface that allows software components to communicate. A REST API is a specific web API style built on HTTP methods, resource URLs, stateless requests, and standard status codes.
+
+### Can I test a REST API without writing code?
+Yes. You can test endpoints using \`curl\` in your terminal, browser DevTools Network tab, or API clients—and validate or format JSON payloads locally with our [JSON Formatter](/tools/json-formatter) and [JSON Validator](/tools/json-validator).
+
+### Should I use PUT or PATCH to update a record?
+Use \`PUT\` when replacing the complete resource representation, and \`PATCH\` when modifying only one or two fields.`,
   },
   {
     slug: "understanding-http-status-codes",
-    title: "Understanding HTTP Status Codes: 2xx, 3xx, 4xx, and 5xx Guide",
+    title: "HTTP Status Codes Explained: 2xx, 3xx, 4xx & 5xx Guide",
+    seoTitle: "HTTP Status Codes Explained: 2xx, 3xx, 4xx & 5xx Guide",
     excerpt:
-      "A practical reference to the most important HTTP status codes—200, 201, 301, 304, 400, 401, 403, 404, 429, and 500—for developers and SEO.",
+      "Complete reference to HTTP status codes—1xx informational, 2xx success, 3xx redirection (not always errors), 4xx client errors, and 5xx server errors—with tables, HTTP examples, and SEO impact.",
+    seoDescription:
+      "Understand 1xx, 2xx, 3xx, 4xx, and 5xx HTTP status codes with clear tables, 301 vs 302 vs 307 vs 308 redirect rules, 400 vs 401 vs 403 vs 404 differences, and SEO troubleshooting.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
-    tags: ["HTTP", "APIs", "SEO", "Debugging"],
+    tags: ["HTTP Status Codes", "2xx", "3xx", "4xx", "5xx", "SEO", "REST API"],
     authorName: "Elena Novak",
     authorRole: "Security & Platform Architect",
     publishedAt: "2026-11-15",
-    updatedAt: "2026-12-03",
-    readingTimeMin: 6,
-    featured: false,
+    updatedAt: "2026-12-16",
+    readingTimeMin: 10,
+    featured: true,
     relatedToolSlugs: ["url-encoder-decoder", "json-formatter", "json-validator"],
     relatedArticleSlugs: [
-      "how-apis-work",
       "what-is-rest-api",
+      "how-apis-work",
       "how-to-improve-website-performance",
     ],
-    content: `## Reading the Five Status Code Classes
+    content: `## How HTTP Status Codes Work
 
-Every HTTP response starts with a three-digit status code grouped into five categories by its first digit:
+Every time a browser, search crawler, or API client makes an HTTP request, the server replies with a **status line** containing a 3-digit status code and reason phrase:
 
-- **1xx (Informational):** Request received, continuing process.
-- **2xx (Success):** The action was received, understood, and accepted.
-- **3xx (Redirection):** Further action or a new URL is required to complete the request.
-- **4xx (Client Error):** The request contains invalid syntax, missing auth, or points to a missing resource.
-- **5xx (Server Error):** The server failed to fulfill an apparently valid request.
+\`\`\`http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Cache-Control: public, max-age=300
+\`\`\`
 
-## Essential Codes Every Web Developer Uses
+The first digit groups every code into one of five standardized classes defined by RFC 9110:
 
-### Success (2xx)
-- **200 OK:** Standard success for \`GET\`, \`PUT\`, or \`PATCH\`.
-- **201 Created:** A new resource was created (typically returned by \`POST\`).
-- **204 No Content:** Request succeeded with no response body (common for \`DELETE\`).
+| Class | Category | Meaning |
+| --- | --- | --- |
+| **1xx** | Informational | Request received; server is continuing processing |
+| **2xx** | Success | Request was received, understood, and accepted |
+| **3xx** | Redirection | Client must follow a new URL or use a cached copy |
+| **4xx** | Client Error | Problem with the request syntax, auth, or target URL |
+| **5xx** | Server Error | Server failed to fulfill a valid request |
 
-### Redirection & Caching (3xx)
-- **301 Moved Permanently:** Permanently redirects users and passes search engine canonical signals to the new URL.
-- **302 Found / 307 Temporary Redirect:** Temporary redirect without replacing the original indexed URL.
-- **304 Not Modified:** Tells the browser its cached copy is still fresh, saving bandwidth.
+## 1xx Informational Responses
 
-### Client Errors (4xx)
-- **400 Bad Request:** Malformed JSON or failed input validation.
-- **401 Unauthorized:** Missing or invalid authentication credentials.
-- **403 Forbidden:** Authenticated user lacks permission for this resource.
-- **404 Not Found:** URL or resource does not exist (critical for SEO so broken URLs aren't treated as soft 404s).
-- **429 Too Many Requests:** Rate limit exceeded; inspect \`Retry-After\` header.
+1xx responses are interim signals sent before the final HTTP response completes. Most browsers and HTTP libraries handle them automatically.
 
-### Server Errors (5xx)
-- **500 Internal Server Error:** Unhandled exception on the server.
-- **502 Bad Gateway / 503 Service Unavailable:** Upstream service down or overloaded during maintenance.`,
+| Code | Name | Common Use |
+| --- | --- | --- |
+| **100** | Continue | Server approves sending a large request body after \`Expect: 100-continue\` |
+| **101** | Switching Protocols | Upgrading an HTTP connection to WebSockets (\`Upgrade: websocket\`) |
+| **103** | Early Hints | Lets browsers preload critical CSS or fonts before the final HTML arrives |
+
+## 2xx Successful Responses (2xx Status Codes)
+
+A **2xx status code** confirms the request succeeded. In REST APIs, picking the right 2xx response communicates whether a resource was read, created, queued, or deleted cleanly.
+
+| Code | Name | Meaning & Practical Example |
+| --- | --- | --- |
+| **200** | OK | Standard success for \`GET\`, \`PUT\`, or \`PATCH\` returning a response body |
+| **201** | Created | A \`POST\` request created a new record; often includes a \`Location\` header |
+| **202** | Accepted | Request accepted for asynchronous background processing (e.g., video transcoding or report export) |
+| **204** | No Content | Request succeeded with an intentionally empty body (standard for \`DELETE\`) |
+| **206** | Partial Content | Server returned a byte range (used for video streaming and resumable file downloads) |
+
+\`\`\`http
+HTTP/1.1 201 Created
+Location: /api/v1/articles/1042
+Content-Type: application/json
+
+{"id":"1042","status":"published"}
+\`\`\`
+
+## 3xx Redirection Responses (3xx Meaning & Redirects)
+
+> **Important:** A **3xx status code is generally NOT an error.** 3xx responses tell browsers, API clients, and search engines that the resource has moved to another URL or that an existing cached copy is still fresh.
+
+| Code | Name | Permanent or Temporary? | Preserves HTTP Method? | Typical Use |
+| --- | --- | --- | --- | --- |
+| **301** | Moved Permanently | Permanent | May change \`POST\` to \`GET\` | Domain or URL migrations for SEO |
+| **302** | Found | Temporary | May change \`POST\` to \`GET\` | Short-term promotions or A/B redirects |
+| **303** | See Other | Temporary | Always switches to \`GET\` | Post/Redirect/Get after form submission |
+| **304** | Not Modified | Cache validation | N/A | Tells browser its cached file matches \`ETag\` |
+| **307** | Temporary Redirect | Temporary | Strictly preserves method & body | Temporary API endpoint redirects |
+| **308** | Permanent Redirect | Permanent | Strictly preserves method & body | Permanent API or HTTPS/www canonical redirects |
+
+\`\`\`http
+HTTP/1.1 301 Moved Permanently
+Location: https://www.devtool.quest/tools/json-formatter
+\`\`\`
+
+### 301 vs. 302 vs. 307 vs. 308 Explained
+
+- **301 vs. 302:** Use **301** when a page moved forever so search engines transfer ranking signals to the new canonical URL. Use **302** only for temporary redirects when the original URL will return.
+- **301 vs. 308 (and 302 vs. 307):** Older HTTP clients sometimes converted a \`POST\` request into a \`GET\` request when following \`301\` or \`302\`. **308** (permanent) and **307** (temporary) guarantee the HTTP method and request body stay unchanged—making them safer for APIs.
+
+### Common Redirect Problems & SEO Implications
+
+- **Redirect chains (\`A → B → C\`):** Every extra hop adds latency and dilutes crawl efficiency. Always point old URLs directly to the final canonical HTTPS URL.
+- **Redirect loops (\`A → B → A\`):** Often caused by conflicting HTTP→HTTPS or \`www\` vs. non-\`www\` rules between a CDN and origin server.
+- **Mixed canonicals:** Make sure your XML sitemap only lists final \`200 OK\` canonical URLs, not \`301\` redirecting URLs.
+
+## 4xx Client Errors (4xx Status Codes)
+
+A **4xx status code** means the client sent a request the server cannot or will not fulfill. Fixing 4xx responses usually requires updating the client URL, headers, credentials, or payload.
+
+| Code | Name | Meaning & Troubleshooting |
+| --- | --- | --- |
+| **400** | Bad Request | Malformed JSON syntax, missing required fields, or invalid query encoding |
+| **401** | Unauthorized | Missing, expired, or invalid authentication token/credentials |
+| **403** | Forbidden | Client is authenticated (or blocked by policy), but lacks permission |
+| **404** | Not Found | No resource exists at the requested URL |
+| **405** | Method Not Allowed | Valid URL, wrong HTTP verb (e.g., sending \`POST\` to a \`GET\`-only route) |
+| **409** | Conflict | State conflict such as duplicate email or concurrent edit version mismatch |
+| **422** | Unprocessable Entity | Valid JSON syntax, but semantic validation failed (e.g., negative price) |
+| **429** | Too Many Requests | Rate limit exceeded; wait according to the \`Retry-After\` header |
+
+### 400 vs. 401 vs. 403 vs. 404 at a Glance
+
+- **400 Bad Request:** Your payload or query parameters are malformed. Check your JSON with our [JSON Validator](/tools/json-validator) or escape symbols with the [URL Encoder & Decoder](/tools/url-encoder-decoder).
+- **401 Unauthorized:** *"Who are you?"* — Supply a valid \`Authorization\` header or sign in again.
+- **403 Forbidden:** *"I know who you are, and you aren't allowed here."* — Re-authenticating with the same account will not fix a \`403\`; permissions must change.
+- **404 Not Found:** The path or ID does not exist. For public websites, returning a real \`404\` (instead of a \`200\` error page) prevents Search Console soft-404 warnings.
+
+## 5xx Server Errors
+
+A **5xx status code** indicates the server encountered an internal failure while processing an apparently valid request.
+
+| Code | Name | Meaning & Likely Cause |
+| --- | --- | --- |
+| **500** | Internal Server Error | Unhandled application exception or misconfiguration on the server |
+| **502** | Bad Gateway | Reverse proxy or CDN received an invalid response from an upstream server |
+| **503** | Service Unavailable | Server is overloaded, restarting, or temporarily in maintenance mode |
+| **504** | Gateway Timeout | Upstream backend or database took too long to respond to the proxy |
+
+## Troubleshooting HTTP Status Codes in Practice
+
+1. **Open DevTools Network Tab or run \`curl -i\`:** Inspect the exact status code, \`Location\` header (for 3xx), and JSON error body (for 4xx/5xx).
+2. **Validate request payloads locally:** Format and syntax-check JSON bodies with our [JSON Formatter](/tools/json-formatter) and [JSON Validator](/tools/json-validator).
+3. **Review REST API design patterns:** Learn how status codes pair with \`GET\`, \`POST\`, \`PUT\`, \`PATCH\`, and \`DELETE\` in our [How to Use a REST API Guide](/blog/what-is-rest-api).`,
   },
 ];

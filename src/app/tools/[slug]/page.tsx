@@ -47,8 +47,8 @@ export async function generateMetadata({
   }
 
   return buildMetadata({
-    title: `${tool.name} — Free Online ${tool.categoryLabel}`,
-    description: tool.description,
+    title: tool.seoTitle || `${tool.name} — Free Online ${tool.categoryLabel}`,
+    description: tool.seoDescription || tool.description,
     path: `/tools/${tool.slug}`,
   });
 }

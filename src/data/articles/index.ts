@@ -3,11 +3,26 @@ import { PART1_DATA_FORMAT_ARTICLES } from "./part1-data-formats";
 import { PART2_WEB_ENGINEERING_ARTICLES } from "./part2-web-engineering";
 import { PART3_TOOLING_PRODUCTIVITY_ARTICLES } from "./part3-tooling-productivity";
 
+export function estimateReadingTimeMin(markdown: string): number {
+  const cleaned = markdown
+    .replace(/```[\s\S]*?```/g, (block) => block.replace(/```[a-zA-Z0-9_-]*/g, " "))
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[#>*`|_-]+/g, " ")
+    .trim();
+  const words = cleaned ? cleaned.split(/\s+/).filter(Boolean).length : 0;
+  return Math.max(1, Math.ceil(words / 225));
+}
+
 export const ARTICLES: Article[] = [
   ...PART1_DATA_FORMAT_ARTICLES,
   ...PART2_WEB_ENGINEERING_ARTICLES,
   ...PART3_TOOLING_PRODUCTIVITY_ARTICLES,
-].sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+]
+  .map((article) => ({
+    ...article,
+    readingTimeMin: estimateReadingTimeMin(article.content),
+  }))
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
 export interface ArticleCategoryMeta {
   slug: string;

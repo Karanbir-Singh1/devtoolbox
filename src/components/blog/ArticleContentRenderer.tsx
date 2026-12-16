@@ -73,7 +73,8 @@ function convertMarkdownChunkToHtml(markdown: string): string {
     }
   };
 
-  for (const line of lines) {
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
     if (line.trim().startsWith("```")) {
       closeList();
       if (!inCode) {
@@ -94,6 +95,47 @@ function convertMarkdownChunkToHtml(markdown: string): string {
     const trimmed = line.trim();
     if (!trimmed) {
       closeList();
+      continue;
+    }
+
+    // Markdown pipe table support
+    const nextTrimmed = lines[i + 1]?.trim() ?? "";
+    if (
+      trimmed.includes("|") &&
+      /^\|?[\s:-]+\|[\s|:-]+$/.test(nextTrimmed)
+    ) {
+      closeList();
+      const splitCells = (row: string) =>
+        row
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((c) => c.trim());
+
+      const headers = splitCells(trimmed);
+      i += 1; // skip separator line
+      const bodyRows: string[][] = [];
+      while (i + 1 < lines.length) {
+        const candidate = lines[i + 1].trim();
+        if (!candidate || !candidate.includes("|")) break;
+        bodyRows.push(splitCells(candidate));
+        i += 1;
+      }
+
+      const theadHtml = `<thead><tr>${headers
+        .map((h) => `<th>${renderInlineHtml(h)}</th>`)
+        .join("")}</tr></thead>`;
+      const tbodyHtml = `<tbody>${bodyRows
+        .map(
+          (cells) =>
+            `<tr>${headers
+              .map((_, idx) => `<td>${renderInlineHtml(cells[idx] ?? "")}</td>`)
+              .join("")}</tr>`
+        )
+        .join("")}</tbody>`;
+      out.push(
+        `<div class="article-table-wrap"><table>${theadHtml}${tbodyHtml}</table></div>`
+      );
       continue;
     }
 

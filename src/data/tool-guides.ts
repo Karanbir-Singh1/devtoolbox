@@ -160,32 +160,33 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
   },
   "css-minifier": {
     whatIs:
-      "The CSS Minifier & Beautifier compresses stylesheets by stripping comments and redundant whitespace while preserving strings and calc() spacing—and also reformats minified CSS back into readable rules.",
+      "The CSS Minifier & Beautifier compresses stylesheets by stripping comments and redundant whitespace while preserving quoted strings, CSS custom properties (--var), and calc() operator spacing—and also reformats minified CSS back into readable rules.",
     keyFeatures: [
-      "Dual mode: Minify CSS for production byte savings or Beautify CSS with 2/4-space indentation.",
-      "Preserves quoted strings and required whitespace around math operators inside calc(...).",
-      "Displays original byte size, output byte size, and exact percentage saved.",
+      "Dual mode: Minify CSS for production byte savings or Beautify CSS with 2-space or 4-space indentation.",
+      "Preserves quoted strings, CSS custom properties, and required whitespace around + and - operators inside calc(...).",
+      "Displays original byte size, output byte size, and exact percentage saved for quick CSS minification tests.",
     ],
     useCases: [
-      "Shrinking inline critical CSS before embedding in <style> tags to improve First Contentful Paint.",
+      "Shrinking inline critical CSS before embedding in <style> tags to reduce transfer size and improve First Contentful Paint.",
+      "Running a quick CSS minification test to estimate byte savings before configuring a build pipeline.",
       "Unpacking a minified third-party .min.css bundle during layout debugging.",
-      "Cleaning up legacy stylesheets with inconsistent spacing and comments.",
     ],
     commonMistakes: [
-      "Stripping spaces around + or - inside CSS calc(100% - 2rem), which breaks the expression in browsers.",
-      "Relying on manual minification for multi-file apps instead of integrating PostCSS/Lightning CSS in your build pipeline.",
+      "Stripping spaces around + or - inside CSS calc(100% - var(--gap)), which invalidates the expression in browsers.",
+      "Relying on manual minification for multi-file apps instead of integrating PostCSS or Lightning CSS in CI/CD.",
     ],
     limitationsAndSecurity: [
       "Does not rewrite color hex codes, merge duplicate selectors, or perform vendor-prefix transformations.",
+      "Minification reduces raw transfer size, though production servers should also enable Brotli or Gzip compression for maximum savings.",
       "Avoid minifying invalid CSS with unclosed braces or unterminated /* comments.",
     ],
     sampleExample: {
-      title: "Minifying a component stylesheet",
-      inputLabel: "Source CSS",
-      input: "/* Card */\n.box {\n  width: calc(100% - 24px);\n  padding: 16px;\n}",
-      outputLabel: "Minified CSS",
-      output: ".box{width:calc(100% - 24px);padding:16px}",
-      notes: "Notice calc(100% - 24px) preserves spaces around the '-' operator per the CSS Values specification.",
+      title: "Minifying a stylesheet with custom properties and calc()",
+      inputLabel: "Source CSS (95 bytes)",
+      input: "/* Card */\n:root {\n  --gap: 24px;\n}\n.box {\n  width: calc(100% - var(--gap));\n  padding: 16px;\n}",
+      outputLabel: "Minified CSS (65 bytes — 32% smaller)",
+      output: ":root{--gap:24px}.box{width:calc(100% - var(--gap));padding:16px}",
+      notes: "Custom properties (--gap) and spaces around '-' inside calc() remain intact per the CSS Values specification.",
     },
   },
   "javascript-minifier": {
@@ -270,7 +271,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
       inputLabel: "Sample Text",
       input: "DevToolBox runs locally in your browser. Zero server uploads.",
       outputLabel: "Computed Metrics",
-      output: "Words: 10 | Characters: 59 | No Spaces: 50 | Sentences: 2 | Reading Time: 1 min",
+      output: "Words: 9 | Characters: 61 | No Spaces: 53 | Sentences: 2 | Reading Time: 1 min",
     },
   },
   "character-counter": {
@@ -514,14 +515,16 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
   },
   "percentage-calculator": {
     whatIs:
-      "The Percentage Calculator solves three essential percentage equations simultaneously—X% of Y, X as a percentage of Y, and percentage increase/decrease—showing the exact formula for every result.",
+      "The Percentage Calculator & Percentage Finder solves three essential percentage formulas simultaneously—X% of a number, what percent X is of Y, and percentage increase or decrease—showing every worked formula live.",
     keyFeatures: [
-      "Live calculation with division-by-zero protection.",
-      "Displays transparent step-by-step formulas rounded cleanly to 4 decimal places.",
+      "Percentage of a number: (X ÷ 100) × Y — ideal for shopping discounts, tips, and sales tax.",
+      "Percentage finder: (X ÷ Y) × 100 — ideal for exam marks percentages and progress ratios.",
+      "Percentage increase and decrease: ((New − Old) ÷ |Old|) × 100 with division-by-zero protection.",
     ],
     useCases: [
-      "Measuring bundle size reductions, API latency improvements, or error budget percentages.",
-      "Verifying invoice discounts, tax rates, and month-over-month growth metrics.",
+      "Calculating exam marks percentages (e.g., 425 out of 500 = 85%).",
+      "Checking shopping discounts (e.g., 20% off $250 saves $50, final price $200) and price markups.",
+      "Measuring bundle size reductions, API latency improvements, and month-over-month growth rates.",
     ],
     commonMistakes: [
       "Using the new value as the denominator instead of the original baseline when computing percentage change.",
@@ -531,11 +534,13 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
       "Uses standard IEEE-754 floating-point math rounded to 4 decimal places; verify statutory financial or tax figures independently.",
     ],
     sampleExample: {
-      title: "Measuring bundle size savings",
-      inputLabel: "From 120 KB to 90 KB",
-      input: "From: 120, To: 90",
-      outputLabel: "Result & Formula",
-      output: "-25% (decrease)  |  ((90 - 120) ÷ |120|) × 100 = -25%",
+      title: "Worked examples: discount, exam marks, and percentage change",
+      inputLabel: "Three Common Percentage Queries",
+      input: "1) 20% of 250 (discount)\n2) 425 is what % of 500 (exam marks)\n3) Change from 120 to 90 (decrease)\n4) Change from 80 to 100 (increase)",
+      outputLabel: "Verified Results & Formulas",
+      output:
+        "1) (20 ÷ 100) × 250 = 50\n2) (425 ÷ 500) × 100 = 85%\n3) ((90 - 120) ÷ |120|) × 100 = -25% (decrease)\n4) ((100 - 80) ÷ |80|) × 100 = +25% (increase)",
+      notes: "All three calculator modes update simultaneously above with zero server round-trips.",
     },
   },
   "age-calculator": {

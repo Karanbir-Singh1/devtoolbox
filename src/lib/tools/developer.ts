@@ -203,7 +203,7 @@ export function minifyCssCode(css: string): string {
   });
 
   const calcs: string[] = [];
-  tokenized = tokenized.replace(/calc\(([^()]+)\)/gi, (_, expr: string) => {
+  tokenized = tokenized.replace(/calc\(((?:[^()]|\([^()]*\))+)\)/gi, (_, expr: string) => {
     const cleaned = expr.replace(/\s+/g, " ").trim();
     const idx = calcs.push(`calc(${cleaned})`) - 1;
     return `__CSS_CALC_${idx}__`;

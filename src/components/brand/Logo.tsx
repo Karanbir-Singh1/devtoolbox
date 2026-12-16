@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TOOLS } from "@/data/tools";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -35,7 +36,7 @@ export function Logo({ className, showTagline = false }: LogoProps) {
         </span>
         {showTagline && (
           <span className="mt-0.5 text-[11px] font-normal text-muted-foreground">
-            The Developer Universe · 33 Free Utilities
+            The Developer Universe · {TOOLS.length} Free Utilities
           </span>
         )}
       </span>

@@ -81,13 +81,16 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "json-validator",
     name: "JSON Validator",
+    seoTitle: "Free JSON Validator Online – Validate JSON Syntax & Line Errors",
     shortDescription: "Validate JSON syntax with line and column error diagnostics plus structure summary.",
     description:
       "Check whether a JSON document conforms to RFC 8259 syntax rules, inspect line and column error locations, and view key, depth, and byte statistics.",
+    seoDescription:
+      "Validate JSON online instantly against strict RFC 8259 syntax rules. Detect trailing commas, missing commas, unquoted keys, and exact line/column errors locally in your browser.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "CheckCircle2",
-    keywords: ["json", "validator", "lint", "syntax", "check", "error"],
+    keywords: ["json", "validator", "validate json", "json validated", "lint", "syntax", "check", "error"],
     popular: true,
     supportsDownload: false,
     exampleInput: '{\n  "service": "api-gateway",\n  "status": "healthy",\n  "endpoints": ["/v1/users", "/v1/tools"],\n  "latencyMs": 24\n}',
@@ -110,19 +113,22 @@ export const TOOLS: ToolDefinition[] = [
         answer: "Standard JSON does not allow // or /* */ comments. Formats like JSONC or JSON5 allow comments, but standard JSON parsers will reject them.",
       },
     ],
-    relatedToolSlugs: ["json-formatter", "html-formatter", "javascript-minifier"],
+    relatedToolSlugs: ["json-formatter", "json-schema-validator", "json-to-csv"],
     relatedArticleSlugs: ["how-to-validate-json-data", "what-is-json-and-how-does-it-work", "what-is-rest-api"],
   },
   {
     slug: "base64-encoder-decoder",
     name: "Base64 Encoder & Decoder",
+    seoTitle: "Base64 Encoder & Decoder – Free Online UTF-8 Base64 Tool",
     shortDescription: "Encode text to Base64 or decode Base64 strings safely with full UTF-8 support.",
     description:
       "Convert plain UTF-8 text into standard or URL-safe Base64 strings and decode Base64 payloads back into readable text right in your browser.",
+    seoDescription:
+      "Free online Base64 encoder and decoder with full UTF-8 Unicode support and URL-safe Base64url mode. Convert text and tokens locally in your browser with zero uploads.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Binary",
-    keywords: ["base64", "encode", "decode", "utf8", "urlsafe", "token"],
+    keywords: ["base64", "base64 encoder", "base64 decoder", "encode", "decode", "utf8", "urlsafe", "token"],
     popular: true,
     supportsDownload: true,
     exampleInput: "DevToolBox supports UTF-8 characters like café, €100, and 🚀!",
@@ -146,19 +152,22 @@ export const TOOLS: ToolDefinition[] = [
         answer: "URL-safe Base64 replaces + and / with - and _ and optionally omits = padding so the string can travel safely inside URLs and filenames.",
       },
     ],
-    relatedToolSlugs: ["url-encoder-decoder", "json-formatter", "uuid-generator"],
-    relatedArticleSlugs: ["base64-encoding-explained", "how-url-encoding-works", "how-apis-work"],
+    relatedToolSlugs: ["base64-image-converter", "url-encoder-decoder", "sha-hash-generator"],
+    relatedArticleSlugs: ["base64-encoding-explained", "how-url-encoding-works", "what-is-rest-api"],
   },
   {
     slug: "url-encoder-decoder",
     name: "URL Encoder & Decoder",
+    seoTitle: "URL Encoder & Decoder – Percent Encoding Online Tool",
     shortDescription: "Percent-encode query parameters or decode complex URLs with query inspection.",
     description:
       "Safely encode or decode URLs and query string components using standard RFC 3986 percent-encoding, with automatic query parameter breakdown.",
+    seoDescription:
+      "Encode and decode URLs and query parameters online using RFC 3986 percent encoding. Supports encodeURIComponent, encodeURI, UTF-8 Unicode text, and query string parsing.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Link2",
-    keywords: ["url", "encode", "decode", "percent", "query string", "uri"],
+    keywords: ["url", "percent encoding", "url encoding", "encode", "decode", "query string", "uri"],
     supportsDownload: false,
     exampleInput: "https://example.com/search?q=json formatter & tools&lang=en-US&tag=web dev",
     instructions: [
@@ -221,13 +230,16 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "css-minifier",
     name: "CSS Minifier & Beautifier",
+    seoTitle: "CSS Minifier & Beautifier – Minify CSS Online Free",
     shortDescription: "Compress stylesheets or beautify minified CSS with calc() protection and byte stats.",
     description:
       "Minify CSS by removing comments and redundant whitespace while preserving strings and calc() operators, or beautify compact stylesheets with 2- or 4-space indentation.",
+    seoDescription:
+      "Free online CSS minifier and beautifier with instant byte-size savings. Run a CSS minification test while preserving strings, custom properties, and calc() expressions.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "FileCode2",
-    keywords: ["css", "minify", "beautify", "format", "compress", "stylesheet", "optimize"],
+    keywords: ["css", "css minify", "minify css", "css minifier", "css minification test", "beautify", "compress", "stylesheet"],
     supportsDownload: true,
     exampleInput: "/* Primary card style */\n.card {\n  background-color: #ffffff;\n  width: calc(100% - 24px);\n  border: 1px solid #e2e8f0;\n  padding: 16px 24px;\n}\n\n.card:hover {\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);\n}",
     instructions: [
@@ -682,13 +694,16 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "percentage-calculator",
     name: "Percentage Calculator",
+    seoTitle: "Free Percentage Calculator – Increase, Decrease & Percentage Finder",
     shortDescription: "Compute percentages, percentage share, and percentage change with step-by-step math.",
     description:
       "Solve everyday percentage problems cleanly: find X% of Y, determine what percentage X is of Y, and calculate percentage increase or decrease.",
+    seoDescription:
+      "Free online percentage calculator and percentage finder. Instantly compute X% of a number, exam marks percentage, shopping discounts, and percentage increase or decrease with formulas.",
     category: "productivity",
     categoryLabel: "Productivity Tools",
     iconName: "Percent",
-    keywords: ["percentage", "percent", "discount", "growth", "ratio", "calculator"],
+    keywords: ["percentage calculator", "percentage finder", "percent", "percentage increase", "percentage decrease", "discount", "marks percentage"],
     supportsDownload: false,
     exampleInput: "20% of 250 = 50",
     instructions: [

@@ -327,6 +327,30 @@
   @apply text-primary underline underline-offset-4 hover:opacity-80;
 }
 
+.article-prose .article-table-wrap {
+  @apply my-6 overflow-x-auto rounded-xl border border-border bg-card;
+}
+
+.article-prose table {
+  @apply w-full border-collapse text-left text-sm;
+}
+
+.article-prose thead {
+  @apply border-b border-border bg-elevated text-xs font-semibold uppercase tracking-wider text-foreground;
+}
+
+.article-prose th {
+  @apply px-4 py-3 font-mono;
+}
+
+.article-prose td {
+  @apply border-b border-border/70 px-4 py-3 align-top text-muted-foreground;
+}
+
+.article-prose tbody tr:last-child td {
+  @apply border-b-0;
+}
+
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

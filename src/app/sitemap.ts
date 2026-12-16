@@ -16,9 +16,11 @@ function buildSitemapUrl(baseUrl: string, path: string): string {
   return `${baseUrl}/${cleanPath}`;
 }
 
+const STATIC_LAST_MODIFIED = new Date("2026-12-16T00:00:00.000Z");
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSitemapBaseUrl();
-  const now = new Date();
+  const fallbackDate = STATIC_LAST_MODIFIED;
 
   const [tools, articles] = await Promise.all([
     getAllToolsWithOverrides(),
@@ -26,27 +28,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: buildSitemapUrl(baseUrl, "/"), lastModified: now, changeFrequency: "weekly", priority: 1.0 },
-    { url: buildSitemapUrl(baseUrl, "/tools"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: buildSitemapUrl(baseUrl, "/tools/developer"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
-    { url: buildSitemapUrl(baseUrl, "/tools/text"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
-    { url: buildSitemapUrl(baseUrl, "/tools/productivity"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
-    { url: buildSitemapUrl(baseUrl, "/tutorials"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
-    { url: buildSitemapUrl(baseUrl, "/blog"), lastModified: now, changeFrequency: "daily", priority: 0.9 },
-    { url: buildSitemapUrl(baseUrl, "/about"), lastModified: now, changeFrequency: "monthly", priority: 0.5 },
-    { url: buildSitemapUrl(baseUrl, "/contact"), lastModified: now, changeFrequency: "monthly", priority: 0.5 },
-    { url: buildSitemapUrl(baseUrl, "/privacy-policy"), lastModified: now, changeFrequency: "monthly", priority: 0.4 },
-    { url: buildSitemapUrl(baseUrl, "/cookie-policy"), lastModified: now, changeFrequency: "monthly", priority: 0.4 },
-    { url: buildSitemapUrl(baseUrl, "/terms"), lastModified: now, changeFrequency: "monthly", priority: 0.4 },
-    { url: buildSitemapUrl(baseUrl, "/disclaimer"), lastModified: now, changeFrequency: "monthly", priority: 0.4 },
-    { url: buildSitemapUrl(baseUrl, "/sitemap"), lastModified: now, changeFrequency: "weekly", priority: 0.4 },
+    { url: buildSitemapUrl(baseUrl, "/"), lastModified: fallbackDate, changeFrequency: "weekly", priority: 1.0 },
+    { url: buildSitemapUrl(baseUrl, "/tools"), lastModified: fallbackDate, changeFrequency: "weekly", priority: 0.9 },
+    { url: buildSitemapUrl(baseUrl, "/tools/developer"), lastModified: fallbackDate, changeFrequency: "weekly", priority: 0.85 },
+    { url: buildSitemapUrl(baseUrl, "/tools/text"), lastModified: fallbackDate, changeFrequency: "weekly", priority: 0.85 },
+    { url: buildSitemapUrl(baseUrl, "/tools/productivity"), lastModified: fallbackDate, changeFrequency: "weekly", priority: 0.85 },
+    { url: buildSitemapUrl(baseUrl, "/tutorials"), lastModified: fallbackDate, changeFrequency: "weekly", priority: 0.85 },
+    { url: buildSitemapUrl(baseUrl, "/blog"), lastModified: fallbackDate, changeFrequency: "daily", priority: 0.9 },
+    { url: buildSitemapUrl(baseUrl, "/about"), lastModified: fallbackDate, changeFrequency: "monthly", priority: 0.5 },
+    { url: buildSitemapUrl(baseUrl, "/contact"), lastModified: fallbackDate, changeFrequency: "monthly", priority: 0.5 },
+    { url: buildSitemapUrl(baseUrl, "/privacy-policy"), lastModified: fallbackDate, changeFrequency: "monthly", priority: 0.4 },
+    { url: buildSitemapUrl(baseUrl, "/cookie-policy"), lastModified: fallbackDate, changeFrequency: "monthly", priority: 0.4 },
+    { url: buildSitemapUrl(baseUrl, "/terms"), lastModified: fallbackDate, changeFrequency: "monthly", priority: 0.4 },
+    { url: buildSitemapUrl(baseUrl, "/disclaimer"), lastModified: fallbackDate, changeFrequency: "monthly", priority: 0.4 },
+    { url: buildSitemapUrl(baseUrl, "/sitemap"), lastModified: fallbackDate, changeFrequency: "weekly", priority: 0.4 },
   ];
 
   const toolRoutes: MetadataRoute.Sitemap = tools
     .filter((tool) => Boolean(tool.slug?.trim()))
     .map((tool) => ({
       url: buildSitemapUrl(baseUrl, `/tools/${encodeURIComponent(tool.slug.trim())}`),
-      lastModified: now,
+      lastModified: fallbackDate,
       changeFrequency: "monthly",
       priority: 0.8,
     }));
@@ -55,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((article) => Boolean(article.slug?.trim()))
     .map((article) => ({
       url: buildSitemapUrl(baseUrl, `/blog/${encodeURIComponent(article.slug.trim())}`),
-      lastModified: toValidDate(article.updatedAt || article.publishedAt, now),
+      lastModified: toValidDate(article.updatedAt || article.publishedAt, fallbackDate),
       changeFrequency: "monthly",
       priority: 0.75,
     }));

@@ -474,7 +474,7 @@ export function HeroUniverse() {
                   </div>
                 ) : (
                   <div className="min-h-[188px] space-y-3 rounded-xl border border-[#27272f] bg-[#050505] p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
-                    <p className="tok-comment">{"/* Minified output (148B → 92B) */"}</p>
+                    <p className="tok-comment">{"/* Minified output (148B → 87B) */"}</p>
                     <p className="break-all text-[#c0c7d1]">
                       .hero&#123;display:grid;gap:1.5rem;padding:2rem;border:1px solid
                       #27272f;border-radius:1rem&#125;

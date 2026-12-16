@@ -1,7 +1,9 @@
 export interface Article {
   slug: string;
   title: string;
+  seoTitle?: string;
   excerpt: string;
+  seoDescription?: string;
   category: string;
   categorySlug: string;
   tags: string[];

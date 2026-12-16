@@ -546,7 +546,7 @@ export default async function HomePage() {
                   Navigate at Thought Speed.
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Hit <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs">⌘K</kbd> from any page to jump across all 22 utilities, load sample data in one click, and copy results cleanly.
+                  Hit <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs">⌘K</kbd> from any page to jump across all {tools.length} utilities, load sample data in one click, and copy results cleanly.
                 </p>
               </SpotlightCard>
 

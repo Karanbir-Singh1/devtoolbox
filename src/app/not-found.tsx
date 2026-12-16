@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, Search, Wrench } from "lucide-react";
+import { TOOLS } from "@/data/tools";
 
 export default function NotFound() {
   return (
@@ -14,8 +15,8 @@ export default function NotFound() {
         We couldn&apos;t find that page
       </h1>
       <p className="mt-3 text-base text-muted-foreground leading-relaxed">
-        The URL may have moved or been mistyped. Jump back to the homepage or search all 22
-        developer, text, and productivity tools.
+        The URL may have moved or been mistyped. Jump back to the homepage or search all{" "}
+        {TOOLS.length} developer, text, and productivity tools.
       </p>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
+import { TOOLS } from "@/data/tools";
+import { ARTICLES } from "@/data/articles";
 import { Logo } from "@/components/brand/Logo";
 import { useConsent } from "@/components/consent/ConsentManager";
 
@@ -20,8 +22,8 @@ export function SiteFooter() {
           <div className="space-y-4">
             <Logo showTagline />
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Your entire development workflow, intelligently simplified. 33 browser-side tools and
-              20 original engineering guides — free forever.
+              Your entire development workflow, intelligently simplified. {TOOLS.length} browser-side tools and{" "}
+              {ARTICLES.length} original engineering guides — free forever.
             </p>
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated px-3 py-1 text-[11px] font-medium text-titanium">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
@@ -36,7 +38,7 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
               <li>
                 <Link href="/tools" className="transition-colors hover:text-primary">
-                  All Tools (33)
+                  All Tools ({TOOLS.length})
                 </Link>
               </li>
               <li>

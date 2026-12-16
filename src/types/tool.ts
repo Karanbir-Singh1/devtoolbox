@@ -26,8 +26,10 @@ export interface ToolGuideContent {
 export interface ToolDefinition {
   slug: string;
   name: string;
+  seoTitle?: string;
   shortDescription: string;
   description: string;
+  seoDescription?: string;
   category: ToolCategory;
   categoryLabel: string;
   iconName: string;
