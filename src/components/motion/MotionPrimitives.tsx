@@ -62,11 +62,11 @@ export function Reveal({
 
   const hiddenTransform =
     direction === "up"
-      ? "translate-y-5"
+      ? "translate-y-2"
       : direction === "left"
-      ? "-translate-x-5"
+      ? "-translate-x-2"
       : direction === "right"
-      ? "translate-x-5"
+      ? "translate-x-2"
       : "";
 
   return (
@@ -74,7 +74,7 @@ export function Reveal({
       ref={ref}
       style={armed ? { transitionDelay: `${delay}ms` } : undefined}
       className={cn(
-        armed && "transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform]",
+        armed && "transition-[opacity,transform] duration-300 ease-out will-change-[opacity,transform]",
         armed && !visible ? `opacity-0 ${hiddenTransform}` : "opacity-100 translate-x-0 translate-y-0",
         className
       )}
@@ -97,7 +97,7 @@ interface SpotlightCardProps {
 export function SpotlightCard({
   children,
   className,
-  spotlightColor = "rgba(59, 130, 246, 0.14)",
+  spotlightColor = "rgba(192, 199, 209, 0.08)",
 }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ x: number; y: number; active: boolean }>({
@@ -183,7 +183,7 @@ export function ScrollProgressBar() {
       className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-transparent"
     >
       <div
-        className="h-full bg-gradient-to-r from-blue-500 via-violet-500 to-cyan-400 transition-[width] duration-100 ease-out"
+        className="h-full bg-gradient-to-r from-titanium/40 via-titanium to-primary transition-[width] duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

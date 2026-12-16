@@ -376,9 +376,9 @@ export function LivePlayground() {
           </div>
 
           {/* Transformed Output */}
-          <div className="relative flex flex-col bg-[#070b16] p-4 text-slate-100 sm:p-5">
+          <div className="relative flex flex-col bg-[#0a0a0c] p-4 text-[#f5f5f7] sm:p-5">
             <div className="mb-2 flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-2 font-mono font-semibold text-slate-200">
+              <span className="inline-flex items-center gap-2 font-mono font-semibold text-[#f5f5f7]">
                 <span
                   className={cn(
                     "h-2 w-2 rounded-full transition-colors",
@@ -387,7 +387,7 @@ export function LivePlayground() {
                 />
                 TRANSFORMED OUTPUT
               </span>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[11px] text-[#a1a1aa]">
                 {outputBytes} B
                 {mode === "css" && inputBytes > 0 && outputBytes > 0
                   ? ` · saved ${Math.max(0, Math.round(((inputBytes - outputBytes) / inputBytes) * 100))}%`
@@ -397,10 +397,10 @@ export function LivePlayground() {
 
             <div
               className={cn(
-                "min-h-[240px] flex-1 overflow-auto rounded-xl border bg-slate-950/90 p-3.5 font-mono text-xs leading-relaxed transition-all duration-300",
+                "min-h-[240px] flex-1 overflow-auto rounded-xl border bg-[#050505] p-3.5 font-mono text-xs leading-relaxed transition-all duration-200",
                 pulse
-                  ? "border-cyan-400/70 shadow-[0_0_24px_-6px_rgba(34,211,238,0.45)]"
-                  : "border-slate-800/90"
+                  ? "border-[#6366f1]/70 shadow-glow"
+                  : "border-[#27272f]"
               )}
             >
               {result.error ? (
@@ -409,11 +409,11 @@ export function LivePlayground() {
                   <span>{result.error}</span>
                 </div>
               ) : !result.output ? (
-                <p className="text-slate-500">Enter input on the left to see live output...</p>
+                <p className="text-[#71717a]">Enter input on the left to see live output...</p>
               ) : mode === "json" ? (
                 <div className="space-y-0.5">{renderHighlightedJson(result.output)}</div>
               ) : (
-                <code className="break-all text-cyan-300">{result.output}</code>
+                <code className="break-all text-[#c0c7d1]">{result.output}</code>
               )}
             </div>
           </div>

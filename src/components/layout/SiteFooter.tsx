@@ -10,10 +10,10 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-24 border-t border-border bg-secondary/50">
+    <footer className="relative mt-24 border-t border-border bg-secondary">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-titanium/45 to-transparent"
       />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
@@ -23,8 +23,8 @@ export function SiteFooter() {
               Your entire development workflow, intelligently simplified. 33 browser-side tools and
               20 original engineering guides — free forever.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated px-3 py-1 text-[11px] font-medium text-titanium">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
               100% Local Browser Processing
             </div>
           </div>

@@ -55,9 +55,9 @@ export function ToolActionBar({
           <button
             type="button"
             onClick={onLoadExample}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-secondary/80 px-3.5 py-2 text-xs font-semibold text-foreground transition-all hover:border-primary/40 hover:bg-muted active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-elevated px-3.5 py-2 text-xs font-semibold text-foreground transition-all duration-200 hover:border-titanium/50 hover:bg-muted active:scale-[0.98]"
           >
-            <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+            <Sparkles className="h-3.5 w-3.5 text-titanium" aria-hidden="true" />
             Load Example
           </button>
         )}

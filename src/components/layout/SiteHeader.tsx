@@ -43,14 +43,14 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
+      <header className="sticky top-0 z-40 border-b border-border/85 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
         {announcement && (
-          <div className="bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-600 px-4 py-2 text-center text-xs font-medium text-white">
+          <div className="border-b border-border bg-elevated px-4 py-2 text-center text-xs font-medium text-foreground">
             <span>{announcement.message}</span>
             {announcement.linkHref && announcement.linkLabel && (
               <Link
                 href={announcement.linkHref}
-                className="ml-2 font-semibold underline underline-offset-2 hover:opacity-90"
+                className="ml-2 font-semibold text-primary underline underline-offset-2 hover:opacity-85"
               >
                 {announcement.linkLabel}
               </Link>
@@ -61,7 +61,7 @@ export function SiteHeader({
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Logo />
 
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 rounded-full border border-border/70 bg-secondary/60 p-1">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 rounded-full border border-border bg-elevated/90 p-1 shadow-card">
             {NAV_LINKS.map((item) => {
               const active =
                 item.href === "/tools"
@@ -72,9 +72,9 @@ export function SiteHeader({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200",
+                    "relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-200",
                     active
-                      ? "bg-card text-foreground shadow-sm ring-1 ring-border"
+                      ? "bg-muted text-foreground ring-1 ring-border"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -89,11 +89,11 @@ export function SiteHeader({
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Open quick tool search"
-              className="group inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/80 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-primary/40 hover:bg-card hover:text-foreground"
+              className="group inline-flex items-center gap-2 rounded-xl border border-border bg-elevated px-3 py-1.5 text-xs font-medium text-muted-foreground transition-all duration-200 hover:border-titanium/50 hover:bg-muted/70 hover:text-foreground"
             >
-              <Search className="h-3.5 w-3.5 text-primary transition-transform group-hover:scale-110" aria-hidden="true" />
+              <Search className="h-3.5 w-3.5 text-titanium transition-colors group-hover:text-primary" aria-hidden="true" />
               <span className="hidden sm:inline">Quick Search</span>
-              <kbd className="hidden md:inline-flex items-center rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+              <kbd className="hidden md:inline-flex items-center rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
                 ⌘K
               </kbd>
             </button>
@@ -102,12 +102,12 @@ export function SiteHeader({
               type="button"
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-secondary/80 text-foreground transition-all hover:border-primary/40 hover:bg-card"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-elevated text-foreground transition-all duration-200 hover:border-titanium/50 hover:bg-muted/70"
             >
               {theme === "dark" ? (
-                <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
+                <Sun className="h-4 w-4 text-titanium" aria-hidden="true" />
               ) : (
-                <Moon className="h-4 w-4 text-blue-600" aria-hidden="true" />
+                <Moon className="h-4 w-4 text-foreground" aria-hidden="true" />
               )}
             </button>
 
@@ -117,7 +117,7 @@ export function SiteHeader({
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-menu"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-secondary/80 text-foreground hover:bg-muted lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-elevated text-foreground transition-colors duration-200 hover:bg-muted lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

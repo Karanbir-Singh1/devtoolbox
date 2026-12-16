@@ -19,7 +19,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
         const panelId = `faq-panel-${idx}`;
         const btnId = `faq-btn-${idx}`;
         return (
-          <div key={item.question} className="transition-colors hover:bg-secondary/30">
+          <div key={item.question} className="transition-colors duration-200 hover:bg-muted/40">
             <button
               id={btnId}
               type="button"
@@ -33,8 +33,8 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               </span>
               <span
                 className={cn(
-                  "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary text-primary transition-transform duration-300",
-                  isOpen && "rotate-180 border-primary/40 bg-primary/10"
+                  "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-elevated text-titanium transition-all duration-200",
+                  isOpen && "rotate-180 border-primary/40 bg-primary/10 text-primary"
                 )}
               >
                 <ChevronDown className="h-4 w-4" aria-hidden="true" />
@@ -45,7 +45,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               role="region"
               aria-labelledby={btnId}
               className={cn(
-                "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
+                "grid transition-[grid-template-rows,opacity] duration-200 ease-out",
                 isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               )}
             >

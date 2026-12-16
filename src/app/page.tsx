@@ -215,13 +215,13 @@ export default async function HomePage() {
               {/* Prominent Flagship Tool */}
               {flagshipTool && (
                 <SpotlightCard
-                  spotlightColor="rgba(59, 130, 246, 0.18)"
+                  spotlightColor="rgba(192, 199, 209, 0.08)"
                   className="dtq-border-beam flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8 lg:col-span-7"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] font-semibold text-primary">
-                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated px-3 py-1 font-mono text-[11px] font-semibold text-titanium">
+                        <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                         FLAGSHIP UTILITY
                       </span>
                       <span className="font-mono text-xs text-muted-foreground">
@@ -230,7 +230,7 @@ export default async function HomePage() {
                     </div>
 
                     <div className="mt-6 flex items-center gap-3.5">
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-glow">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-primary/40 bg-primary text-primary-foreground shadow-glow">
                         <ToolIcon name={flagshipTool.iconName} className="h-6 w-6" />
                       </span>
                       <div>
@@ -247,8 +247,8 @@ export default async function HomePage() {
                       {flagshipTool.description}
                     </p>
 
-                    <div className="mt-6 rounded-xl border border-slate-800 bg-[#070b16] p-4 font-mono text-xs text-slate-200">
-                      <div className="flex items-center justify-between border-b border-slate-800/80 pb-2 text-[10px] text-slate-400">
+                    <div className="mt-6 rounded-xl border border-[#27272f] bg-[#0a0a0c] p-4 font-mono text-xs text-[#f5f5f7]">
+                      <div className="flex items-center justify-between border-b border-[#27272f] pb-2 text-[10px] text-[#a1a1aa]">
                         <span>format-preview.json</span>
                         <span className="text-emerald-400">✓ Valid · Sorted A–Z</span>
                       </div>
@@ -357,10 +357,10 @@ export default async function HomePage() {
             </div>
 
             <div className="relative">
-              {/* Connecting horizontal gradient beam on desktop */}
+              {/* Connecting horizontal hairline on desktop */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-8 right-8 top-9 hidden h-px bg-gradient-to-r from-blue-500/40 via-violet-500/50 to-emerald-500/40 lg:block"
+                className="pointer-events-none absolute left-8 right-8 top-9 hidden h-px bg-gradient-to-r from-transparent via-titanium/35 to-transparent lg:block"
               />
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -496,33 +496,33 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
               <SpotlightCard
-                spotlightColor="rgba(16, 185, 129, 0.16)"
-                className="rounded-2xl border border-border bg-[#070b16] p-6 text-slate-100 sm:p-8 md:col-span-7"
+                spotlightColor="rgba(192, 199, 209, 0.08)"
+                className="rounded-2xl border border-[#27272f] bg-[#0a0a0c] p-6 text-[#f5f5f7] shadow-card sm:p-8 md:col-span-7"
               >
                 <div className="flex items-center gap-2 font-mono text-xs text-emerald-400">
                   <Lock className="h-4 w-4" aria-hidden="true" />
                   <span>PRIVACY BY ARCHITECTURE</span>
                 </div>
                 <div className="mt-5 flex flex-wrap items-baseline gap-3">
-                  <span className="font-display text-5xl font-bold tracking-tight text-white sm:text-6xl">
+                  <span className="font-display text-5xl font-bold tracking-tight text-[#f5f5f7] sm:text-6xl">
                     0 KB
                   </span>
-                  <span className="font-mono text-sm text-slate-400">
+                  <span className="font-mono text-sm text-[#a1a1aa]">
                     sent to external servers
                   </span>
                 </div>
-                <p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-300">
+                <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#a1a1aa]">
                   Your API responses, auth tokens, passwords, and drafts never leave browser memory.
                   Every transformation runs strictly client-side with native Web APIs.
                 </p>
               </SpotlightCard>
 
               <SpotlightCard
-                spotlightColor="rgba(6, 182, 212, 0.16)"
-                className="rounded-2xl border border-border bg-card p-6 sm:p-8 md:col-span-5"
+                spotlightColor="rgba(192, 199, 209, 0.08)"
+                className="rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8 md:col-span-5"
               >
-                <div className="flex items-center gap-2 font-mono text-xs text-cyan-500 dark:text-cyan-400">
-                  <Zap className="h-4 w-4" aria-hidden="true" />
+                <div className="flex items-center gap-2 font-mono text-xs text-titanium">
+                  <Zap className="h-4 w-4 text-primary" aria-hidden="true" />
                   <span>INSTANT ACCESS</span>
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-bold text-foreground">
@@ -535,11 +535,11 @@ export default async function HomePage() {
               </SpotlightCard>
 
               <SpotlightCard
-                spotlightColor="rgba(139, 92, 246, 0.16)"
-                className="rounded-2xl border border-border bg-card p-6 sm:p-8 md:col-span-5"
+                spotlightColor="rgba(192, 199, 209, 0.08)"
+                className="rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8 md:col-span-5"
               >
-                <div className="flex items-center gap-2 font-mono text-xs text-violet-500 dark:text-violet-400">
-                  <Command className="h-4 w-4" aria-hidden="true" />
+                <div className="flex items-center gap-2 font-mono text-xs text-titanium">
+                  <Command className="h-4 w-4 text-primary" aria-hidden="true" />
                   <span>KEYBOARD-FIRST UX</span>
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-bold text-foreground">
@@ -551,11 +551,11 @@ export default async function HomePage() {
               </SpotlightCard>
 
               <SpotlightCard
-                spotlightColor="rgba(59, 130, 246, 0.16)"
-                className="rounded-2xl border border-border bg-secondary/70 p-6 sm:p-8 md:col-span-7"
+                spotlightColor="rgba(192, 199, 209, 0.08)"
+                className="rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8 md:col-span-7"
               >
-                <div className="flex items-center gap-2 font-mono text-xs text-primary">
-                  <Cpu className="h-4 w-4" aria-hidden="true" />
+                <div className="flex items-center gap-2 font-mono text-xs text-titanium">
+                  <Cpu className="h-4 w-4 text-primary" aria-hidden="true" />
                   <span>STANDARDS-COMPLIANT ENGINES</span>
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-bold text-foreground">
@@ -765,31 +765,31 @@ export default async function HomePage() {
         <Reveal>
           <section
             aria-labelledby="final-cta-heading"
-            className="dtq-border-beam relative overflow-hidden rounded-3xl border border-border bg-[#070b16] px-6 py-14 text-center text-slate-100 shadow-2xl sm:px-12 sm:py-20"
+            className="dtq-border-beam relative overflow-hidden rounded-3xl border border-[#27272f] bg-[#0a0a0c] px-6 py-14 text-center text-[#f5f5f7] shadow-2xl sm:px-12 sm:py-20"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-dev-dots opacity-25"
+              className="pointer-events-none absolute inset-0 bg-dev-dots opacity-20"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-0 h-48 w-96 -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-500/30 via-violet-500/25 to-cyan-400/30 blur-3xl"
+              className="pointer-events-none absolute left-1/2 top-0 h-44 w-96 -translate-x-1/2 rounded-full bg-gradient-to-b from-[#c0c7d1]/15 via-[#6366f1]/15 to-transparent blur-3xl"
             />
 
             <div className="relative mx-auto max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 font-mono text-[11px] font-semibold text-blue-300">
-                <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#27272f] bg-[#141419] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#c0c7d1]">
+                <Terminal className="h-3.5 w-3.5 text-[#6366f1]" aria-hidden="true" />
                 READY IN YOUR BROWSER
               </span>
 
               <h2
                 id="final-cta-heading"
-                className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl"
+                className="mt-5 font-display text-3xl font-bold tracking-tight text-[#f5f5f7] sm:text-5xl"
               >
                 Build Faster. Keep Your Data Local.
               </h2>
 
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#a1a1aa] sm:text-base">
                 Bookmark DevTool.quest for instant access to {tools.length} developer utilities and{" "}
                 {articles.length} original technical guides — always free, always client-side.
               </p>
@@ -797,24 +797,24 @@ export default async function HomePage() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
                 <Link
                   href="/tools"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-all hover:scale-[1.02] hover:brightness-110"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-[#6366f1] px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-all duration-200 hover:bg-[#5558e6]"
                 >
                   <span>Explore All {tools.length} Tools</span>
                   <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </Link>
                 <Link
                   href="/blog"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-slate-100 transition-colors hover:border-slate-500 hover:bg-slate-800"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#27272f] bg-[#141419] px-6 py-3.5 text-sm font-semibold text-[#f5f5f7] transition-colors duration-200 hover:border-[#c0c7d1]/40 hover:bg-[#1c1c22]"
                 >
-                  <BookOpen className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                  <BookOpen className="h-4 w-4 text-[#c0c7d1]" aria-hidden="true" />
                   <span>Read Engineering Guides</span>
                 </Link>
               </div>
 
-              <p className="mt-6 inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
+              <p className="mt-6 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#71717a]">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                 Zero tracking on tool inputs · Works on desktop &amp; mobile
               </p>

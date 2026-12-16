@@ -64,12 +64,10 @@ const QUICK_SEARCH_TERMS = ["JSON", "Regex", "SHA-256", "Timestamp", "CSV", "Dif
 
 export function HeroUniverse() {
   const router = useRouter();
-  const stageRef = useRef<HTMLDivElement>(null);
   const searchWrapperRef = useRef<HTMLDivElement>(null);
 
   const [activeTab, setActiveTab] = useState<HeroTab>("json");
   const [formatted, setFormatted] = useState(true);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -88,7 +86,7 @@ export function HeroUniverse() {
     if (prefersReducedMotion || activeTab !== "json") return;
     const id = window.setInterval(() => {
       setFormatted((prev) => !prev);
-    }, 3600);
+    }, 4500);
     return () => window.clearInterval(id);
   }, [prefersReducedMotion, activeTab]);
 
@@ -154,42 +152,23 @@ export function HeroUniverse() {
     }
   };
 
-  const handleStageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || window.innerWidth < 1024) return;
-    const rect = stageRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: nx * 8, y: ny * 6 });
-  };
-
-  const resetTilt = () => setTilt({ x: 0, y: 0 });
-
   return (
-    <section
-      ref={stageRef}
-      onMouseMove={handleStageMouseMove}
-      onMouseLeave={resetTilt}
-      className="relative overflow-hidden border-b border-border bg-background hero-mesh"
-    >
+    <section className="relative overflow-hidden border-b border-border bg-background hero-mesh">
       {/* Subtle architectural hairline grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-dev-grid opacity-55 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_45%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-dev-grid opacity-45 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_18%,#000_40%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[300px] w-[640px] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-500/15 via-violet-500/15 to-cyan-400/15 blur-3xl transition-transform duration-500 ease-out"
-        style={{
-          transform: `translate3d(calc(-50% + ${tilt.x * 2}px), ${tilt.y * 1.5}px, 0)`,
-        }}
+        className="pointer-events-none absolute -top-28 left-1/2 h-[260px] w-[580px] -translate-x-1/2 rounded-full bg-gradient-to-b from-titanium/15 via-primary/10 to-transparent blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pt-20">
+      <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pt-16">
         {/* Top Centered Copy & Prominent Search */}
         <div className="mx-auto max-w-4xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium text-primary shadow-sm">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated px-4 py-1.5 text-xs font-medium text-titanium shadow-card">
+            <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             <span>DevToolBox · {TOOL_COUNT} Free Browser-Based Developer Utilities</span>
           </div>
 
@@ -330,18 +309,18 @@ export function HeroUniverse() {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="#tool-explorer"
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110"
+              className="group inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition-all duration-200 hover:bg-primary/90 active:scale-[0.99]"
             >
               <span>Explore All {TOOL_COUNT} Tools</span>
               <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </Link>
 
             <Link
               href="#live-playground"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card/90 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-muted/80"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-elevated px-6 py-3 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-titanium/50 hover:bg-muted"
             >
               <span>Try Live Playground</span>
             </Link>
@@ -350,39 +329,34 @@ export function HeroUniverse() {
           {/* Precision trust telemetry */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+              <Lock className="h-3.5 w-3.5 text-titanium" aria-hidden="true" />
               Runs locally in your browser tab
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Zap className="h-3.5 w-3.5 text-cyan-500" aria-hidden="true" />
+              <Zap className="h-3.5 w-3.5 text-titanium" aria-hidden="true" />
               No sign-up or installation required
             </span>
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
-              Global Search <kbd className="rounded border border-border bg-card px-1.5 py-0.5">⌘K</kbd>
+              Global Search <kbd className="rounded border border-border bg-elevated px-1.5 py-0.5">⌘K</kbd>
             </span>
           </div>
         </div>
 
         {/* Central Interactive Developer Workspace */}
-        <div className="relative mx-auto mt-12 max-w-5xl">
-          <div
-            className="dtq-border-beam relative rounded-2xl border border-border bg-[#070b16] text-slate-100 shadow-2xl transition-transform duration-300 ease-out"
-            style={{
-              transform: `perspective(1200px) rotateX(${-tilt.y * 0.3}deg) rotateY(${tilt.x * 0.3}deg)`,
-            }}
-          >
+        <div className="relative mx-auto mt-10 max-w-5xl">
+          <div className="dtq-border-beam relative rounded-2xl border border-[#27272f] bg-[#0a0a0c] text-[#f5f5f7] shadow-2xl">
             {/* IDE Window Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/90 bg-slate-950/70 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#27272f] bg-[#111114] px-4 py-3">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-                <span className="ml-2 font-mono text-[11px] text-slate-400">
+                <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
+                <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
+                <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
+                <span className="ml-2 font-mono text-[11px] text-[#a1a1aa]">
                   devtool.quest — workspace
                 </span>
               </div>
 
-              <div className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 p-0.5 text-[11px] font-mono">
+              <div className="flex items-center gap-1 rounded-lg border border-[#27272f] bg-[#0a0a0c] p-0.5 text-[11px] font-mono">
                 <button
                   type="button"
                   onClick={() => {
@@ -390,50 +364,50 @@ export function HeroUniverse() {
                     setFormatted(true);
                   }}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-colors",
+                    "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-colors duration-200",
                     activeTab === "json"
-                      ? "bg-blue-500/20 text-blue-300"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "bg-[#1c1c22] text-[#f5f5f7]"
+                      : "text-[#a1a1aa] hover:text-[#f5f5f7]"
                   )}
                 >
-                  <Braces className="h-3 w-3" aria-hidden="true" />
+                  <Braces className="h-3 w-3 text-[#c0c7d1]" aria-hidden="true" />
                   payload.json
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("base64")}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-colors",
+                    "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-colors duration-200",
                     activeTab === "base64"
-                      ? "bg-violet-500/20 text-violet-300"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "bg-[#1c1c22] text-[#f5f5f7]"
+                      : "text-[#a1a1aa] hover:text-[#f5f5f7]"
                   )}
                 >
-                  <Binary className="h-3 w-3" aria-hidden="true" />
+                  <Binary className="h-3 w-3 text-[#c0c7d1]" aria-hidden="true" />
                   auth.base64
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("css")}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-colors",
+                    "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-colors duration-200",
                     activeTab === "css"
-                      ? "bg-cyan-500/20 text-cyan-300"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "bg-[#1c1c22] text-[#f5f5f7]"
+                      : "text-[#a1a1aa] hover:text-[#f5f5f7]"
                   )}
                 >
-                  <FileCode2 className="h-3 w-3" aria-hidden="true" />
+                  <FileCode2 className="h-3 w-3 text-[#c0c7d1]" aria-hidden="true" />
                   bundle.css
                 </button>
               </div>
             </div>
 
             {/* Split Workspace Body */}
-            <div className="grid grid-cols-1 divide-y divide-slate-800/80 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            <div className="grid grid-cols-1 divide-y divide-[#27272f] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
               {/* Code Editor Pane */}
               <div className="p-5 sm:p-6 lg:col-span-7">
                 <div className="mb-3 flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-slate-400">
+                  <span className="text-[#a1a1aa]">
                     {activeTab === "json"
                       ? formatted
                         ? "MODE: PRETTY-PRINT (2 SPACES)"
@@ -446,7 +420,7 @@ export function HeroUniverse() {
                     <button
                       type="button"
                       onClick={() => setFormatted((prev) => !prev)}
-                      className="rounded-md border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 text-[10px] font-semibold text-blue-300 transition-colors hover:bg-blue-500/20"
+                      className="rounded-md border border-[#27272f] bg-[#141419] px-2.5 py-0.5 text-[10px] font-semibold text-[#c0c7d1] transition-colors duration-200 hover:border-[#6366f1]/50 hover:text-white"
                     >
                       {formatted ? "View Raw" : "Format Now"}
                     </button>
@@ -454,12 +428,12 @@ export function HeroUniverse() {
                 </div>
 
                 {activeTab === "json" ? (
-                  <div className="min-h-[188px] rounded-xl border border-slate-800/90 bg-slate-950/90 p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
+                  <div className="min-h-[188px] rounded-xl border border-[#27272f] bg-[#050505] p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
                     {formatted ? (
                       <div className="space-y-0.5">
                         {FORMATTED_JSON_LINES.map((tokens, idx) => (
                           <div key={idx} className="flex gap-4">
-                            <span className="w-4 select-none text-right text-slate-600">
+                            <span className="w-4 select-none text-right text-[#71717a]">
                               {idx + 1}
                             </span>
                             <span className="whitespace-pre">
@@ -474,52 +448,52 @@ export function HeroUniverse() {
                       </div>
                     ) : (
                       <div className="flex gap-4">
-                        <span className="w-4 select-none text-right text-slate-600">1</span>
-                        <code className="break-all text-slate-300">{RAW_JSON}</code>
+                        <span className="w-4 select-none text-right text-[#71717a]">1</span>
+                        <code className="break-all text-[#f5f5f7]">{RAW_JSON}</code>
                       </div>
                     )}
                   </div>
                 ) : activeTab === "base64" ? (
-                  <div className="min-h-[188px] space-y-3 rounded-xl border border-slate-800/90 bg-slate-950/90 p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
+                  <div className="min-h-[188px] space-y-3 rounded-xl border border-[#27272f] bg-[#050505] p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-slate-500">
+                      <span className="text-[10px] uppercase tracking-wider text-[#71717a]">
                         UTF-8 Input
                       </span>
                       <p className="mt-1 text-emerald-300">
                         DevTool.quest — fast local utilities 🚀
                       </p>
                     </div>
-                    <div className="border-t border-slate-800/80 pt-3">
-                      <span className="text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="border-t border-[#27272f] pt-3">
+                      <span className="text-[10px] uppercase tracking-wider text-[#71717a]">
                         Base64 Output
                       </span>
-                      <p className="mt-1 break-all text-violet-300">
+                      <p className="mt-1 break-all text-indigo-300">
                         RGV2VG9vbC5xdWVzdCDigJQgZmFzdCBsb2NhbCB1dGlsaXRpZXMg8J+agA==
                       </p>
                     </div>
                   </div>
                 ) : (
-                  <div className="min-h-[188px] space-y-3 rounded-xl border border-slate-800/90 bg-slate-950/90 p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
+                  <div className="min-h-[188px] space-y-3 rounded-xl border border-[#27272f] bg-[#050505] p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
                     <p className="tok-comment">{"/* Minified output (148B → 92B) */"}</p>
-                    <p className="break-all text-cyan-300">
+                    <p className="break-all text-[#c0c7d1]">
                       .hero&#123;display:grid;gap:1.5rem;padding:2rem;border:1px solid
-                      #1b2640;border-radius:1rem&#125;
+                      #27272f;border-radius:1rem&#125;
                     </p>
                   </div>
                 )}
               </div>
 
               {/* Terminal & Diagnostics Pane */}
-              <div className="flex flex-col justify-between bg-slate-950/40 p-5 sm:p-6 lg:col-span-5">
+              <div className="flex flex-col justify-between bg-[#111114]/60 p-5 sm:p-6 lg:col-span-5">
                 <div>
-                  <div className="mb-3 flex items-center gap-2 font-mono text-[11px] text-slate-400">
-                    <Terminal className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+                  <div className="mb-3 flex items-center gap-2 font-mono text-[11px] text-[#a1a1aa]">
+                    <Terminal className="h-3.5 w-3.5 text-[#c0c7d1]" aria-hidden="true" />
                     <span>EXECUTION TELEMETRY</span>
                   </div>
 
-                  <div className="space-y-2.5 rounded-xl border border-slate-800/90 bg-slate-950/90 p-4 font-mono text-xs">
-                    <p className="text-slate-300">
-                      <span className="text-cyan-400">$</span>{" "}
+                  <div className="space-y-2.5 rounded-xl border border-[#27272f] bg-[#050505] p-4 font-mono text-xs">
+                    <p className="text-[#f5f5f7]">
+                      <span className="text-[#6366f1]">$</span>{" "}
                       {activeTab === "json"
                         ? "devtool json --format --validate"
                         : activeTab === "base64"
@@ -534,16 +508,16 @@ export function HeroUniverse() {
                         ? "Encoded safely · 56 chars · UTF-8"
                         : "Compressed 38% · comments stripped"}
                     </p>
-                    <p className="text-slate-400">
-                      runtime: <span className="text-blue-300">browser-local</span> · network:{" "}
+                    <p className="text-[#a1a1aa]">
+                      runtime: <span className="text-[#c0c7d1]">browser-local</span> · network:{" "}
                       <span className="text-emerald-400">0 req</span>
-                      <span className="animate-dtq-cursor ml-1 inline-block h-3.5 w-1.5 translate-y-0.5 bg-cyan-400" />
+                      <span className="animate-dtq-cursor ml-1 inline-block h-3.5 w-1.5 translate-y-0.5 bg-[#c0c7d1]" />
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-5 flex items-center justify-between gap-2 pt-2">
-                  <span className="text-[11px] text-slate-400">Ready to run on your data?</span>
+                  <span className="text-[11px] text-[#a1a1aa]">Ready to run on your data?</span>
                   <Link
                     href={
                       activeTab === "json"
@@ -552,7 +526,7 @@ export function HeroUniverse() {
                         ? "/tools/base64-encoder-decoder"
                         : "/tools/css-minifier"
                     }
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-500/15 px-3 py-1.5 text-xs font-semibold text-blue-200 transition-colors hover:bg-blue-500/25"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#27272f] bg-[#1c1c22] px-3 py-1.5 text-xs font-semibold text-[#f5f5f7] transition-colors duration-200 hover:border-[#6366f1]/50 hover:bg-[#6366f1] hover:text-white"
                   >
                     Open Tool
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -234,21 +234,21 @@ export function ToolWorkbench({ tool }: { tool: ToolDefinition }) {
   };
 
   return (
-    <div className="dtq-border-beam overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
-      {/* Precision Workspace Window Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-secondary/75 px-4 py-2.5 sm:px-6">
+    <div className="dtq-border-beam overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+      {/* Obsidian IDE Workspace Window Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-elevated px-4 py-2.5 sm:px-6">
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-500/75" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/75" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/75" />
+          <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
+          <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
+          <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
           <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-            <Terminal className="h-3 w-3 text-primary" aria-hidden="true" />
+            <Terminal className="h-3 w-3 text-titanium" aria-hidden="true" />
             <span>devtool.quest/tools/{tool.slug}</span>
           </span>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-          <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[10px] font-medium text-titanium">
+          <ShieldCheck className="h-3 w-3 text-emerald-500" aria-hidden="true" />
           CLIENT-SIDE · 0 UPLOADS
         </span>
       </div>
