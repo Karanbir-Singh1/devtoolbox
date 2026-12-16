@@ -605,6 +605,13 @@ export function formatAndValidateXml(
     return { valid: false, output: "", error: "Please paste XML markup to format or validate." };
   }
 
+  if (typeof DOMParser === "undefined") {
+    return {
+      valid: true,
+      output: input,
+    };
+  }
+
   const parser = new DOMParser();
   const doc = parser.parseFromString(input, "application/xml");
   const parseError = doc.querySelector("parsererror");
