@@ -62,18 +62,23 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/tools/json-to-csv" className="transition-colors hover:text-primary">
-                  JSON to CSV Converter
+                <Link href="/tools/json-validator" className="transition-colors hover:text-primary">
+                  JSON Validator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/css-minifier" className="transition-colors hover:text-primary">
+                  CSS Minifier
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/percentage-calculator" className="transition-colors hover:text-primary">
+                  Percentage Calculator
                 </Link>
               </li>
               <li>
                 <Link href="/tools/regex-tester" className="transition-colors hover:text-primary">
                   Regex Tester
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/sha-hash-generator" className="transition-colors hover:text-primary">
-                  SHA Hash Generator
                 </Link>
               </li>
               <li>
@@ -97,6 +102,27 @@ export function SiteFooter() {
               <li>
                 <Link href="/blog" className="transition-colors hover:text-primary">
                   Engineering Blog (20+ Guides)
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog/what-is-rest-api" className="transition-colors hover:text-primary">
+                  How to Use a REST API
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog/understanding-http-status-codes"
+                  className="transition-colors hover:text-primary"
+                >
+                  HTTP Status Codes (2xx–5xx)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog/how-to-validate-json-data"
+                  className="transition-colors hover:text-primary"
+                >
+                  How to Validate JSON
                 </Link>
               </li>
               <li>

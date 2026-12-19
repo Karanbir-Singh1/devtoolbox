@@ -4,21 +4,21 @@ export const PART1_DATA_FORMAT_ARTICLES: Article[] = [
   {
     slug: "what-is-json-and-how-does-it-work",
     title: "What Is JSON and How Does It Work?",
-    seoTitle: "What Is JSON? Complete Beginner's Guide to JSON Syntax & Examples",
+    seoTitle: "What Is JSON? Syntax, Data Types & Examples",
     excerpt:
       "Learn the structure, data types, syntax rules, and real-world uses of JSON (JavaScript Object Notation) across web APIs and configuration files.",
     seoDescription:
-      "Understand what JSON is, its six data types, RFC 8259 syntax rules, nested object examples, and how JSON powers modern REST APIs and config files.",
+      "Learn what JSON is, its six data types, RFC 8259 syntax rules, nested object examples, and how JSON powers REST APIs and config files.",
     category: "Data Formats & APIs",
     categorySlug: "data-formats-apis",
     tags: ["JSON", "APIs", "Data Interchange", "Web Development"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-10-14",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-19",
     readingTimeMin: 7,
     featured: true,
-    relatedToolSlugs: ["json-formatter", "json-validator", "json-schema-validator", "json-to-csv"],
+    relatedToolSlugs: ["json-formatter", "json-validator", "json-schema-validator", "json-to-csv", "csv-to-json", "xml-formatter"],
     relatedArticleSlugs: [
       "how-to-format-json-online",
       "how-to-validate-json-data",
@@ -88,18 +88,21 @@ const pretty = JSON.stringify(parsed, null, 2);
   {
     slug: "how-to-format-json-online",
     title: "How to Format JSON Online Safely and Readably",
+    seoTitle: "How to Format JSON Online — Pretty-Print Safely",
     excerpt:
       "Discover why APIs return minified JSON, how pretty-printing and alphabetical key sorting speed up debugging, and how to keep private payloads in your browser.",
+    seoDescription:
+      "Format and pretty-print minified JSON online safely without uploading sensitive API payloads. Learn indentation, key sorting, and syntax fixes.",
     category: "Data Formats & APIs",
     categorySlug: "data-formats-apis",
     tags: ["JSON", "Debugging", "Developer Workflow", "Privacy"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-10-18",
-    updatedAt: "2026-11-29",
+    updatedAt: "2026-12-19",
     readingTimeMin: 6,
     featured: false,
-    relatedToolSlugs: ["json-formatter", "json-validator", "url-encoder-decoder"],
+    relatedToolSlugs: ["json-formatter", "json-validator", "text-diff-checker", "json-to-csv"],
     relatedArticleSlugs: [
       "what-is-json-and-how-does-it-work",
       "how-to-validate-json-data",
@@ -166,18 +169,21 @@ For deeper error line diagnostics, run your snippet through our [JSON Validator]
   {
     slug: "base64-encoding-explained",
     title: "Base64 Encoding Explained: How It Works and When to Use It",
+    seoTitle: "Base64 Encoding Explained: UTF-8 & URL-Safe Guide",
     excerpt:
       "Understand why Base64 exists, how binary bytes convert to 64 ASCII characters, the difference with URL-safe Base64, and why Base64 is not encryption.",
+    seoDescription:
+      "Learn how Base64 encoding converts binary bytes into 64 ASCII characters, standard vs URL-safe Base64url for JWTs, and why Base64 is not encryption.",
     category: "Data Formats & APIs",
     categorySlug: "data-formats-apis",
     tags: ["Base64", "Encoding", "HTTP", "Security Basics"],
     authorName: "Elena Novak",
     authorRole: "Security & Platform Architect",
     publishedAt: "2026-10-22",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-19",
     readingTimeMin: 7,
     featured: true,
-    relatedToolSlugs: ["base64-encoder-decoder", "url-encoder-decoder", "password-generator"],
+    relatedToolSlugs: ["base64-encoder-decoder", "base64-image-converter", "sha-hash-generator", "url-encoder-decoder"],
     relatedArticleSlugs: [
       "how-url-encoding-works",
       "how-apis-work",
@@ -219,18 +225,21 @@ Want to test UTF-8 text, emojis, or URL-safe Base64 tokens right now? Try the [D
   {
     slug: "how-url-encoding-works",
     title: "How URL Encoding Works (Percent-Encoding Explained)",
+    seoTitle: "How URL Encoding Works: Percent-Encoding Guide",
     excerpt:
       "Learn why spaces and symbols break URLs, how percent-encoding translates UTF-8 bytes, and when to use encodeURI versus encodeURIComponent.",
+    seoDescription:
+      "Understand RFC 3986 percent-encoding, why spaces become %20, UTF-8 multi-byte URLs, and when to use encodeURI vs encodeURIComponent in JavaScript.",
     category: "Data Formats & APIs",
     categorySlug: "data-formats-apis",
     tags: ["URLs", "HTTP", "SEO", "Web Standards"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-10-25",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-19",
     readingTimeMin: 6,
     featured: false,
-    relatedToolSlugs: ["url-encoder-decoder", "text-to-slug", "base64-encoder-decoder"],
+    relatedToolSlugs: ["url-encoder-decoder", "text-to-slug", "html-entity-encoder-decoder", "base64-encoder-decoder"],
     relatedArticleSlugs: [
       "base64-encoding-explained",
       "understanding-http-status-codes",
@@ -288,38 +297,80 @@ While percent-encoding ensures technical validity for query parameters and dynam
   {
     slug: "how-to-validate-json-data",
     title: "How to Validate JSON Data: Syntax Rules, Line Diagnostics & Schemas",
-    seoTitle: "How to Validate JSON Data: Syntax Rules, Common Errors & Schemas",
+    seoTitle: "How to Validate JSON: Syntax, Errors & Schema",
     excerpt:
-      "Stop debugging cryptic JSON parse failures by understanding syntax validation vs. schema validation, common pitfalls, and local validation workflows.",
+      "Stop debugging cryptic JSON parse failures by understanding syntax validation vs. schema validation, common pitfalls, CLI checks, and local validation workflows.",
     seoDescription:
-      "Learn how to validate JSON syntax and schemas with side-by-side valid vs. invalid JSON examples covering missing commas, trailing commas, unquoted keys, and API payload checks.",
+      "Learn how to validate JSON syntax and schemas with valid vs. invalid examples, common error fixes, JSON Schema rules, and Zod/CLI validation commands.",
     category: "Data Formats & APIs",
     categorySlug: "data-formats-apis",
-    tags: ["JSON", "Validation", "JSON Schema", "APIs"],
+    tags: ["JSON", "Validate JSON", "Validation", "JSON Schema", "APIs"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-11-26",
-    updatedAt: "2026-12-16",
-    readingTimeMin: 6,
-    featured: false,
-    relatedToolSlugs: ["json-validator", "json-schema-validator", "json-formatter"],
+    updatedAt: "2026-12-19",
+    readingTimeMin: 9,
+    featured: true,
+    relatedToolSlugs: [
+      "json-validator",
+      "json-schema-validator",
+      "json-formatter",
+      "json-to-csv",
+      "csv-to-json",
+    ],
     relatedArticleSlugs: [
       "what-is-json-and-how-does-it-work",
       "how-to-format-json-online",
       "what-is-rest-api",
+      "understanding-http-status-codes",
+    ],
+    faqs: [
+      {
+        question: "What is the fastest way to validate JSON online without uploading sensitive data?",
+        answer:
+          "Use a client-side browser validator like the DevToolBox JSON Validator, which parses your JSON locally in browser memory using RFC 8259 rules and pinpoints exact line and column errors with zero server uploads.",
+      },
+      {
+        question: "What is the difference between JSON syntax validation and JSON Schema validation?",
+        answer:
+          "Syntax validation verifies that a string is well-formed JSON (matching quotes, brackets, and commas) so JSON.parse() succeeds. JSON Schema validation checks the data contract—ensuring required keys exist, numbers stay in range, and strings match formats like email or UUID.",
+      },
+      {
+        question: "Why does valid JavaScript object syntax often fail JSON validation?",
+        answer:
+          "JavaScript allows unquoted property keys, single-quoted strings, trailing commas, comments, and undefined values. Strict RFC 8259 JSON forbids all five of those constructs.",
+      },
+      {
+        question: "Which HTTP status code should an API return when incoming JSON is invalid?",
+        answer:
+          "Return 400 Bad Request when the raw JSON body cannot be parsed at all, and 422 Unprocessable Entity (or 400 with field errors) when the JSON syntax is valid but fails schema or business rules.",
+      },
     ],
     content: `## Syntax Validation vs. Schema Validation
 
-When teams talk about validating JSON, they usually mean one of two complementary layers:
+When engineering teams talk about how to **validate JSON**, they usually mean one of two complementary layers. Treating both layers separately prevents both parser crashes and subtle data corruption:
 
-| Layer | What It Checks | Example Failure | Browser Tool |
-| --- | --- | --- | --- |
-| **JSON Syntax Validation** | RFC 8259 grammar rules so \`JSON.parse()\` succeeds | Trailing comma, unquoted key, invalid escape | [JSON Validator](/tools/json-validator) |
-| **JSON Schema Validation** | Application contract: required fields, types, ranges, formats | \`"seats": "five"\` instead of integer \`>= 1\` | [JSON Schema Validator](/tools/json-schema-validator) |
+| Validation Layer | What It Checks | Example Failure | HTTP Status | Browser Tool |
+| --- | --- | --- | --- | --- |
+| **JSON Syntax Validation** | Strict RFC 8259 grammar so \`JSON.parse()\` succeeds | Trailing comma, unquoted key, invalid escape | \`400 Bad Request\` | [JSON Validator](/tools/json-validator) |
+| **JSON Schema Validation** | Application contract: required fields, types, ranges, formats | \`"seats": "five"\` instead of integer \`>= 1\` | \`422 Unprocessable Entity\` | [JSON Schema Validator](/tools/json-schema-validator) |
 
-Syntax errors fail immediately at the parser boundary. Schema mismatches silently corrupt business logic if left unchecked.
+Syntax errors fail immediately at the parser boundary. Schema mismatches pass \`JSON.parse()\` silently and corrupt downstream databases or UI components if left unchecked.
 
-## Valid vs. Invalid JSON: Common Syntax Errors
+## Common JSON Syntax Errors (Cheat Sheet)
+
+Most JSON validation failures come from just six recurring syntax mistakes—especially when copying snippets from JavaScript code, logs, or chat tools:
+
+| Parser Error Message | Root Cause | How to Fix |
+| --- | --- | --- |
+| \`Unexpected token '}'\` | Trailing comma after the final key or array item | Delete the comma before \`}\` or \`]\` |
+| \`Expected ',' or '}'\` | Missing comma between two object properties | Add a comma at the end of the previous line |
+| \`Expected property name\` | Unquoted key (\`{ id: 1 }\`) or single quotes (\`{'id': 1}\`) | Wrap every key and string in double quotes \`"\` |
+| \`Bad escaped character\` | Unescaped Windows path \`C:\\Users\\dev\` | Escape backslashes as \`C:\\\\Users\\\\dev\` |
+| \`Unexpected token '/'\` | \`//\` or \`/* */\` comments inside standard JSON | Remove comments or switch config format to JSONC |
+| \`Unexpected non-whitespace\` | Two concatenated JSON objects or trailing garbage | Wrap multiple objects in an array \`[ {...}, {...} ]\` |
+
+## Valid vs. Invalid JSON Examples Side by Side
 
 ### 1. Trailing Comma
 \`\`\`json
@@ -360,7 +411,7 @@ Syntax errors fail immediately at the parser boundary. Schema mismatches silentl
 { "env": "production", "debug": false }
 \`\`\`
 
-### 4. Invalid Escape Sequences
+### 4. Unescaped Backslashes or Control Characters
 \`\`\`json
 // Invalid: unescaped Windows backslash (\\U is not a valid JSON escape)
 { "path": "C:\\Users\\dev" }
@@ -369,13 +420,60 @@ Syntax errors fail immediately at the parser boundary. Schema mismatches silentl
 { "path": "C:\\\\Users\\\\dev" }
 \`\`\`
 
+### 5. Non-Standard Numbers (\`NaN\`, \`Infinity\`, Leading Zeros)
+\`\`\`json
+// Invalid: leading zero and NaN are rejected by RFC 8259
+{ "zip": 01234, "ratio": NaN }
+
+// Valid: quote identifiers with leading zeros, use null for missing numbers
+{ "zip": "01234", "ratio": null }
+\`\`\`
+
 ## Diagnosing Line and Column Errors Quickly
 
-Native error messages like \`Unexpected token } in JSON at position 418\` are slow to trace in minified payloads because character offsets do not show which line broke. Pasting the payload into our [JSON Validator](/tools/json-validator) translates parser offsets into exact **line and column coordinates** while reporting root type, key count, depth, and byte size.
+Native parser errors like \`Unexpected token } in JSON at position 418\` are frustrating to trace inside minified webhook payloads because character offsets do not show which line broke. Pasting the payload into our [JSON Validator](/tools/json-validator) translates parser offsets into exact **line and column coordinates** while reporting root type, nested key count, maximum nesting depth, and UTF-8 byte size.
 
-## Validating API Responses in Production Code
+Once the syntax passes, you can pretty-print and sort keys alphabetically in the [JSON Formatter](/tools/json-formatter) or export arrays to spreadsheets with our [JSON to CSV Converter](/tools/json-to-csv).
 
-Never trust incoming request JSON or third-party webhook responses blindly. Parse safely and validate against a schema before writing to a database:
+## Validating JSON Against a JSON Schema
+
+Even when JSON is syntactically valid, an API consumer might omit a required field or send a string where your database expects an integer. **JSON Schema** (Draft 2020-12 / Draft-07) lets you declare an explicit contract:
+
+\`\`\`json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "email", "plan", "seats"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "email": { "type": "string", "format": "email" },
+    "plan": { "type": "string", "enum": ["free", "pro", "team"] },
+    "seats": { "type": "integer", "minimum": 1, "maximum": 500 }
+  }
+}
+\`\`\`
+
+Test payloads interactively against schemas and inspect exact JSON Pointer paths (\`#/seats\`, \`#/email\`) in our [JSON Schema Validator](/tools/json-schema-validator).
+
+## Validating JSON from the Command Line (CI/CD & Local Scripts)
+
+You can also validate JSON files automatically in pre-commit hooks or CI pipelines:
+
+\`\`\`bash
+# 1. Validate with jq (exits non-zero on syntax errors)
+jq empty config.json && echo "Valid JSON"
+
+# 2. Validate with Node.js (zero extra dependencies)
+node -e 'JSON.parse(require("fs").readFileSync("config.json", "utf8")); console.log("Valid JSON");'
+
+# 3. Validate with Python's built-in json.tool
+python3 -m json.tool config.json > /dev/null && echo "Valid JSON"
+\`\`\`
+
+## Validating API Payloads in Production TypeScript (Zod)
+
+Never trust incoming request JSON or third-party webhook responses blindly. Parse safely and validate against a runtime schema before writing to a database, returning \`400\` or \`422\` errors as explained in our [HTTP Status Codes Guide](/blog/understanding-http-status-codes):
 
 \`\`\`typescript
 import { z } from "zod";
@@ -384,13 +482,35 @@ const CreateArticleSchema = z.object({
   title: z.string().min(5).max(160),
   slug: z.string().regex(/^[a-z0-9-]+$/),
   published: z.boolean().default(true),
+  tags: z.array(z.string().min(1)).max(10).default([]),
 });
 
-export function parseArticlePayload(raw: unknown) {
-  return CreateArticleSchema.safeParse(raw);
+export function parseArticlePayload(rawText: string) {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch (err) {
+    return { ok: false as const, status: 400, error: "Malformed JSON syntax" };
+  }
+
+  const result = CreateArticleSchema.safeParse(parsed);
+  if (!result.success) {
+    return {
+      ok: false as const,
+      status: 422,
+      error: "Schema validation failed",
+      issues: result.error.flatten().fieldErrors,
+    };
+  }
+
+  return { ok: true as const, data: result.data };
 }
 \`\`\`
 
-Combine quick browser-side checks with the [JSON Validator](/tools/json-validator) and [JSON Schema Validator](/tools/json-schema-validator) during development, then pair them with our [How to Use a REST API Guide](/blog/what-is-rest-api) for resilient end-to-end API contracts.`,
+## Recommended Next Steps
+
+- Run quick browser-side syntax checks with the [JSON Validator](/tools/json-validator) and contract checks with the [JSON Schema Validator](/tools/json-schema-validator).
+- Pair strict JSON validation with clean HTTP methods and status codes in our [How to Use a REST API Guide](/blog/what-is-rest-api).
+- Working with legacy XML sitemaps or SOAP feeds instead? Inspect them with the [XML Formatter & Validator](/tools/xml-formatter).`,
   },
 ];

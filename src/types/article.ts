@@ -1,3 +1,8 @@
+export interface ArticleFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface Article {
   slug: string;
   title: string;
@@ -15,6 +20,7 @@ export interface Article {
   featured?: boolean;
   relatedToolSlugs: string[];
   relatedArticleSlugs: string[];
+  faqs?: ArticleFaqItem[];
   content: string;
 }
 

@@ -4,18 +4,21 @@ export const PART3_TOOLING_PRODUCTIVITY_ARTICLES: Article[] = [
   {
     slug: "common-programming-mistakes",
     title: "10 Common Programming Mistakes and How to Avoid Them",
+    seoTitle: "10 Common Programming Mistakes & How to Fix Them",
     excerpt:
       "Recognize and prevent everyday software bugs—off-by-one errors, unvalidated inputs, floating-point traps, hardcoded secrets, and silent failures.",
+    seoDescription:
+      "Avoid 10 common programming mistakes: unvalidated JSON, timezone date bugs, floating-point currency errors, mutated state, and exposed frontend secrets.",
     category: "Developer Craft & Productivity",
     categorySlug: "developer-craft-productivity",
     tags: ["Best Practices", "Debugging", "Code Quality", "Security"],
     authorName: "Elena Novak",
     authorRole: "Security & Platform Architect",
     publishedAt: "2026-11-02",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-19",
     readingTimeMin: 7,
     featured: false,
-    relatedToolSlugs: ["json-validator", "case-converter", "password-generator"],
+    relatedToolSlugs: ["json-validator", "regex-tester", "unix-timestamp-converter", "case-converter", "password-generator"],
     relatedArticleSlugs: [
       "javascript-fundamentals",
       "programming-productivity-tips",
@@ -56,18 +59,21 @@ Mixing \`user_id\`, \`userId\`, and \`UserID\` inside the same module slows down
   {
     slug: "useful-developer-tools-for-beginners",
     title: "Useful Developer Tools for Beginners: Build Faster Without Bloat",
+    seoTitle: "Useful Developer Tools for Beginners (2026 List)",
     excerpt:
       "A curated checklist of essential everyday utilities—code editors, browser DevTools, formatters, Markdown previewers, and Git—for new programmers.",
+    seoDescription:
+      "Discover essential free developer tools for beginners: code editors, DevTools, JSON Formatter, CSS Minifier, Regex Tester, Markdown Previewer, and Git.",
     category: "Developer Craft & Productivity",
     categorySlug: "developer-craft-productivity",
     tags: ["Beginners", "Tools", "Productivity", "Web Development"],
     authorName: "Clara Osei",
     authorRole: "Principal Frontend Engineer",
     publishedAt: "2026-11-05",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-19",
     readingTimeMin: 6,
     featured: false,
-    relatedToolSlugs: ["json-formatter", "markdown-previewer", "word-counter"],
+    relatedToolSlugs: ["json-formatter", "css-minifier", "regex-tester", "lorem-ipsum-generator", "markdown-previewer"],
     relatedArticleSlugs: [
       "introduction-to-web-development",
       "introduction-to-git-and-github",
@@ -106,18 +112,21 @@ Even for solo weekend projects, Git lets you experiment fearlessly on branches a
   {
     slug: "how-to-create-a-qr-code",
     title: "How to Create a QR Code: Static vs Dynamic, Error Correction & Print Tips",
+    seoTitle: "How to Create a QR Code: Static vs Dynamic Guide",
     excerpt:
       "Learn how QR codes store URLs and text, what error correction levels (L, M, Q, H) mean, and how to export crisp PNG and SVG codes that never expire.",
+    seoDescription:
+      "Learn how to create static QR codes that never expire, choose L/M/Q/H error correction levels, and export print-ready PNG or vector SVG files.",
     category: "Productivity & Security",
     categorySlug: "productivity-security",
     tags: ["QR Code", "Productivity", "SVG", "Marketing"],
     authorName: "Clara Osei",
     authorRole: "Principal Frontend Engineer",
     publishedAt: "2026-11-08",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-19",
     readingTimeMin: 6,
     featured: false,
-    relatedToolSlugs: ["qr-code-generator", "url-encoder-decoder", "text-to-slug"],
+    relatedToolSlugs: ["qr-code-generator", "base64-image-converter", "url-encoder-decoder", "text-to-slug"],
     relatedArticleSlugs: [
       "how-url-encoding-works",
       "useful-developer-tools-for-beginners",
@@ -152,18 +161,21 @@ QR codes use Reed-Solomon error correction so damaged or partially obscured labe
   {
     slug: "how-to-generate-secure-passwords",
     title: "How to Generate Secure Passwords: Entropy, Length, and Safe Storage",
+    seoTitle: "How to Generate Secure Passwords: Entropy Guide",
     excerpt:
       "Understand why password length beats obscure character tricks, how cryptographic randomness works, and practical rules for account security.",
+    seoDescription:
+      "Learn how password entropy works, why 16+ random characters beat leetspeak, and how Web Crypto generates secure passwords without server uploads.",
     category: "Productivity & Security",
     categorySlug: "productivity-security",
     tags: ["Security", "Passwords", "Cryptography", "Privacy"],
     authorName: "Elena Novak",
     authorRole: "Security & Platform Architect",
     publishedAt: "2026-11-11",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-19",
     readingTimeMin: 6,
     featured: true,
-    relatedToolSlugs: ["password-generator", "uuid-generator", "base64-encoder-decoder"],
+    relatedToolSlugs: ["password-generator", "sha-hash-generator", "uuid-generator", "base64-encoder-decoder"],
     relatedArticleSlugs: [
       "base64-encoding-explained",
       "common-programming-mistakes",
@@ -195,18 +207,21 @@ Generate high-entropy credentials locally in your browser using the [DevToolBox 
   {
     slug: "introduction-to-git-and-github",
     title: "Introduction to Git and GitHub: Commits, Branches, and Pull Requests",
+    seoTitle: "Git and GitHub for Beginners: Commits & PRs",
     excerpt:
       "Get comfortable with distributed version control—staging changes, writing clean commits, branching safely, and collaborating with GitHub pull requests.",
+    seoDescription:
+      "Learn Git and GitHub fundamentals: staging files, writing clean commits, branching safely, diffing changes, and opening pull requests.",
     category: "Developer Craft & Productivity",
     categorySlug: "developer-craft-productivity",
     tags: ["Git", "GitHub", "Version Control", "Workflow"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-11-14",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-19",
     readingTimeMin: 7,
     featured: false,
-    relatedToolSlugs: ["markdown-previewer", "uuid-generator", "json-formatter"],
+    relatedToolSlugs: ["text-diff-checker", "markdown-previewer", "uuid-generator", "json-formatter"],
     relatedArticleSlugs: [
       "useful-developer-tools-for-beginners",
       "programming-productivity-tips",
@@ -247,64 +262,139 @@ Every strong repository starts with an informative \`README.md\` explaining setu
   },
   {
     slug: "how-to-improve-website-performance",
-    title: "How to Improve Website Performance: Core Web Vitals & Asset Optimization",
+    title: "How to Improve Website Performance: Core Web Vitals & CSS Minification",
+    seoTitle: "Improve Website Speed: CSS Minification & CWV",
     excerpt:
-      "Actionable engineering techniques to boost LCP, INP, and CLS—covering asset minification, image sizing, server rendering, and caching.",
+      "Actionable engineering techniques to boost LCP, INP, and CLS—covering CSS minification, JavaScript compression, image sizing, server rendering, and caching.",
+    seoDescription:
+      "Boost Core Web Vitals (LCP, INP, CLS) with practical CSS minification examples, Gzip vs Brotli byte-savings benchmarks, font loading, and caching tips.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
-    tags: ["Performance", "Core Web Vitals", "SEO", "Optimization"],
+    tags: ["Performance", "Minify CSS", "Core Web Vitals", "SEO", "Optimization"],
     authorName: "Clara Osei",
     authorRole: "Principal Frontend Engineer",
     publishedAt: "2026-11-17",
-    updatedAt: "2026-12-03",
-    readingTimeMin: 8,
+    updatedAt: "2026-12-19",
+    readingTimeMin: 9,
     featured: true,
-    relatedToolSlugs: ["css-minifier", "javascript-minifier", "character-counter"],
+    relatedToolSlugs: [
+      "css-minifier",
+      "javascript-minifier",
+      "percentage-calculator",
+      "base64-image-converter",
+      "unit-converter",
+    ],
     relatedArticleSlugs: [
       "html-vs-css-vs-javascript",
       "understanding-http-status-codes",
       "introduction-to-web-development",
+      "frontend-vs-backend-development",
+    ],
+    faqs: [
+      {
+        question: "Does minifying CSS actually improve Core Web Vitals?",
+        answer:
+          "Yes. Because external stylesheets are render-blocking, shrinking CSS payload size by 15%–35% reduces download and CSSOM parse time, directly improving First Contentful Paint (FCP) and Largest Contentful Paint (LCP).",
+      },
+      {
+        question: "Should I minify CSS if my host already enables Brotli or Gzip?",
+        answer:
+          "Yes. Minification strips comments, indentation, and redundant tokens before compression runs, producing a smaller compressed payload and reducing the work the browser CSS parser performs after decompression.",
+      },
+      {
+        question: "How do I measure the exact percentage reduction after minifying CSS?",
+        answer:
+          "Our CSS Minifier automatically calculates original bytes, minified bytes, and percentage saved, or you can compare before-and-after bundle sizes with the DevToolBox Percentage Calculator.",
+      },
+      {
+        question: "What causes Cumulative Layout Shift (CLS) on content sites with ads?",
+        answer:
+          "CLS usually happens when images lack explicit width/height attributes, web fonts swap without fallback metrics, or ad containers inject above content without a reserved min-height.",
+      },
     ],
     content: `## Why Speed Directly Shapes User Retention and Search Quality
 
-Fast websites feel effortless. Sluggish pages frustrate mobile visitors, increase bounce rates, and hurt Google's **Core Web Vitals**:
+Fast websites feel effortless. Sluggish pages frustrate mobile visitors, increase bounce rates, and hurt Google's **Core Web Vitals**—the three field metrics used to evaluate real-world page experience:
 
-- **LCP (Largest Contentful Paint):** How quickly the main hero headline or image renders (target: under 2.5 seconds).
-- **INP (Interaction to Next Paint):** How fast the page responds visually after a click or key press (target: under 200 ms).
-- **CLS (Cumulative Layout Shift):** Whether elements jump unexpectedly while loading—such as unreserved ad containers or images without dimensions (target: under 0.1).
+| Core Web Vital | What It Measures | Good | Needs Improvement | Poor |
+| --- | --- | --- | --- | --- |
+| **LCP** (Largest Contentful Paint) | Time until main hero headline or image renders | ≤ 2.5 s | 2.5 s – 4.0 s | > 4.0 s |
+| **INP** (Interaction to Next Paint) | Visual responsiveness after clicks, taps, or keystrokes | ≤ 200 ms | 200 ms – 500 ms | > 500 ms |
+| **CLS** (Cumulative Layout Shift) | Unexpected layout jumps while loading | ≤ 0.1 | 0.1 – 0.25 | > 0.25 |
 
-## Five High-Impact Performance Wins
+## How CSS Minification Speeds Up Initial Rendering
 
-### 1. Ship Less JavaScript to the Browser
-Render content-heavy pages (articles, tool guides, documentation) on the server using Next.js Server Components so visitors download HTML immediately instead of waiting for massive client bundles to hydrate.
+CSS is a **render-blocking resource**: browsers cannot paint styled pixels until they download and parse all referenced stylesheets into the CSSOM. When you **minify CSS**, you remove comments, line breaks, redundant whitespace, and trailing semicolons without changing how rules render.
 
-### 2. Minify and Compress Text Assets
-Strip comments and redundant whitespace from standalone CSS and JS files using tools like our [CSS Minifier](/tools/css-minifier) and [JavaScript Minifier](/tools/javascript-minifier), and ensure your CDN serves Brotli or Gzip compression.
+### Before vs. After CSS Minification Example
 
-### 3. Reserve Explicit Space for Images and Embeds
-Always specify \`width\` and \`height\` (or CSS \`aspect-ratio\`) on images and asynchronous containers like ad slots so content below never jumps mid-read.
+Unminified stylesheet (246 bytes):
 
-### 4. Optimize Fonts and Modern Image Formats
-Serve images in WebP or AVIF, lazy-load below-the-fold media, and use \`next/font\` with \`display: swap\` to eliminate invisible-text flashes.
+\`\`\`css
+/* Hero card layout */
+:root {
+  --card-gap: 24px;
+}
 
-### 5. Cache Static Assets Aggressively
-Combine content-hashed filenames with long \`Cache-Control\` headers so repeat visitors load stylesheets and scripts straight from local disk.`,
+.hero-card {
+  background-color: #ffffff;
+  width: calc(100% - var(--card-gap));
+  border: 1px solid #e2e8f0;
+  padding: 16px 24px;
+}
+\`\`\`
+
+Minified stylesheet (144 bytes — **41.5% smaller**):
+
+\`\`\`css
+:root{--card-gap:24px}.hero-card{background-color:#ffffff;width:calc(100% - var(--card-gap));border:1px solid #e2e8f0;padding:16px 24px}
+\`\`\`
+
+Notice that spaces around the \`-\` operator inside \`calc(100% - var(--card-gap))\` are preserved—removing them would invalidate the CSS expression. Test your own stylesheets immediately with our [CSS Minifier & Beautifier](/tools/css-minifier), and track bundle reduction percentages across releases with our [Percentage Calculator](/tools/percentage-calculator).
+
+### Minification vs. Gzip vs. Brotli Compression
+
+| Optimization Layer | Typical CSS Savings | Where It Runs | Why Use Both? |
+| --- | --- | --- | --- |
+| **CSS Minification** | 15% – 35% raw bytes | Build step or [CSS Minifier](/tools/css-minifier) | Shrinks source and speeds up CSSOM parsing |
+| **Gzip Compression** | 65% – 75% transfer bytes | CDN / Web server | Universal HTTP compression over the wire |
+| **Brotli (br)** | 72% – 82% transfer bytes | Modern HTTPS CDNs (Vercel, Cloudflare) | Best compression ratio on minified text assets |
+
+## Five High-Impact Performance Wins Beyond Minification
+
+### 1. Ship Less JavaScript with Server Components
+Render content-heavy pages (articles, tool guides, documentation) on the server using Next.js Server Components so visitors download HTML immediately instead of waiting for massive client bundles to hydrate. For standalone embeds, trim whitespace with the [JavaScript Minifier](/tools/javascript-minifier).
+
+### 2. Inline Tiny Icons Wisely—Not Large Photos
+Converting tiny 1–2 KB SVG icons to Data URLs (using our [Base64 Image Converter](/tools/base64-image-converter)) can save an HTTP round-trip, but Base64 adds ~33% byte overhead—always serve real photos as external AVIF or WebP files with explicit \`width\` and \`height\`.
+
+### 3. Reserve Explicit Space for Images and Ad Containers
+Always specify \`width\` and \`height\` (or CSS \`aspect-ratio\`) on images and reserve \`min-height\` on asynchronous containers such as ad slots so text below never shifts mid-read.
+
+### 4. Optimize Fonts with \`display: swap\`
+Use \`next/font\` to self-host Google Fonts at build time with \`display: "swap"\`. Self-hosting eliminates extra DNS/TLS handshakes to external font CDNs and prevents invisible text flashes (FOIT).
+
+### 5. Cache Static Assets Aggressively and Avoid Redirect Chains
+Combine content-hashed filenames with \`Cache-Control: public, max-age=31536000, immutable\`, and eliminate multi-hop \`301\`/\`302\` redirect chains (see our [HTTP Status Codes Guide](/blog/understanding-http-status-codes)) so browsers and crawlers reach final \`200 OK\` assets in a single request.`,
   },
   {
     slug: "introduction-to-sql",
     title: "Introduction to SQL: Queries, Joins, Indexes, and Safe Parameterization",
+    seoTitle: "Introduction to SQL: Queries, Joins & Indexes",
     excerpt:
       "Learn relational database basics—SELECT, WHERE, JOIN, GROUP BY, primary keys, and why parameterized queries prevent SQL injection.",
+    seoDescription:
+      "Learn SQL fundamentals with PostgreSQL examples: SELECT, WHERE, JOIN, GROUP BY, UUID primary keys, B-tree indexes, and preventing SQL injection.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
     tags: ["SQL", "PostgreSQL", "Databases", "Backend"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-11-20",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-19",
     readingTimeMin: 7,
     featured: false,
-    relatedToolSlugs: ["uuid-generator", "case-converter", "duplicate-line-remover"],
+    relatedToolSlugs: ["uuid-generator", "csv-to-json", "json-to-csv", "case-converter"],
     relatedArticleSlugs: [
       "frontend-vs-backend-development",
       "common-programming-mistakes",
@@ -346,18 +436,27 @@ Without an index, \`WHERE slug = '...'\` forces PostgreSQL to scan every row in 
   {
     slug: "programming-productivity-tips",
     title: "Programming Productivity Tips: Focus, Tooling, and Sustainable Habits",
+    seoTitle: "Programming Productivity Tips for Developers",
     excerpt:
       "Practical ways software engineers protect deep focus, automate repetitive text chores, write clearer specs, and avoid burnout.",
+    seoDescription:
+      "Practical programming productivity tips: protect deep focus, automate text cleanup, schedule cron jobs cleanly, and ship smaller pull requests.",
     category: "Developer Craft & Productivity",
     categorySlug: "developer-craft-productivity",
     tags: ["Productivity", "Workflow", "Engineering", "Career"],
     authorName: "Clara Osei",
     authorRole: "Principal Frontend Engineer",
     publishedAt: "2026-11-23",
-    updatedAt: "2026-12-03",
+    updatedAt: "2026-12-19",
     readingTimeMin: 6,
     featured: false,
-    relatedToolSlugs: ["date-difference-calculator", "duplicate-line-remover", "text-sorter"],
+    relatedToolSlugs: [
+      "percentage-calculator",
+      "date-difference-calculator",
+      "cron-expression-generator",
+      "duplicate-line-remover",
+      "text-diff-checker",
+    ],
     relatedArticleSlugs: [
       "useful-developer-tools-for-beginners",
       "common-programming-mistakes",

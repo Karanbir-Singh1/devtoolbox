@@ -32,6 +32,28 @@ const ConsentContext = createContext<ConsentContextValue>({
   savePreferences: () => {},
 });
 
+function syncGoogleConsentMode(analytics: boolean, advertising: boolean) {
+  try {
+    const w = window as unknown as {
+      dataLayer?: unknown[];
+      gtag?: (...args: unknown[]) => void;
+    };
+    const updatePayload = {
+      analytics_storage: analytics ? "granted" : "denied",
+      ad_storage: advertising ? "granted" : "denied",
+      ad_user_data: advertising ? "granted" : "denied",
+      ad_personalization: advertising ? "granted" : "denied",
+    };
+    if (typeof w.gtag === "function") {
+      w.gtag("consent", "update", updatePayload);
+    } else if (Array.isArray(w.dataLayer)) {
+      w.dataLayer.push(["consent", "update", updatePayload]);
+    }
+  } catch {
+    // Ignore consent sync errors if scripts are blocked
+  }
+}
+
 export function ConsentProvider({ children }: { children: React.ReactNode }) {
   const [consent, setConsent] = useState<ConsentPreferences | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -48,11 +70,14 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
       const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as ConsentPreferences;
+        const analyticsAllowed = Boolean(parsed.analytics);
+        const advertisingAllowed = Boolean(parsed.advertising);
         setConsent(parsed);
-        setAnalytics(Boolean(parsed.analytics));
-        setAdvertising(Boolean(parsed.advertising));
+        setAnalytics(analyticsAllowed);
+        setAdvertising(advertisingAllowed);
         setPreferences(Boolean(parsed.preferences));
         setShowBanner(false);
+        syncGoogleConsentMode(analyticsAllowed, advertisingAllowed);
       } else {
         setShowBanner(true);
       }
@@ -75,6 +100,7 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
     setPreferences(record.preferences);
     setShowBanner(false);
     setShowModal(false);
+    syncGoogleConsentMode(record.analytics, record.advertising);
     try {
       window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(record));
       if (!record.preferences) {

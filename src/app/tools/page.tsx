@@ -1,12 +1,12 @@
-import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildMetadata } from "@/lib/seo";
 import { getAllToolsWithOverrides } from "@/lib/content-service";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ToolSearchDirectory } from "@/components/tools/ToolSearchDirectory";
 
 export const metadata = buildMetadata({
-  title: "All Developer, Text & Productivity Tools",
+  title: "All 33 Free Developer, Text & Productivity Tools",
   description:
-    "Browse all 33 free browser-based tools on DevTool.quest including JSON Formatter, JSON to CSV Converter, Regex Tester, SHA Hash Generator, Base64 Encoder, QR Code Generator, and Password Generator.",
+    "Browse 33 free browser tools: JSON Formatter, JSON Validator, CSS Minifier, Percentage Calculator, Base64, Regex Tester, QR Code & Password Generators.",
   path: "/tools",
 });
 
@@ -27,7 +27,15 @@ export default async function AllToolsPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(buildBreadcrumbJsonLd(breadcrumbItems)),
+          __html: JSON.stringify([
+            buildBreadcrumbJsonLd(breadcrumbItems),
+            buildCollectionPageJsonLd({
+              name: "All Developer, Text & Productivity Tools",
+              description:
+                "Complete directory of 33 free client-side developer utilities, text tools, and productivity calculators.",
+              path: "/tools",
+            }),
+          ]),
         }}
       />
 

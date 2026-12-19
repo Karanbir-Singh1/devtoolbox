@@ -72,7 +72,14 @@ export const TUTORIAL_TRACKS: TutorialTrack[] = [
       "how-apis-work",
       "what-is-rest-api",
     ],
-    toolSlugs: ["json-formatter", "json-validator", "url-encoder-decoder", "base64-encoder-decoder"],
+    toolSlugs: [
+      "json-formatter",
+      "json-validator",
+      "json-schema-validator",
+      "url-encoder-decoder",
+      "base64-encoder-decoder",
+      "xml-formatter",
+    ],
   },
   {
     id: "web-foundations-track",
@@ -88,7 +95,13 @@ export const TUTORIAL_TRACKS: TutorialTrack[] = [
       "understanding-http-status-codes",
       "how-to-improve-website-performance",
     ],
-    toolSlugs: ["html-formatter", "css-minifier", "javascript-minifier", "markdown-previewer"],
+    toolSlugs: [
+      "html-formatter",
+      "css-minifier",
+      "javascript-minifier",
+      "markdown-previewer",
+      "lorem-ipsum-generator",
+    ],
   },
   {
     id: "engineering-workflow-track",
@@ -102,9 +115,17 @@ export const TUTORIAL_TRACKS: TutorialTrack[] = [
       "introduction-to-git-and-github",
       "introduction-to-sql",
       "how-to-generate-secure-passwords",
+      "how-to-create-a-qr-code",
       "programming-productivity-tips",
     ],
-    toolSlugs: ["password-generator", "uuid-generator", "qr-code-generator", "duplicate-line-remover"],
+    toolSlugs: [
+      "password-generator",
+      "uuid-generator",
+      "qr-code-generator",
+      "percentage-calculator",
+      "cron-expression-generator",
+      "duplicate-line-remover",
+    ],
   },
 ];
 

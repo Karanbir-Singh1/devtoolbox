@@ -1,13 +1,13 @@
-import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildMetadata } from "@/lib/seo";
 import { getAllArticleCategories, getAllArticles } from "@/lib/content-service";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { BlogDirectory } from "@/components/blog/BlogDirectory";
 import { AdSlot } from "@/components/ads/AdSlot";
 
 export const metadata = buildMetadata({
-  title: "Engineering Blog & Developer Guides",
+  title: "Developer Blog — REST API, HTTP & JSON Guides",
   description:
-    "Read 20+ original developer tutorials covering JSON, REST APIs, Base64, URL encoding, HTML/CSS/JS, SQL, Git, password security, and web performance.",
+    "Read 20 practical engineering guides on REST APIs, HTTP status codes (2xx, 3xx, 4xx, 5xx), JSON validation, CSS minification, SQL, Git, and web speed.",
   path: "/blog",
 });
 
@@ -35,7 +35,15 @@ export default async function BlogPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(buildBreadcrumbJsonLd(breadcrumbItems)),
+          __html: JSON.stringify([
+            buildBreadcrumbJsonLd(breadcrumbItems),
+            buildCollectionPageJsonLd({
+              name: "DevTool.quest Engineering Blog & Guides",
+              description:
+                "Practical, example-driven guides covering REST APIs, HTTP status codes, JSON validation, web performance, SQL, Git, and security.",
+              path: "/blog",
+            }),
+          ]),
         }}
       />
 

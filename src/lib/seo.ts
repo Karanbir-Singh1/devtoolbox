@@ -5,6 +5,7 @@ interface BuildMetadataOptions {
   title: string;
   description: string;
   path: string;
+  absoluteTitle?: boolean;
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
@@ -17,6 +18,7 @@ export function buildMetadata({
   title,
   description,
   path,
+  absoluteTitle = false,
   type = "website",
   publishedTime,
   modifiedTime,
@@ -25,11 +27,11 @@ export function buildMetadata({
   noIndex = false,
 }: BuildMetadataOptions): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const canonicalUrl = `${siteConfig.url}${normalizedPath === "/" ? "" : normalizedPath}`;
+  const canonicalUrl = `${siteConfig.url}${normalizedPath === "/" ? "/" : normalizedPath}`;
   const ogImageUrl = `${siteConfig.url}/og-image.png`;
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
       canonical: canonicalUrl,
@@ -94,7 +96,7 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: `${siteConfig.url}${item.href === "/" ? "" : item.href}`,
+      item: `${siteConfig.url}${item.href === "/" ? "/" : item.href}`,
     })),
   };
 }
@@ -105,7 +107,7 @@ export function buildOrganizationJsonLd() {
     "@type": "Organization",
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
-    url: siteConfig.url,
+    url: `${siteConfig.url}/`,
     logo: {
       "@type": "ImageObject",
       url: `${siteConfig.url}/logo.png`,
@@ -122,8 +124,9 @@ export function buildWebSiteJsonLd() {
     "@type": "WebSite",
     "@id": `${siteConfig.url}/#website`,
     name: siteConfig.name,
-    url: siteConfig.url,
+    url: `${siteConfig.url}/`,
     description: siteConfig.description,
+    inLanguage: "en-US",
     publisher: {
       "@id": `${siteConfig.url}/#organization`,
     },
@@ -134,6 +137,61 @@ export function buildWebSiteJsonLd() {
         urlTemplate: `${siteConfig.url}/tools?q={search_term_string}`,
       },
       "query-input": "required name=search_term_string",
+    },
+  };
+}
+
+export function buildWebApplicationJsonLd(options: {
+  name: string;
+  description: string;
+  slug: string;
+  category: "developer" | "text" | "productivity";
+  keywords?: string[];
+}) {
+  const applicationCategory =
+    options.category === "developer" ? "DeveloperApplication" : "UtilitiesApplication";
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${siteConfig.url}/tools/${options.slug}#webapp`,
+    name: options.name,
+    description: options.description,
+    url: `${siteConfig.url}/tools/${options.slug}`,
+    applicationCategory,
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript. Runs locally in modern browsers.",
+    inLanguage: "en-US",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    publisher: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    ...(options.keywords && options.keywords.length > 0
+      ? { keywords: options.keywords.join(", ") }
+      : {}),
+  };
+}
+
+export function buildCollectionPageJsonLd(options: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  const normalizedPath = options.path.startsWith("/") ? options.path : `/${options.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: options.name,
+    description: options.description,
+    url: `${siteConfig.url}${normalizedPath === "/" ? "/" : normalizedPath}`,
+    inLanguage: "en-US",
+    isPartOf: {
+      "@id": `${siteConfig.url}/#website`,
     },
   };
 }

@@ -36,9 +36,11 @@ import { ToolIcon } from "@/components/icons/ToolIcon";
 import { Reveal, SpotlightCard } from "@/components/motion/MotionPrimitives";
 
 export const metadata = buildMetadata({
-  title: `${siteConfig.name} — ${siteConfig.tagline}`,
-  description: siteConfig.description,
+  title: `${siteConfig.name} — 33 Free Browser Developer Tools & Guides`,
+  description:
+    "Use 33 free, privacy-first browser tools—JSON Formatter & Validator, CSS Minifier, Percentage Calculator, Base64, Regex Tester—plus practical REST API & HTTP guides.",
   path: "/",
+  absoluteTitle: true,
 });
 
 const HOME_FAQS = [

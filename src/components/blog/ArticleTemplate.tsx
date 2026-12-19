@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Calendar, Clock, Tag, User, Wrench } from "lucide-react";
+import { Calendar, Clock, HelpCircle, Tag, User, Wrench } from "lucide-react";
 import type { Article } from "@/types/article";
 import type { ToolDefinition } from "@/types/tool";
 import { formatDate } from "@/lib/utils";
 import { siteConfig } from "@/lib/config";
-import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ArticleCard } from "@/components/blog/ArticleCard";
@@ -13,6 +13,11 @@ import {
   extractArticleHeadings,
 } from "@/components/blog/ArticleContentRenderer";
 import { ToolIcon } from "@/components/icons/ToolIcon";
+import { FaqAccordion } from "@/components/home/FaqAccordion";
+import {
+  HttpStatusLookup,
+  RestApiRequestBuilder,
+} from "@/components/blog/InteractiveArticleWidgets";
 
 interface ArticleTemplateProps {
   article: Article;
@@ -32,11 +37,21 @@ export function ArticleTemplate({
     { name: article.title, href: `/blog/${article.slug}` },
   ];
 
+  const wordCount = article.content
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/[#>*`|_\[\]()]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
-    description: article.excerpt,
+    description: article.seoDescription || article.excerpt,
+    articleSection: article.category,
+    inLanguage: "en-US",
+    wordCount,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     author: {
@@ -46,8 +61,9 @@ export function ArticleTemplate({
     },
     publisher: {
       "@type": "Organization",
+      "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
-      url: siteConfig.url,
+      url: `${siteConfig.url}/`,
       logo: {
         "@type": "ImageObject",
         url: `${siteConfig.url}/logo.png`,
@@ -63,12 +79,20 @@ export function ArticleTemplate({
     keywords: article.tags.join(", "),
   };
 
+  const jsonLdGraph: Record<string, unknown>[] = [
+    articleJsonLd,
+    buildBreadcrumbJsonLd(breadcrumbItems),
+  ];
+  if (article.faqs && article.faqs.length > 0) {
+    jsonLdGraph.push(buildFaqJsonLd(article.faqs));
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([articleJsonLd, buildBreadcrumbJsonLd(breadcrumbItems)]),
+          __html: JSON.stringify(jsonLdGraph),
         }}
       />
 
@@ -136,7 +160,22 @@ export function ArticleTemplate({
             </nav>
           )}
 
+          {article.slug === "what-is-rest-api" && <RestApiRequestBuilder />}
+          {article.slug === "understanding-http-status-codes" && <HttpStatusLookup />}
+
           <ArticleContentRenderer content={article.content} />
+
+          {article.faqs && article.faqs.length > 0 && (
+            <section aria-labelledby="article-faq-heading" className="mt-10 border-t border-border pt-8">
+              <div className="mb-4 flex items-center gap-2">
+                <HelpCircle className="h-5 w-5 text-primary" aria-hidden="true" />
+                <h2 id="article-faq-heading" className="font-display text-2xl font-bold text-foreground">
+                  Frequently Asked Questions
+                </h2>
+              </div>
+              <FaqAccordion items={article.faqs} />
+            </section>
+          )}
 
           <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-border pt-6">
             <Tag className="h-4 w-4 text-muted-foreground" aria-hidden="true" />

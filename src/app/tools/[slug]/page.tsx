@@ -17,8 +17,12 @@ import {
 import { TOOLS, TOOL_CATEGORIES, getRelatedTools, getToolBySlug, getToolGuide } from "@/data/tools";
 import { getArticlesForTool } from "@/data/articles";
 import { getAllToolsWithOverrides } from "@/lib/content-service";
-import { siteConfig } from "@/lib/config";
-import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildMetadata,
+  buildWebApplicationJsonLd,
+} from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ToolWorkbench } from "@/components/tools/ToolWorkbench";
 import { ToolCard } from "@/components/tools/ToolCard";
@@ -76,21 +80,13 @@ export default async function ToolDetailPage({
     { name: tool.name, href: `/tools/${tool.slug}` },
   ];
 
-  const webAppJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+  const webAppJsonLd = buildWebApplicationJsonLd({
     name: tool.name,
-    description: tool.description,
-    url: `${siteConfig.url}/tools/${tool.slug}`,
-    applicationCategory: "DeveloperApplication",
-    operatingSystem: "Any",
-    isAccessibleForFree: true,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-  };
+    description: tool.seoDescription || tool.description,
+    slug: tool.slug,
+    category: tool.category,
+    keywords: tool.keywords,
+  });
 
   return (
     <div>

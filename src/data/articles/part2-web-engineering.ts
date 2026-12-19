@@ -4,18 +4,21 @@ export const PART2_WEB_ENGINEERING_ARTICLES: Article[] = [
   {
     slug: "html-vs-css-vs-javascript",
     title: "HTML vs CSS vs JavaScript: How the Web Stack Works Together",
+    seoTitle: "HTML vs CSS vs JavaScript: Web Stack Explained",
     excerpt:
       "A clear, practical breakdown of the three core web technologies—HTML structure, CSS presentation, and JavaScript behavior—with examples.",
+    seoDescription:
+      "Compare HTML, CSS, and JavaScript with practical code examples. Learn how structure, styling, and interactivity work together to build fast websites.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
     tags: ["HTML", "CSS", "JavaScript", "Web Fundamentals"],
     authorName: "Clara Osei",
     authorRole: "Principal Frontend Engineer",
     publishedAt: "2026-10-28",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-19",
     readingTimeMin: 7,
     featured: true,
-    relatedToolSlugs: ["html-formatter", "css-minifier", "javascript-minifier"],
+    relatedToolSlugs: ["html-formatter", "css-minifier", "javascript-minifier", "html-entity-encoder-decoder"],
     relatedArticleSlugs: [
       "introduction-to-web-development",
       "javascript-fundamentals",
@@ -75,18 +78,21 @@ When shipping standalone scripts, trimming comments and extra whitespace with th
   {
     slug: "javascript-fundamentals",
     title: "JavaScript Fundamentals: Variables, Functions, Scope, and Async Code",
+    seoTitle: "JavaScript Fundamentals: Scope, Arrays & Async",
     excerpt:
       "Master core JavaScript concepts—const vs let, closures, array methods, and async/await—with concise, real-world code examples.",
+    seoDescription:
+      "Master JavaScript fundamentals—const vs let, closures, map/filter/reduce, and async/await fetch calls—with concise real-world code examples.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
     tags: ["JavaScript", "TypeScript", "Programming", "Fundamentals"],
     authorName: "Clara Osei",
     authorRole: "Principal Frontend Engineer",
     publishedAt: "2026-11-01",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-19",
     readingTimeMin: 8,
     featured: false,
-    relatedToolSlugs: ["javascript-minifier", "json-formatter", "case-converter"],
+    relatedToolSlugs: ["javascript-minifier", "regex-tester", "json-formatter", "unix-timestamp-converter"],
     relatedArticleSlugs: [
       "html-vs-css-vs-javascript",
       "common-programming-mistakes",
@@ -146,18 +152,21 @@ Always wrap \`await\` calls in \`try/catch\` blocks and inspect returned payload
   {
     slug: "introduction-to-web-development",
     title: "Introduction to Web Development: A Practical Roadmap for Beginners",
+    seoTitle: "Web Development Roadmap: Beginner's Step Guide",
     excerpt:
       "Learn how browsers, servers, DNS, HTML/CSS/JS, frameworks, and deployment fit together when building modern websites.",
+    seoDescription:
+      "Follow a practical beginner roadmap to web development: DNS, HTTP, semantic HTML, CSS, JavaScript, Git, and deploying fast full-stack Next.js sites.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
     tags: ["Web Development", "Beginners", "Roadmap", "Full-Stack"],
     authorName: "Clara Osei",
     authorRole: "Principal Frontend Engineer",
     publishedAt: "2026-11-04",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-19",
     readingTimeMin: 8,
     featured: true,
-    relatedToolSlugs: ["html-formatter", "markdown-previewer", "text-to-slug"],
+    relatedToolSlugs: ["html-formatter", "css-minifier", "lorem-ipsum-generator", "markdown-previewer", "text-to-slug"],
     relatedArticleSlugs: [
       "html-vs-css-vs-javascript",
       "frontend-vs-backend-development",
@@ -192,18 +201,21 @@ Great web developers think about keyboard navigation, color contrast, descriptiv
   {
     slug: "frontend-vs-backend-development",
     title: "Frontend vs Backend Development: Responsibilities, Tools, and How They Connect",
+    seoTitle: "Frontend vs Backend: Roles, Stack & Security",
     excerpt:
       "Compare frontend and backend engineering—languages, security boundaries, performance concerns, and how full-stack frameworks bridge both.",
+    seoDescription:
+      "Compare frontend vs backend development: responsibilities, tech stacks, security boundaries, APIs, and how full-stack frameworks connect both layers.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
     tags: ["Frontend", "Backend", "Architecture", "Full-Stack"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-11-07",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-19",
     readingTimeMin: 7,
     featured: false,
-    relatedToolSlugs: ["json-formatter", "css-minifier", "password-generator"],
+    relatedToolSlugs: ["json-formatter", "css-minifier", "sha-hash-generator", "password-generator"],
     relatedArticleSlugs: [
       "introduction-to-web-development",
       "how-apis-work",
@@ -240,21 +252,31 @@ Always enforce authentication, rate limiting, and schema validation (e.g., via Z
   {
     slug: "how-apis-work",
     title: "How APIs Work: Requests, Responses, Headers, and Authentication",
+    seoTitle: "How APIs Work: HTTP Requests, Headers & Auth",
     excerpt:
       "Demystify Application Programming Interfaces (APIs) with concrete HTTP request/response walkthroughs, headers, payloads, and auth patterns.",
+    seoDescription:
+      "Learn how web APIs work under the hood: HTTP request and response anatomy, headers, JSON payloads, status codes, and API authentication compared.",
     category: "Data Formats & APIs",
     categorySlug: "data-formats-apis",
-    tags: ["APIs", "HTTP", "JSON", "Backend"],
+    tags: ["APIs", "REST API", "HTTP", "JSON", "Backend"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-11-10",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-19",
     readingTimeMin: 7,
     featured: true,
-    relatedToolSlugs: ["json-formatter", "url-encoder-decoder", "base64-encoder-decoder"],
+    relatedToolSlugs: [
+      "json-formatter",
+      "json-validator",
+      "url-encoder-decoder",
+      "base64-encoder-decoder",
+      "sha-hash-generator",
+    ],
     relatedArticleSlugs: [
       "what-is-rest-api",
       "understanding-http-status-codes",
+      "how-to-validate-json-data",
       "what-is-json-and-how-does-it-work",
     ],
     content: `## What Is an API in Plain Terms?
@@ -272,42 +294,71 @@ Every web API call contains four core ingredients:
 3. **Headers:** Metadata describing the payload and credentials, e.g., \`Content-Type: application/json\` and \`Authorization: Bearer <token>\`.
 4. **Body (Optional):** Data sent with \`POST\`, \`PUT\`, or \`PATCH\` requests, typically formatted as JSON.
 
+Here is what an actual HTTP/1.1 request looks like on the wire:
+
+\`\`\`http
+POST /v1/articles HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+
+{"title":"How APIs Work","published":true}
+\`\`\`
+
 ## Anatomy of an API Response
 
-The server replies with:
+The server replies with a status line, headers, and a response body:
 
-- **Status Code:** A 3-digit signal such as \`200 OK\`, \`201 Created\`, \`400 Bad Request\`, or \`429 Too Many Requests\`.
-- **Response Headers:** Caching rules, content types, and rate-limit counters.
+\`\`\`http
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Location: /v1/articles/1042
+X-RateLimit-Remaining: 59
+
+{"id":"1042","title":"How APIs Work","published":true}
+\`\`\`
+
+- **Status Code:** A 3-digit signal such as \`200 OK\`, \`201 Created\`, \`400 Bad Request\`, or \`429 Too Many Requests\` (see our complete [HTTP Status Codes Guide](/blog/understanding-http-status-codes)).
+- **Response Headers:** Caching directives (\`Cache-Control\`), content types, and rate-limit counters.
 - **Response Body:** Usually a JSON object containing requested data or structured error details.
 
-## Common API Authentication Patterns
+## API Authentication Patterns Compared
 
-- **API Keys:** Simple tokens passed in a header (\`X-API-Key\`) for server-to-server integrations.
-- **HTTP Basic Auth:** Base64-encoded \`username:password\` credentials (only ever safe over HTTPS; see [Base64 Encoding Explained](/blog/base64-encoding-explained)).
-- **Bearer Tokens / OAuth 2.0:** Short-lived signed tokens (often JWTs) scoping user permissions cleanly.
+| Auth Pattern | Where Credentials Go | Best Use Case | Key Security Note |
+| --- | --- | --- | --- |
+| **API Key** | \`X-API-Key\` header | Server-to-server integrations | Never expose private keys in client-side JS |
+| **HTTP Basic Auth** | \`Authorization: Basic <base64>\` | Simple internal tools over HTTPS | Base64 is reversible, not encryption—require TLS |
+| **Bearer Token / OAuth 2.0** | \`Authorization: Bearer <jwt>\` | User-scoped web & mobile apps | Use short expiry times and refresh tokens |
+| **HMAC Signature** | \`X-Signature-256\` header | Inbound webhooks (Stripe, GitHub) | Verify SHA-256 digest with constant-time compare |
 
-Inspecting real API payloads becomes much faster when you pair browser DevTools with our [JSON Formatter](/tools/json-formatter) and [JSON Validator](/tools/json-validator).`,
+For hands-on authentication testing, inspect Base64 headers with our [Base64 Encoder & Decoder](/tools/base64-encoder-decoder) and verify SHA-256 digests with the [SHA Hash Generator](/tools/sha-hash-generator).
+
+## Next Step: Calling a REST API in Code
+
+Ready to send real \`GET\`, \`POST\`, \`PATCH\`, and \`DELETE\` requests with JavaScript \`fetch()\`, \`cURL\`, and Python? Continue to our [How to Use a REST API Guide](/blog/what-is-rest-api) and validate payloads locally with our [JSON Formatter](/tools/json-formatter) and [JSON Validator](/tools/json-validator).`,
   },
   {
     slug: "what-is-rest-api",
     title: "How to Use a REST API: Beginner's Guide with Examples",
-    seoTitle: "How to Use a REST API: Beginner's Guide with Examples",
+    seoTitle: "How to Use a REST API: Step-by-Step Examples",
     excerpt:
-      "Learn what a REST API is and how to call one step by step using GET, POST, PUT, PATCH, and DELETE with JavaScript fetch, cURL, headers, JSON payloads, and status codes.",
+      "Learn what a REST API is and how to call one step by step using GET, POST, PUT, PATCH, and DELETE with JavaScript fetch, cURL, Python, headers, JSON payloads, and status codes.",
     seoDescription:
-      "Step-by-step REST API tutorial with JavaScript fetch and cURL examples, HTTP methods (GET, POST, PUT, PATCH, DELETE), headers, authentication, JSON payloads, and troubleshooting.",
+      "Learn how to use a REST API step by step with an interactive request builder, JavaScript fetch, cURL & Python examples, HTTP methods, auth, and JSON.",
     category: "Data Formats & APIs",
     categorySlug: "data-formats-apis",
-    tags: ["REST API", "APIs", "HTTP", "JavaScript", "cURL"],
+    tags: ["REST API", "How to Use REST API", "APIs", "HTTP", "JavaScript", "cURL"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-11-12",
-    updatedAt: "2026-12-16",
-    readingTimeMin: 9,
+    updatedAt: "2026-12-19",
+    readingTimeMin: 11,
     featured: true,
     relatedToolSlugs: [
       "json-formatter",
       "json-validator",
+      "json-schema-validator",
       "url-encoder-decoder",
       "base64-encoder-decoder",
       "uuid-generator",
@@ -315,7 +366,30 @@ Inspecting real API payloads becomes much faster when you pair browser DevTools 
     relatedArticleSlugs: [
       "understanding-http-status-codes",
       "how-apis-work",
+      "how-to-validate-json-data",
       "what-is-json-and-how-does-it-work",
+    ],
+    faqs: [
+      {
+        question: "What is the difference between an API and a REST API?",
+        answer:
+          "An API is any interface that allows software components to communicate. A REST API is a specific web API architectural style built on HTTP methods (GET, POST, PUT, PATCH, DELETE), resource-based URLs, stateless requests, and standard HTTP status codes.",
+      },
+      {
+        question: "How do I use a REST API for the first time?",
+        answer:
+          "Start by reading the API documentation for the base URL and authentication method, test a GET endpoint using cURL or our Interactive REST API Request Builder above, check that the response returns a 2xx status code, and inspect the JSON body with a JSON Formatter.",
+      },
+      {
+        question: "Should I use PUT or PATCH to update a REST resource?",
+        answer:
+          "Use PUT when replacing the entire resource representation, and PATCH when updating only one or two fields (such as toggling a single boolean or changing an email address).",
+      },
+      {
+        question: "Why does JavaScript fetch() not throw an error on 404 or 500 responses?",
+        answer:
+          "By design, fetch() only rejects its Promise on network failures or aborted requests. Always check if (!response.ok) before calling response.json() so HTTP 4xx and 5xx errors are handled explicitly.",
+      },
     ],
     content: `## What Is a REST API?
 
@@ -462,42 +536,88 @@ For a full breakdown of every class—including why \`3xx\` codes are redirects 
 
 - **Forgetting \`response.ok\` in \`fetch()\`:** JavaScript's \`fetch()\` only rejects on network failures; \`404\` and \`500\` responses still resolve the Promise.
 - **Sending unescaped query parameters:** Symbols like \`&\`, \`+\`, or spaces in query values break URL parsing unless encoded with \`encodeURIComponent()\` or our [URL Encoder & Decoder](/tools/url-encoder-decoder).
-- **Malformed JSON bodies:** Trailing commas or single quotes cause \`400 Bad Request\`. Check payloads first with the [JSON Validator](/tools/json-validator).
+- **Malformed JSON bodies:** Trailing commas or single quotes cause \`400 Bad Request\`. Check payloads first with the [JSON Validator](/tools/json-validator) or follow our [How to Validate JSON Guide](/blog/how-to-validate-json-data).
 - **CORS errors in browser calls:** If a third-party API blocks browser origins, call it from a backend API route instead of exposing requests or secrets in frontend code.
 
-## Frequently Asked Questions
+## Calling a REST API with Python (\`requests\`)
 
-### What is the difference between an API and a REST API?
-An API is any interface that allows software components to communicate. A REST API is a specific web API style built on HTTP methods, resource URLs, stateless requests, and standard status codes.
+In backend scripts, data pipelines, and automation tasks, Python's \`requests\` library makes REST calls concise:
 
-### Can I test a REST API without writing code?
-Yes. You can test endpoints using \`curl\` in your terminal, browser DevTools Network tab, or API clients—and validate or format JSON payloads locally with our [JSON Formatter](/tools/json-formatter) and [JSON Validator](/tools/json-validator).
+\`\`\`python
+import requests
 
-### Should I use PUT or PATCH to update a record?
-Use \`PUT\` when replacing the complete resource representation, and \`PATCH\` when modifying only one or two fields.`,
+response = requests.post(
+    "https://api.example.com/v1/articles",
+    headers={
+        "Accept": "application/json",
+        "Authorization": "Bearer YOUR_ACCESS_TOKEN",
+    },
+    json={"title": "REST API Guide", "published": True},
+    timeout=10,
+)
+response.raise_for_status()
+created = response.json()
+print("Created ID:", created["id"])
+\`\`\`
+
+## REST vs. GraphQL vs. RPC: When to Choose REST
+
+| Criteria | REST API | GraphQL | gRPC / RPC |
+| --- | --- | --- | --- |
+| **Transport & Format** | HTTP + JSON | HTTP POST + JSON | HTTP/2 + Protobuf |
+| **HTTP Caching** | Native CDN & browser \`ETag\` / \`304\` | Requires custom persisted queries | Manual caching |
+| **Best Fit** | Public APIs, CRUD apps, webhooks | Complex nested UI graphs | High-throughput microservices |
+| **Learning Curve** | Low—works with \`curl\` and any browser | Moderate (schemas & resolvers) | Moderate (code generation) |
+
+## Pagination, Filtering, and Rate Limits
+
+Production REST APIs rarely return 100,000 rows in one response. Expect query parameters such as \`?limit=25&cursor=eyJpZCI6NDJ9\` (cursor pagination) or \`?page=2&per_page=25\` (offset pagination). Always inspect \`X-RateLimit-Remaining\` and \`Retry-After\` headers on \`429 Too Many Requests\` responses and retry with exponential backoff.`,
   },
   {
     slug: "understanding-http-status-codes",
     title: "HTTP Status Codes Explained: 2xx, 3xx, 4xx & 5xx Guide",
-    seoTitle: "HTTP Status Codes Explained: 2xx, 3xx, 4xx & 5xx Guide",
+    seoTitle: "HTTP Status Codes: 2xx, 3xx, 4xx & 5xx Guide",
     excerpt:
-      "Complete reference to HTTP status codes—1xx informational, 2xx success, 3xx redirection (not always errors), 4xx client errors, and 5xx server errors—with tables, HTTP examples, and SEO impact.",
+      "Complete reference to HTTP status codes—1xx informational, 2xx success, 3xx redirection (not always errors), 4xx client errors, and 5xx server errors—with an interactive lookup, tables, and SEO impact.",
     seoDescription:
-      "Understand 1xx, 2xx, 3xx, 4xx, and 5xx HTTP status codes with clear tables, 301 vs 302 vs 307 vs 308 redirect rules, 400 vs 401 vs 403 vs 404 differences, and SEO troubleshooting.",
+      "Interactive guide to 2xx, 3xx, 4xx, and 5xx HTTP status codes. Compare 200 vs 201 vs 204, 301 vs 302 vs 307 vs 308 redirects, and fix API & SEO errors.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
-    tags: ["HTTP Status Codes", "2xx", "3xx", "4xx", "5xx", "SEO", "REST API"],
+    tags: ["HTTP Status Codes", "2xx Status Code", "3xx Status Code", "4xx", "5xx", "SEO", "REST API"],
     authorName: "Elena Novak",
     authorRole: "Security & Platform Architect",
     publishedAt: "2026-11-15",
-    updatedAt: "2026-12-16",
-    readingTimeMin: 10,
+    updatedAt: "2026-12-19",
+    readingTimeMin: 12,
     featured: true,
-    relatedToolSlugs: ["url-encoder-decoder", "json-formatter", "json-validator"],
+    relatedToolSlugs: ["url-encoder-decoder", "json-formatter", "json-validator", "json-schema-validator"],
     relatedArticleSlugs: [
       "what-is-rest-api",
       "how-apis-work",
+      "how-to-validate-json-data",
       "how-to-improve-website-performance",
+    ],
+    faqs: [
+      {
+        question: "What does a 2xx status code mean?",
+        answer:
+          "A 2xx status code means the server received, understood, and successfully processed the HTTP request. Common examples include 200 OK (standard success), 201 Created (new resource created via POST), 202 Accepted (queued async job), and 204 No Content (success with an empty body).",
+      },
+      {
+        question: "Is a 3xx status code an error?",
+        answer:
+          "No. A 3xx status code indicates redirection or cache validation, not an error. For example, 301 and 308 permanently redirect a URL (passing SEO signals to the new canonical URL), 302 and 307 redirect temporarily, and 304 Not Modified tells the browser its cached copy is still fresh.",
+      },
+      {
+        question: "What is the difference between 301 and 308 redirects?",
+        answer:
+          "Both 301 (Moved Permanently) and 308 (Permanent Redirect) tell browsers and search engines that a URL moved permanently. The key difference is that 308 strictly preserves the original HTTP method (such as POST) and request body, whereas older clients may convert a 301 POST into a GET.",
+      },
+      {
+        question: "How do 3xx redirects affect Google SEO and crawl budget?",
+        answer:
+          "Single-hop 301 or 308 redirects preserve ranking signals when migrating URLs. However, multi-hop redirect chains (A → B → C), redirect loops, or listing 301 URLs inside sitemap.xml waste crawl budget and slow down page loads.",
+      },
     ],
     content: `## How HTTP Status Codes Work
 
@@ -613,8 +733,24 @@ A **5xx status code** indicates the server encountered an internal failure while
 
 ## Troubleshooting HTTP Status Codes in Practice
 
-1. **Open DevTools Network Tab or run \`curl -i\`:** Inspect the exact status code, \`Location\` header (for 3xx), and JSON error body (for 4xx/5xx).
-2. **Validate request payloads locally:** Format and syntax-check JSON bodies with our [JSON Formatter](/tools/json-formatter) and [JSON Validator](/tools/json-validator).
-3. **Review REST API design patterns:** Learn how status codes pair with \`GET\`, \`POST\`, \`PUT\`, \`PATCH\`, and \`DELETE\` in our [How to Use a REST API Guide](/blog/what-is-rest-api).`,
+1. **Inspect raw headers with \`curl -iL\` or DevTools Network Tab:** Check the exact status code, \`Location\` header (for 3xx redirect chains), and JSON error body (for 4xx/5xx).
+2. **Handle \`204 No Content\` safely in JavaScript:** Calling \`response.json()\` on a \`204\` throws \`SyntaxError: Unexpected end of JSON input\`. Guard with \`if (response.status === 204) return null;\`.
+3. **Configure clean 301/308 redirects in Next.js or Nginx:** Always redirect directly to the final canonical HTTPS URL in a single hop:
+
+\`\`\`javascript
+// next.config.mjs — single-hop permanent redirect (308)
+async redirects() {
+  return [
+    {
+      source: "/old-slug",
+      destination: "/new-slug",
+      permanent: true,
+    },
+  ];
+}
+\`\`\`
+
+4. **Validate request payloads locally:** Format and syntax-check JSON bodies with our [JSON Formatter](/tools/json-formatter) and [JSON Validator](/tools/json-validator) to eliminate \`400 Bad Request\` failures.
+5. **Review REST API design patterns:** Learn how status codes pair with \`GET\`, \`POST\`, \`PUT\`, \`PATCH\`, and \`DELETE\` in our [How to Use a REST API Guide](/blog/what-is-rest-api).`,
   },
 ];

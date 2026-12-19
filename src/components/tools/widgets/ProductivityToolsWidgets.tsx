@@ -418,11 +418,15 @@ export function PercentageCalculatorWidget() {
   const [pctA, setPctA] = useState("20");
   const [valB, setValB] = useState("250");
 
-  const [partX, setPartX] = useState("45");
-  const [wholeY, setWholeY] = useState("180");
+  const [partX, setPartX] = useState("425");
+  const [wholeY, setWholeY] = useState("500");
 
   const [fromVal, setFromVal] = useState("120");
   const [toVal, setToVal] = useState("150");
+
+  const [baseAmount, setBaseAmount] = useState("250");
+  const [adjustPct, setAdjustPct] = useState("20");
+  const [adjustDir, setAdjustDir] = useState<"decrease" | "increase">("decrease");
 
   const mode1 = useMemo(() => {
     const a = Number(pctA);
@@ -460,16 +464,89 @@ export function PercentageCalculatorWidget() {
     };
   }, [fromVal, toVal]);
 
+  const mode4 = useMemo(() => {
+    const base = Number(baseAmount);
+    const pct = Number(adjustPct);
+    if (baseAmount === "" || adjustPct === "" || Number.isNaN(base) || Number.isNaN(pct)) {
+      return null;
+    }
+    const delta = (pct / 100) * base;
+    const finalVal = adjustDir === "increase" ? base + delta : base - delta;
+    const sign = adjustDir === "increase" ? "+" : "-";
+    return {
+      result: Number(finalVal.toFixed(4)),
+      delta: Number(delta.toFixed(4)),
+      formula: `${base} ${sign} (${pct}% × ${base}) = ${base} ${sign} ${Number(delta.toFixed(4))} = ${Number(finalVal.toFixed(4))}`,
+    };
+  }, [adjustDir, adjustPct, baseAmount]);
+
   const summaryText = [
     mode1 ? `${pctA}% of ${valB} = ${mode1.result}` : "",
     mode2 && "result" in mode2 ? `${partX} is ${mode2.result} of ${wholeY}` : "",
     mode3 && "result" in mode3 ? `Change from ${fromVal} to ${toVal}: ${mode3.result}` : "",
+    mode4
+      ? `${baseAmount} ${adjustDir === "increase" ? "+" : "-"} ${adjustPct}% = ${mode4.result}`
+      : "",
   ]
     .filter(Boolean)
     .join("\n");
 
+  const applyPreset = (preset: "discount" | "marks" | "raise" | "bundle") => {
+    if (preset === "discount") {
+      setPctA("20");
+      setValB("250");
+      setBaseAmount("250");
+      setAdjustPct("20");
+      setAdjustDir("decrease");
+    } else if (preset === "marks") {
+      setPartX("425");
+      setWholeY("500");
+    } else if (preset === "raise") {
+      setFromVal("60000");
+      setToVal("69000");
+      setBaseAmount("60000");
+      setAdjustPct("15");
+      setAdjustDir("increase");
+    } else if (preset === "bundle") {
+      setFromVal("480");
+      setToVal("312");
+    }
+  };
+
   return (
     <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-secondary/30 p-3 text-xs">
+        <span className="font-semibold text-foreground">Quick Examples:</span>
+        <button
+          type="button"
+          onClick={() => applyPreset("discount")}
+          className="rounded-md border border-border bg-card px-2.5 py-1 font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+        >
+          20% Off $250
+        </button>
+        <button
+          type="button"
+          onClick={() => applyPreset("marks")}
+          className="rounded-md border border-border bg-card px-2.5 py-1 font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+        >
+          Exam Marks (425/500)
+        </button>
+        <button
+          type="button"
+          onClick={() => applyPreset("raise")}
+          className="rounded-md border border-border bg-card px-2.5 py-1 font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+        >
+          +15% Salary Raise
+        </button>
+        <button
+          type="button"
+          onClick={() => applyPreset("bundle")}
+          className="rounded-md border border-border bg-card px-2.5 py-1 font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+        >
+          CSS Bundle (480 → 312 KB)
+        </button>
+      </div>
+
       <div className="grid grid-cols-1 gap-4">
         <div className="rounded-xl border border-border bg-secondary/40 p-4 space-y-3">
           <h3 className="text-sm font-semibold text-foreground">1. What is X% of Y?</h3>
@@ -499,7 +576,7 @@ export function PercentageCalculatorWidget() {
         </div>
 
         <div className="rounded-xl border border-border bg-secondary/40 p-4 space-y-3">
-          <h3 className="text-sm font-semibold text-foreground">2. X is what percentage of Y?</h3>
+          <h3 className="text-sm font-semibold text-foreground">2. X is what percentage of Y? (Percentage Finder)</h3>
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <input
               type="number"
@@ -554,6 +631,46 @@ export function PercentageCalculatorWidget() {
           {mode3 && "error" in mode3 && <p className="text-xs text-destructive">{mode3.error}</p>}
           {mode3 && "formula" in mode3 && (
             <p className="text-xs text-muted-foreground font-mono">{mode3.formula}</p>
+          )}
+        </div>
+
+        <div className="rounded-xl border border-border bg-secondary/40 p-4 space-y-3">
+          <h3 className="text-sm font-semibold text-foreground">
+            4. Final Value After Discount or Markup (±X%)
+          </h3>
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <input
+              type="number"
+              aria-label="Starting amount"
+              value={baseAmount}
+              onChange={(e) => setBaseAmount(e.target.value)}
+              className="w-28 rounded-md border border-border bg-card px-3 py-1.5 text-sm"
+            />
+            <select
+              aria-label="Increase or decrease"
+              value={adjustDir}
+              onChange={(e) => setAdjustDir(e.target.value as "decrease" | "increase")}
+              className="rounded-md border border-border bg-card px-2.5 py-1.5 text-sm"
+            >
+              <option value="decrease">minus (− discount)</option>
+              <option value="increase">plus (+ tax / markup)</option>
+            </select>
+            <input
+              type="number"
+              aria-label="Adjustment percentage"
+              value={adjustPct}
+              onChange={(e) => setAdjustPct(e.target.value)}
+              className="w-20 rounded-md border border-border bg-card px-3 py-1.5 text-sm"
+            />
+            <span>% =</span>
+            <strong className="rounded-md bg-primary/10 px-3 py-1.5 text-primary">
+              {mode4 ? mode4.result : "—"}
+            </strong>
+          </div>
+          {mode4 && (
+            <p className="text-xs text-muted-foreground font-mono">
+              {mode4.formula} ({adjustDir === "decrease" ? "Saved" : "Added"}: {mode4.delta})
+            </p>
           )}
         </div>
       </div>

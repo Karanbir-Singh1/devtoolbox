@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
 
       <article className="article-prose">
         <h1>Privacy Policy</h1>
-        <p className="text-sm text-muted-foreground">Last updated: December 16, 2026</p>
+        <p className="text-sm text-muted-foreground">Last updated: December 19, 2026</p>
 
         <p>
           {siteConfig.name} (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) values your privacy.
@@ -88,13 +88,24 @@ export default function PrivacyPolicyPage() {
           reliability and educational content.
         </p>
 
-        <h2>5. Advertising Technologies (Google AdSense)</h2>
+        <h2>5. Advertising Technologies (Google AdSense &amp; Consent Mode v2)</h2>
         <p>
-          Google AdSense verification is integrated on this site, and when ad delivery is active,
-          Google and third-party vendors may use cookies or similar identifiers to serve and measure
-          advertisements based on prior visits or your consent preferences. Users in applicable
-          jurisdictions can review or update advertising consent choices at any time using our
-          consent preferences modal, or opt out of personalized advertising via{" "}
+          Google AdSense verification (publisher <code>ca-pub-3256696272897164</code>) is integrated
+          on this site, and we transmit Google Consent Mode v2 signals (<code>ad_storage</code>,{" "}
+          <code>ad_user_data</code>, <code>ad_personalization</code>, and{" "}
+          <code>analytics_storage</code>) that default to denied until you update your consent
+          choices. When ad delivery is active, Google and third-party vendors may use cookies or
+          similar identifiers to serve and measure advertisements based on prior visits or your
+          consent preferences. You can review how Google uses partner-site data at{" "}
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google&apos;s Partner Sites Policy
+          </a>
+          , manage choices anytime via our Cookie Settings dialog, or opt out of personalized
+          advertising via{" "}
           <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
             Google Ads Settings
           </a>

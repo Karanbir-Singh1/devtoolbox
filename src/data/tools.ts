@@ -41,9 +41,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "json-formatter",
     name: "JSON Formatter",
+    seoTitle: "JSON Formatter Online — Beautify, Sort & Minify",
     shortDescription: "Beautify, indent, sort keys, or minify JSON payloads with syntax checking.",
     description:
       "Format raw or minified JSON into clean, human-readable indentation (2 spaces, 4 spaces, or tabs) or compress it back into a compact single-line string.",
+    seoDescription:
+      "Format and beautify JSON online free with 2-space, 4-space, or tab indentation, alphabetical key sorting, and one-click minification—100% locally in your browser.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Braces",
@@ -81,12 +84,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "json-validator",
     name: "JSON Validator",
-    seoTitle: "Free JSON Validator Online – Validate JSON Syntax & Line Errors",
+    seoTitle: "Validate JSON Online — Free JSON Syntax Checker",
     shortDescription: "Validate JSON syntax with line and column error diagnostics plus structure summary.",
     description:
       "Check whether a JSON document conforms to RFC 8259 syntax rules, inspect line and column error locations, and view key, depth, and byte statistics.",
     seoDescription:
-      "Validate JSON online instantly against strict RFC 8259 syntax rules. Detect trailing commas, missing commas, unquoted keys, and exact line/column errors locally in your browser.",
+      "Validate JSON online against RFC 8259 syntax rules with exact line and column errors. Catch trailing commas, missing quotes, and structural issues locally.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "CheckCircle2",
@@ -112,19 +115,27 @@ export const TOOLS: ToolDefinition[] = [
         question: "Are comments allowed in valid JSON?",
         answer: "Standard JSON does not allow // or /* */ comments. Formats like JSONC or JSON5 allow comments, but standard JSON parsers will reject them.",
       },
+      {
+        question: "Why does JSON validation fail on single quotes or trailing commas?",
+        answer: "Strict RFC 8259 JSON requires double quotes around all keys and strings and forbids commas after the last property or array item. Removing trailing commas and switching to double quotes fixes most parse errors.",
+      },
+      {
+        question: "How do I validate required fields and data types in JSON?",
+        answer: "Use syntax validation first to ensure the document parses cleanly, then use our JSON Schema Validator to enforce required keys, types, regex patterns, and numeric ranges.",
+      },
     ],
     relatedToolSlugs: ["json-formatter", "json-schema-validator", "json-to-csv"],
-    relatedArticleSlugs: ["how-to-validate-json-data", "what-is-json-and-how-does-it-work", "what-is-rest-api"],
+    relatedArticleSlugs: ["how-to-validate-json-data", "what-is-json-and-how-does-it-work", "what-is-rest-api", "understanding-http-status-codes"],
   },
   {
     slug: "base64-encoder-decoder",
     name: "Base64 Encoder & Decoder",
-    seoTitle: "Base64 Encoder & Decoder – Free Online UTF-8 Base64 Tool",
+    seoTitle: "Base64 Encoder & Decoder — Free UTF-8 Tool",
     shortDescription: "Encode text to Base64 or decode Base64 strings safely with full UTF-8 support.",
     description:
       "Convert plain UTF-8 text into standard or URL-safe Base64 strings and decode Base64 payloads back into readable text right in your browser.",
     seoDescription:
-      "Free online Base64 encoder and decoder with full UTF-8 Unicode support and URL-safe Base64url mode. Convert text and tokens locally in your browser with zero uploads.",
+      "Encode and decode Base64 online free with full UTF-8 Unicode support and URL-safe Base64url mode. Convert strings and tokens locally with zero server uploads.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Binary",
@@ -158,12 +169,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "url-encoder-decoder",
     name: "URL Encoder & Decoder",
-    seoTitle: "URL Encoder & Decoder – Percent Encoding Online Tool",
+    seoTitle: "URL Encoder & Decoder — Percent Encoding Tool",
     shortDescription: "Percent-encode query parameters or decode complex URLs with query inspection.",
     description:
       "Safely encode or decode URLs and query string components using standard RFC 3986 percent-encoding, with automatic query parameter breakdown.",
     seoDescription:
-      "Encode and decode URLs and query parameters online using RFC 3986 percent encoding. Supports encodeURIComponent, encodeURI, UTF-8 Unicode text, and query string parsing.",
+      "Encode and decode URLs and query parameters online using RFC 3986 percent-encoding. Switch between encodeURIComponent and encodeURI with live query parsing.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Link2",
@@ -195,9 +206,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "html-formatter",
     name: "HTML Formatter",
+    seoTitle: "HTML Formatter Online — Beautify & Minify HTML",
     shortDescription: "Pretty-print messy HTML markup with clean indentation or minify it for production.",
     description:
       "Cleanly indent nested HTML tags, preserve void elements, or compress HTML markup into a compact string directly in your browser.",
+    seoDescription:
+      "Format and beautify messy HTML online free with 2- or 4-space indentation, HTML5 void-tag support, and one-click HTML minification directly in your browser.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Code2",
@@ -224,18 +238,18 @@ export const TOOLS: ToolDefinition[] = [
         answer: "Yes. Standard HTML5 void elements like <meta>, <link>, <img>, <br>, <hr>, and <input> do not increase indentation depth.",
       },
     ],
-    relatedToolSlugs: ["css-minifier", "javascript-minifier", "markdown-previewer"],
+    relatedToolSlugs: ["css-minifier", "javascript-minifier", "xml-formatter", "markdown-previewer"],
     relatedArticleSlugs: ["html-vs-css-vs-javascript", "introduction-to-web-development", "how-to-improve-website-performance"],
   },
   {
     slug: "css-minifier",
     name: "CSS Minifier & Beautifier",
-    seoTitle: "CSS Minifier & Beautifier – Minify CSS Online Free",
+    seoTitle: "Minify CSS Online — Free Minifier & Beautifier",
     shortDescription: "Compress stylesheets or beautify minified CSS with calc() protection and byte stats.",
     description:
       "Minify CSS by removing comments and redundant whitespace while preserving strings and calc() operators, or beautify compact stylesheets with 2- or 4-space indentation.",
     seoDescription:
-      "Free online CSS minifier and beautifier with instant byte-size savings. Run a CSS minification test while preserving strings, custom properties, and calc() expressions.",
+      "Minify CSS online free with instant byte-size savings. Strip comments and whitespace while keeping calc() and CSS variables intact, or beautify compact CSS.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "FileCode2",
@@ -261,6 +275,14 @@ export const TOOLS: ToolDefinition[] = [
         question: "Can I format minified CSS back to readable lines?",
         answer: "Yes. Click Beautify CSS and pick 2-space or 4-space indentation to expand single-line CSS cleanly.",
       },
+      {
+        question: "How much file size does CSS minification typically save?",
+        answer: "Minifying hand-written CSS typically reduces raw file size by 15% to 35% by stripping comments, indentation, and redundant semicolons, which speeds up render-blocking stylesheet downloads.",
+      },
+      {
+        question: "Should I minify CSS if my server already uses Gzip or Brotli?",
+        answer: "Yes. Minification and HTTP compression work together: removing comments and whitespace before Brotli or Gzip compression produces the smallest possible transfer payload and faster browser parsing.",
+      },
     ],
     relatedToolSlugs: ["javascript-minifier", "html-formatter", "json-formatter"],
     relatedArticleSlugs: ["how-to-improve-website-performance", "html-vs-css-vs-javascript", "frontend-vs-backend-development"],
@@ -268,9 +290,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "javascript-minifier",
     name: "JavaScript Minifier",
+    seoTitle: "Minify JavaScript Online — Free JS Compressor",
     shortDescription: "Strip JS comments and extra whitespace safely while preserving strings and regexes.",
     description:
       "Compress JavaScript snippets for faster delivery by removing single-line and block comments plus unnecessary whitespace without corrupting string literals or template strings.",
+    seoDescription:
+      "Minify JavaScript online free without breaking URLs, template literals, or regexes. Strip JS comments and extra whitespace locally with instant byte savings.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "FileCode",
@@ -303,9 +328,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "uuid-generator",
     name: "UUID Generator",
+    seoTitle: "UUID v4 Generator Online — Bulk RFC 4122 IDs",
     shortDescription: "Generate cryptographically secure UUID v4 identifiers in bulk with format options.",
     description:
       "Create 1 to 100 RFC 4122 Version 4 UUIDs using Web Crypto randomness, with toggles for uppercase, hyphens, and URN prefix formatting.",
+    seoDescription:
+      "Generate 1 to 100 cryptographically secure UUID v4 identifiers online free using Web Crypto. Toggle uppercase, hyphens, or URN format and download as .txt.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Fingerprint",
@@ -344,9 +372,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "word-counter",
     name: "Word Counter",
+    seoTitle: "Word Counter Online — Words, Chars & Read Time",
     shortDescription: "Count words, characters, sentences, paragraphs, reading time, and keyword density.",
     description:
       "Analyze articles, essays, documentation, and social posts in real time for word count, sentence count, estimated reading and speaking time, and top repeated words.",
+    seoDescription:
+      "Count words, characters, sentences, paragraphs, and reading time online free. Instant text metrics and top keyword density locally in your browser.",
     category: "text",
     categoryLabel: "Text Utilities",
     iconName: "FileText",
@@ -379,9 +410,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "character-counter",
     name: "Character Counter",
+    seoTitle: "Character Counter — Chars, UTF-8 Bytes & Limits",
     shortDescription: "Track exact character counts, UTF-8 byte length, and SEO/social character limits.",
     description:
       "Count characters with and without spaces, inspect UTF-8 byte sizes, and check progress against common SEO meta title, meta description, and social post limits.",
+    seoDescription:
+      "Count characters with and without spaces plus UTF-8 bytes online free. Check SEO title (60), meta description (160), and social post limits instantly.",
     category: "text",
     categoryLabel: "Text Utilities",
     iconName: "Hash",
@@ -413,9 +447,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "case-converter",
     name: "Case Converter",
+    seoTitle: "Case Converter Online — Title, camel & snake_case",
     shortDescription: "Convert text between UPPER, lower, Title, camelCase, snake_case, and kebab-case.",
     description:
       "Transform variable names, headings, and paragraphs across 9 popular text and programming naming conventions with one click.",
+    seoDescription:
+      "Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and kebab-case online free in one click.",
     category: "text",
     categoryLabel: "Text Utilities",
     iconName: "CaseSensitive",
@@ -448,9 +485,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "text-to-slug",
     name: "Text to Slug Converter",
+    seoTitle: "Text to Slug Converter — SEO URL Slug Generator",
     shortDescription: "Create clean, SEO-friendly URL slugs from titles and Unicode strings.",
     description:
       "Turn article headlines, product names, and accented phrases into clean, lowercase, URL-safe slugs with customizable separators.",
+    seoDescription:
+      "Generate clean, SEO-friendly URL slugs from titles and Unicode text online free. Normalize accents, strip stop words, and pick hyphen or underscore separators.",
     category: "text",
     categoryLabel: "Text Utilities",
     iconName: "Route",
@@ -482,9 +522,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "lorem-ipsum-generator",
     name: "Lorem Ipsum Generator",
+    seoTitle: "Lorem Ipsum Generator — Paragraphs, Words & HTML",
     shortDescription: "Generate clean placeholder paragraphs, sentences, or words for UI mockups.",
     description:
       "Create customizable placeholder copy in paragraphs, sentences, or words, with optional HTML <p> tags for wireframes and layout testing.",
+    seoDescription:
+      "Generate Lorem Ipsum placeholder paragraphs, sentences, or words online free with optional HTML <p> tag wrapping for UI wireframes and typography layouts.",
     category: "text",
     categoryLabel: "Text Utilities",
     iconName: "AlignLeft",
@@ -516,9 +559,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "markdown-previewer",
     name: "Markdown Previewer",
+    seoTitle: "Markdown Previewer — Live Editor & HTML Export",
     shortDescription: "Write Markdown and preview rendered HTML live with safe sanitization and export.",
     description:
       "Edit Markdown headings, lists, code blocks, links, blockquotes, and tables alongside a real-time styled preview and HTML export.",
+    seoDescription:
+      "Write Markdown and view a live sanitized HTML preview online free. Supports tables, fenced code blocks, and one-click .md or .html download in your browser.",
     category: "text",
     categoryLabel: "Text Utilities",
     iconName: "FileEdit",
@@ -551,9 +597,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "duplicate-line-remover",
     name: "Text Duplicate Line Remover",
+    seoTitle: "Remove Duplicate Lines Online — Free Text Tool",
     shortDescription: "Remove duplicate lines from lists, logs, or CSVs while keeping original order.",
     description:
       "Deduplicate multi-line text lists, emails, IDs, or log entries with options for case sensitivity, whitespace trimming, and blank-line removal.",
+    seoDescription:
+      "Remove duplicate lines from lists, logs, and CSV columns online free while preserving original order. Supports case-insensitive matching and whitespace trimming.",
     category: "text",
     categoryLabel: "Text Utilities",
     iconName: "ListFilter",
@@ -585,9 +634,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "text-sorter",
     name: "Text Sorter",
+    seoTitle: "Text Sorter Online — Alphabetical & Numeric Sort",
     shortDescription: "Sort lines alphabetically, numerically, by character length, reverse, or random.",
     description:
       "Organize multi-line lists using A–Z, Z–A, numeric, length-based, reversed, or shuffled ordering, with optional deduplication and case-insensitive sorting.",
+    seoDescription:
+      "Sort text lines online free alphabetically (A–Z / Z–A), numerically, by line length, reversed, or shuffled—with optional deduplication and blank-line removal.",
     category: "text",
     categoryLabel: "Text Utilities",
     iconName: "ArrowUpDown",
@@ -623,16 +675,19 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "qr-code-generator",
     name: "QR Code Generator",
+    seoTitle: "Free QR Code Generator — Static PNG & SVG Export",
     shortDescription: "Create customizable QR codes for URLs, text, or Wi-Fi and download PNG or SVG.",
     description:
       "Generate crisp, scannable QR codes locally in your browser with custom size, foreground/background colors, error correction levels, and instant PNG or SVG export.",
+    seoDescription:
+      "Create static QR codes online free that never expire. Customize size, colors, and error correction (L/M/Q/H), and download crisp PNG or vector SVG locally.",
     category: "productivity",
     categoryLabel: "Productivity Tools",
     iconName: "QrCode",
     keywords: ["qr code", "qr generator", "barcode", "png", "svg", "link"],
     popular: true,
     supportsDownload: true,
-    exampleInput: "https://devtoolbox.example.com",
+    exampleInput: "https://www.devtool.quest",
     instructions: [
       "Enter a website URL, plain text, contact info, or Wi-Fi payload.",
       "Adjust image size, colors (keep high contrast for reliable scanning), and error correction level.",
@@ -658,9 +713,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "password-generator",
     name: "Password Generator",
+    seoTitle: "Secure Password Generator — Web Crypto Entropy",
     shortDescription: "Generate high-entropy cryptographic passwords with customizable character sets.",
     description:
       "Create unpredictable passwords between 8 and 128 characters using Web Crypto randomness, complete with entropy bit calculations and batch generation.",
+    seoDescription:
+      "Generate strong, unpredictable passwords locally using Web Crypto randomness. Customize length, symbols, and ambiguous characters with live entropy bits.",
     category: "productivity",
     categoryLabel: "Productivity Tools",
     iconName: "KeyRound",
@@ -694,12 +752,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "percentage-calculator",
     name: "Percentage Calculator",
-    seoTitle: "Free Percentage Calculator – Increase, Decrease & Percentage Finder",
+    seoTitle: "Percentage Calculator — % Of, Change & Finder",
     shortDescription: "Compute percentages, percentage share, and percentage change with step-by-step math.",
     description:
-      "Solve everyday percentage problems cleanly: find X% of Y, determine what percentage X is of Y, and calculate percentage increase or decrease.",
+      "Solve everyday percentage problems cleanly: find X% of Y, determine what percentage X is of Y, calculate percentage increase or decrease, and apply discounts or markups.",
     seoDescription:
-      "Free online percentage calculator and percentage finder. Instantly compute X% of a number, exam marks percentage, shopping discounts, and percentage increase or decrease with formulas.",
+      "Free online percentage calculator with step-by-step formulas. Find X% of a number, exam marks percentage, discounts, and percentage increase or decrease.",
     category: "productivity",
     categoryLabel: "Productivity Tools",
     iconName: "Percent",
@@ -724,6 +782,14 @@ export const TOOLS: ToolDefinition[] = [
         question: "What happens if the base value is zero?",
         answer: "Dividing by zero is undefined in mathematics, so the calculator displays a clear validation message instead of NaN or Infinity.",
       },
+      {
+        question: "How do I calculate exam marks percentage?",
+        answer: "Divide the marks obtained by the total possible marks and multiply by 100. For example, 425 out of 500 is (425 ÷ 500) × 100 = 85%.",
+      },
+      {
+        question: "How do I calculate a final price after a percentage discount?",
+        answer: "Multiply the original price by (1 − Discount% ÷ 100). For example, 20% off $250 is $250 × 0.80 = $200 (saving $50). Use Mode 4 above to calculate discounts and markups instantly.",
+      },
     ],
     relatedToolSlugs: ["unit-converter", "age-calculator", "date-difference-calculator"],
     relatedArticleSlugs: ["how-to-improve-website-performance", "programming-productivity-tips", "javascript-fundamentals"],
@@ -731,9 +797,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "age-calculator",
     name: "Age Calculator",
+    seoTitle: "Age Calculator Online — Exact Years, Months & Days",
     shortDescription: "Calculate exact chronological age in years, months, days, and next birthday countdown.",
     description:
       "Find your exact age as of today or any target date, including total days lived, day of the week born, and days remaining until your next birthday.",
+    seoDescription:
+      "Calculate your exact chronological age in years, months, and days online free. View total days lived, birth weekday, and countdown to your next birthday.",
     category: "productivity",
     categoryLabel: "Productivity Tools",
     iconName: "Cake",
@@ -765,9 +834,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "date-difference-calculator",
     name: "Date Difference Calculator",
+    seoTitle: "Date Difference Calculator — Days & Workdays",
     shortDescription: "Calculate exact duration, total days, weeks, and weekdays between two dates.",
     description:
       "Measure the exact span between a start date and end date in years, months, days, total days, weeks, and Monday–Friday business days.",
+    seoDescription:
+      "Calculate exact days, weeks, months, and Monday–Friday business days between two dates online free with UTC-safe arithmetic and inclusive end-date toggle.",
     category: "productivity",
     categoryLabel: "Productivity Tools",
     iconName: "CalendarRange",
@@ -800,9 +872,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "unit-converter",
     name: "Unit Converter",
+    seoTitle: "Unit Converter — Length, Weight, Temp & Data",
     shortDescription: "Convert length, weight, temperature, data storage, time, speed, and area instantly.",
     description:
       "Perform accurate bidirectional conversions across metric, imperial, and digital storage units with a single click swap and reference table.",
+    seoDescription:
+      "Convert metric, imperial, temperature, and digital storage units (MB vs MiB, GB vs GiB) online free with instant swap and a full unit comparison table.",
     category: "productivity",
     categoryLabel: "Productivity Tools",
     iconName: "ArrowLeftRight",
@@ -838,9 +913,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "json-to-csv",
     name: "JSON to CSV Converter",
+    seoTitle: "JSON to CSV Converter — Flatten & Export Online",
     shortDescription: "Convert JSON arrays into RFC 4180 CSV or TSV with nested object flattening and download.",
     description:
       "Transform JSON arrays of objects into clean CSV or TSV files locally in your browser, with automatic dot-notation flattening for nested objects, live table preview, and instant .csv download.",
+    seoDescription:
+      "Convert JSON arrays to RFC 4180 CSV or TSV online free with nested object flattening, spreadsheet table preview, and one-click .csv download in your browser.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Table",
@@ -880,9 +958,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "csv-to-json",
     name: "CSV to JSON Converter",
+    seoTitle: "CSV to JSON Converter — Free RFC 4180 Parser",
     shortDescription: "Parse RFC 4180 CSV data into formatted JSON arrays with auto type detection.",
     description:
       "Convert comma-, semicolon-, or tab-delimited CSV data into cleanly indented JSON arrays using a stateful RFC 4180 parser that handles quoted fields, escaped quotes, and multiline cells.",
+    seoDescription:
+      "Convert CSV or TSV files to formatted JSON arrays online free. Handles quoted commas, multiline cells, and automatic number/boolean type detection locally.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "FileSpreadsheet",
@@ -917,9 +998,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "json-schema-validator",
     name: "JSON Schema Validator",
+    seoTitle: "JSON Schema Validator — Test Payloads Online",
     shortDescription: "Validate JSON payloads against a JSON Schema with JSON Pointer error paths.",
     description:
       "Check whether a JSON document satisfies types, required properties, numeric bounds, regex patterns, enums, formats (email, uuid, date, uri, ipv4), and combinators defined in a JSON Schema.",
+    seoDescription:
+      "Validate JSON payloads against a JSON Schema online free with JSON Pointer error paths. Check required keys, types, regex patterns, enums, and formats locally.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "FileCheck2",
@@ -953,9 +1037,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "xml-formatter",
     name: "XML Formatter & Validator",
+    seoTitle: "XML Formatter & Validator — Beautify & Minify",
     shortDescription: "Format, minify, and validate XML syntax using the browser XML parser.",
     description:
       "Pretty-print XML documents with 2- or 4-space indentation, compress XML by removing whitespace and comments, and check well-formed syntax via DOMParser.",
+    seoDescription:
+      "Format, minify, and validate XML syntax online free in your browser. Indent nested tags cleanly, catch malformed XML entities, and download .xml files.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Code",
@@ -990,9 +1077,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "unix-timestamp-converter",
     name: "Unix Timestamp Converter",
+    seoTitle: "Unix Timestamp Converter — Epoch to UTC & Local",
     shortDescription: "Convert Unix epoch seconds/milliseconds to UTC & local dates and back.",
     description:
       "Bidirectional Unix epoch converter displaying UTC, your local browser timezone, ISO 8601 strings, and relative time offsets alongside a live ticking epoch clock.",
+    seoDescription:
+      "Convert Unix epoch timestamps (seconds or milliseconds) to UTC, local time, and ISO 8601 online free—or turn any calendar date back into Unix time.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Clock",
@@ -1026,9 +1116,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "cron-expression-generator",
     name: "Cron Expression Generator",
+    seoTitle: "Cron Expression Generator — Next Runs & Explain",
     shortDescription: "Build 5-field cron schedules, explain fields, and preview next 5 run times.",
     description:
       "Create and validate standard 5-field cron expressions with one-click presets, per-field breakdowns, plain-English summaries, and the next 5 execution times in UTC and local time.",
+    seoDescription:
+      "Build and explain 5-field cron expressions online free with presets, field breakdowns, and the next 5 scheduled run times in both UTC and local time.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "CalendarClock",
@@ -1061,9 +1154,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "regex-tester",
     name: "Regex Tester",
+    seoTitle: "Regex Tester Online — Live Match & Capture Groups",
     shortDescription: "Test JavaScript regular expressions with live match highlights and capture groups.",
     description:
       "Evaluate ECMAScript regular expressions against sample text with interactive g, i, m, s, and u flags, inline match highlighting, and a detailed capture group table.",
+    seoDescription:
+      "Test JavaScript regular expressions online free with live match highlights, interactive g/i/m/s/u flags, and a capture group breakdown table in your browser.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Regex",
@@ -1098,9 +1194,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "base64-image-converter",
     name: "Base64 Image Encoder & Decoder",
+    seoTitle: "Base64 Image Converter — Image to Data URL Tool",
     shortDescription: "Convert images to Base64 Data URLs or preview & download decoded Base64 images.",
     description:
       "Encode PNG, JPEG, WebP, GIF, or SVG images into Base64 Data URLs locally using FileReader, or paste an image Data URL to preview and download the decoded image.",
+    seoDescription:
+      "Convert PNG, JPG, WebP, GIF, or SVG images to Base64 Data URLs locally, or decode and preview Base64 image strings with instant download—zero uploads.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Image",
@@ -1134,9 +1233,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "sha-hash-generator",
     name: "SHA Hash Generator",
+    seoTitle: "SHA-256 & SHA-512 Hash Generator — Web Crypto",
     shortDescription: "Compute SHA-1, SHA-256, SHA-384, and SHA-512 hashes locally via Web Crypto.",
     description:
       "Generate cryptographic SHA-1, SHA-256, SHA-384, and SHA-512 hex digests from UTF-8 text using the browser Web Crypto API, and compare outputs against an expected hash.",
+    seoDescription:
+      "Generate SHA-256, SHA-384, SHA-512, and SHA-1 hashes locally using Web Crypto. Compare checksums against an expected digest with zero server uploads.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Shield",
@@ -1174,9 +1276,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "text-diff-checker",
     name: "Text Diff Checker",
+    seoTitle: "Text Diff Checker — Compare Text & Code Online",
     shortDescription: "Compare two text or code blocks line-by-line with added/removed highlights.",
     description:
       "Find exact line additions, deletions, and unchanged rows between two versions of text, JSON, or configuration files using an LCS diff algorithm with whitespace and case options.",
+    seoDescription:
+      "Compare two text, JSON, or code blocks line-by-line online free. Highlight additions and deletions with whitespace/case toggles and export .diff locally.",
     category: "text",
     categoryLabel: "Text Utilities",
     iconName: "Diff",
@@ -1208,9 +1313,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "html-entity-encoder-decoder",
     name: "HTML Entity Encoder & Decoder",
+    seoTitle: "HTML Entity Encoder & Decoder — Escape HTML",
     shortDescription: "Encode HTML characters to entities or decode named and numeric HTML entities.",
     description:
       "Safely escape <, >, &, quotes, and optional non-ASCII Unicode characters into HTML entities, or decode named and numeric entities without executing embedded markup.",
+    seoDescription:
+      "Encode and decode HTML entities online free without innerHTML XSS risk. Escape <, >, &, quotes, and non-ASCII Unicode symbols into named or numeric entities.",
     category: "text",
     categoryLabel: "Text Utilities",
     iconName: "Code2",
