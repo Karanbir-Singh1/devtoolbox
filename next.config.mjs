@@ -4,9 +4,19 @@ const isAdsterraEnabled = process.env.NEXT_PUBLIC_ADSTERRA_ENABLED === "true";
 const isAdsterraPopunderEnabled =
   isAdsterraEnabled && process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_ENABLED === "true";
 
-// Allow only required Adsterra ad-serving origins when Adsterra is enabled
-const adsterraOrigins = [
-  ...(isAdsterraEnabled ? ["https://bauval.org", "https://*.bauval.org"] : []),
+// Allow only required Adsterra ad-serving script origins when Adsterra is enabled
+const adsterraScriptOrigins = [
+  ...(isAdsterraEnabled
+    ? [
+        "https://bauval.org",
+        "https://*.bauval.org",
+        "https://*.highperformanceformat.com",
+        "https://*.topcreativeformat.com",
+        "https://*.profitablecpmrate.com",
+        "https://*.effectivegatecpm.com",
+        "https://*.adsterra.com",
+      ]
+    : []),
   ...(isAdsterraPopunderEnabled ? ["https://abscloud.org", "https://*.abscloud.org"] : []),
 ];
 
@@ -29,7 +39,7 @@ const cspDirectives = [
     "https://fundingchoicesmessages.google.com",
     "https://*.google.com",
     "https://*.gstatic.com",
-    ...adsterraOrigins,
+    ...adsterraScriptOrigins,
   ].join(" "),
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
@@ -61,7 +71,7 @@ const cspDirectives = [
     "https://ep2.adtrafficquality.google",
     "https://fundingchoicesmessages.google.com",
     "https://csi.gstatic.com",
-    ...adsterraOrigins,
+    ...(isAdsterraEnabled ? ["https:"] : []),
   ].join(" "),
   [
     "frame-src 'self'",
@@ -74,7 +84,7 @@ const cspDirectives = [
     "https://ep2.adtrafficquality.google",
     "https://fundingchoicesmessages.google.com",
     "https://www.google.com",
-    ...adsterraOrigins,
+    ...(isAdsterraEnabled ? ["https:"] : []),
   ].join(" "),
   "worker-src 'self' blob:",
   ...(isProd ? ["upgrade-insecure-requests"] : []),

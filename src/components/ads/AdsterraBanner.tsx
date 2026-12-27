@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ADSTERRA_BANNER_UNITS,
   type AdsterraBannerUnitId,
 } from "@/lib/adsterra-config";
+import { enqueueAdsterraBanner } from "@/lib/adsterra-loader";
 import { siteConfig } from "@/lib/config";
 import { useAdConsent } from "@/components/ads/AdConsentManager";
 import { cn } from "@/lib/utils";
@@ -14,76 +15,22 @@ interface AdsterraBannerProps {
   className?: string;
 }
 
-function escapeAttr(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
-
-function buildIsolatedBannerDocument(
-  key: string,
-  width: number,
-  height: number,
-  scriptUrl: string
-): string {
-  const safeKey = JSON.stringify(key);
-  const safeUrl = escapeAttr(scriptUrl);
-
-  // Execute synchronous atOptions assignment immediately before the Adsterra invoke script
-  // inside its own sandboxed iframe document so global atOptions never collides across slots.
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<style>
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-</style>
-</head>
-<body>
-<script>
-  atOptions = {
-    'key': ${safeKey},
-    'format': 'iframe',
-    'height': ${height},
-    'width': ${width},
-    'params': {}
-  };
-</script>
-<script data-cfasync="false" src="${safeUrl}"></script>
-</body>
-</html>`;
-}
-
 /**
- * Isolated Adsterra iframe banner supporting:
+ * Production Adsterra Display Banner component supporting all 4 official units:
  * - sidebar160x600 (160x600)
  * - rectangle300x250 (300x250)
  * - mobile320x50 (320x50)
  * - leaderboard728x90 (728x90)
  *
- * Security & Performance:
- * - Never executes during SSR or build time (client-only mount guard).
- * - Runs inside sandboxed iframe WITHOUT allow-same-origin or allow-top-navigation.
- * - Reserves exact banner dimensions to prevent CLS.
+ * Uses a serialized global `atOptions` queue so multiple banners on the same page
+ * initialize in strict synchronous order without key/dimension collisions, and runs
+ * exclusively on client-side non-sensitive content routes after user consent.
  */
 export function AdsterraBanner({ unit, className }: AdsterraBannerProps) {
   const { pathname, canLoadDisplayAds, isRouteEligible } = useAdConsent();
   const [mounted, setMounted] = useState(false);
   const [failed, setFailed] = useState(false);
-  const lastPathRef = useRef<string | null>(null);
+  const slotRef = useRef<HTMLDivElement>(null);
 
   const spec = ADSTERRA_BANNER_UNITS[unit];
 
@@ -92,16 +39,26 @@ export function AdsterraBanner({ unit, className }: AdsterraBannerProps) {
   }, []);
 
   useEffect(() => {
-    if (lastPathRef.current !== pathname) {
-      lastPathRef.current = pathname;
-      setFailed(false);
-    }
-  }, [pathname]);
+    if (!mounted || !canLoadDisplayAds || !isRouteEligible) return;
+    const container = slotRef.current;
+    if (!container) return;
 
-  const srcDoc = useMemo(() => {
-    if (!mounted || !canLoadDisplayAds || failed) return "";
-    return buildIsolatedBannerDocument(spec.key, spec.width, spec.height, spec.scriptUrl);
-  }, [canLoadDisplayAds, failed, mounted, spec.height, spec.key, spec.scriptUrl, spec.width]);
+    setFailed(false);
+    const controller = new AbortController();
+
+    enqueueAdsterraBanner(container, spec, controller.signal).then((ok) => {
+      if (!controller.signal.aborted && !ok) {
+        setFailed(true);
+      }
+    });
+
+    return () => {
+      controller.abort();
+      if (container) {
+        container.innerHTML = "";
+      }
+    };
+  }, [canLoadDisplayAds, isRouteEligible, mounted, pathname, spec]);
 
   if (!mounted || !isRouteEligible) {
     return null;
@@ -142,30 +99,14 @@ export function AdsterraBanner({ unit, className }: AdsterraBannerProps) {
         Advertisement
       </p>
       <div
+        ref={slotRef}
+        data-adsterra-unit={spec.id}
         className="flex w-full items-center justify-center overflow-hidden"
         style={{
           maxWidth: `${spec.width}px`,
           minHeight: `${spec.height}px`,
         }}
-      >
-        <iframe
-          key={`${pathname}:${spec.id}:${spec.key}`}
-          title={`Advertisement — ${spec.label}`}
-          srcDoc={srcDoc}
-          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-          referrerPolicy="no-referrer-when-downgrade"
-          loading="lazy"
-          scrolling="no"
-          onError={() => setFailed(true)}
-          width={spec.width}
-          height={spec.height}
-          className="block max-w-full border-0 bg-transparent"
-          style={{
-            width: `min(100%, ${spec.width}px)`,
-            height: `${spec.height}px`,
-          }}
-        />
-      </div>
+      />
     </aside>
   );
 }

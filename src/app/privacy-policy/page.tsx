@@ -121,14 +121,13 @@ export default function PrivacyPolicyPage() {
             <strong>Adsterra (Display &amp; Native Banners):</strong> When enabled by the site
             operator and consented to by you, Adsterra display banners (728×90, 320×50, 300×250,
             160×600) and Native Banners may use cookies, IP-derived approximate region, or browser
-            metadata to deliver and measure non-adult advertisements. Display and Native banners on{" "}
-            {siteConfig.name} are isolated inside sandboxed iframes so ad scripts cannot read text
-            or code entered into our browser tools, and advertising is completely disabled on legal
-            pages and security-sensitive tools (such as the Password Generator, SHA Hash Generator,
-            Base64 Encoder, and UUID Generator). Optional editorial formats (such as Popunder or
-            Social Bar) remain disabled by default unless separately enabled for controlled tests
-            on blog and tutorial pages with your consent. Review Adsterra&apos;s data practices in
-            the{" "}
+            metadata to deliver and measure non-adult advertisements on content pages, directories,
+            and basic math/date calculators. To protect sensitive user inputs, advertising scripts
+            are completely disabled on all developer code, JSON, Base64, hashing, password, UUID,
+            URL, regex, diff, and text-processing tools as well as all legal and contact pages.
+            Optional editorial formats (such as Popunder or Social Bar) remain disabled by default
+            unless separately enabled for controlled tests on blog and tutorial pages with your
+            consent. Review Adsterra&apos;s data practices in the{" "}
             <a
               href="https://adsterra.com/privacy-policy/"
               target="_blank"

@@ -89,6 +89,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <meta name="google-adsense-account" content="ca-pub-3256696272897164" />
         <script
           id="gtm-datalayer-init"
           dangerouslySetInnerHTML={{
@@ -111,11 +112,13 @@ gtag('js', new Date());`,
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-PQ9CB9FF"
         />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3256696272897164"
-          crossOrigin="anonymous"
-        />
+        {siteConfig.adsense.deliveryEnabled && (
+          <script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3256696272897164"
+            crossOrigin="anonymous"
+          />
+        )}
       </head>
       <body className="min-h-screen flex flex-col font-sans bg-background text-foreground">
         <noscript>

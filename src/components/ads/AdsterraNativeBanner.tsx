@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ADSTERRA_NATIVE_UNIT } from "@/lib/adsterra-config";
 import { siteConfig } from "@/lib/config";
 import { useAdConsent } from "@/components/ads/AdConsentManager";
@@ -10,72 +10,69 @@ interface AdsterraNativeBannerProps {
   className?: string;
 }
 
-function escapeAttr(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
-
-function buildIsolatedNativeDocument(containerId: string, scriptUrl: string): string {
-  const safeId = escapeAttr(containerId);
-  const safeUrl = escapeAttr(scriptUrl);
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<style>
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    background: transparent;
-    color-scheme: dark light;
-    font-family: system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
-  }
-</style>
-</head>
-<body>
-<script async fetchpriority="high" data-cfasync="false" src="${safeUrl}"></script>
-<div id="${safeId}"></div>
-</body>
-</html>`;
-}
+const NATIVE_SCRIPT_ID = "adsterra-native-banner-script";
 
 /**
- * Isolated Adsterra Native Banner component.
- * Renders inside a sandboxed iframe so the native container ID
- * (`container-2eda902b19fcfc172cd3f5da482b40f6`) never collides in the main DOM
- * and ad scripts cannot access parent tool inputs or application state.
+ * Production Adsterra Native Banner component.
+ * Follows Adsterra's official asynchronous Native Banner integration directly in the
+ * document context (preventing sandboxed cookie SecurityError) while guaranteeing
+ * a single active container ID (`container-2eda902b19fcfc172cd3f5da482b40f6`) per page
+ * and clean re-initialization across Next.js App Router navigations.
  */
 export function AdsterraNativeBanner({ className }: AdsterraNativeBannerProps) {
   const { pathname, canLoadNativeAds, isRouteEligible } = useAdConsent();
   const [mounted, setMounted] = useState(false);
   const [failed, setFailed] = useState(false);
-  const lastPathRef = useRef<string | null>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
   useEffect(() => {
-    if (lastPathRef.current !== pathname) {
-      lastPathRef.current = pathname;
-      setFailed(false);
-    }
-  }, [pathname]);
+    if (!mounted || !canLoadNativeAds || !isRouteEligible) return;
+    const wrapper = wrapperRef.current;
+    if (!wrapper || typeof document === "undefined") return;
 
-  const srcDoc = useMemo(() => {
-    if (!mounted || !canLoadNativeAds || failed) return "";
-    return buildIsolatedNativeDocument(
-      ADSTERRA_NATIVE_UNIT.containerId,
-      ADSTERRA_NATIVE_UNIT.scriptUrl
-    );
-  }, [canLoadNativeAds, failed, mounted]);
+    // Prevent duplicate container IDs if multiple Native Banners are ever mounted simultaneously
+    const existingOther = document.getElementById(ADSTERRA_NATIVE_UNIT.containerId);
+    if (existingOther && !wrapper.contains(existingOther)) {
+      return;
+    }
+
+    setFailed(false);
+    wrapper.innerHTML = "";
+
+    // Remove any stale native banner script from a previous route so Adsterra re-initializes cleanly
+    const prevScript = document.getElementById(NATIVE_SCRIPT_ID);
+    if (prevScript && prevScript.parentNode) {
+      prevScript.parentNode.removeChild(prevScript);
+    }
+
+    const container = document.createElement("div");
+    container.id = ADSTERRA_NATIVE_UNIT.containerId;
+
+    const script = document.createElement("script");
+    script.id = NATIVE_SCRIPT_ID;
+    script.async = true;
+    script.setAttribute("fetchpriority", "high");
+    script.setAttribute("data-cfasync", "false");
+    script.src = ADSTERRA_NATIVE_UNIT.scriptUrl;
+    script.onerror = () => setFailed(true);
+
+    wrapper.appendChild(script);
+    wrapper.appendChild(container);
+
+    return () => {
+      if (wrapper) {
+        wrapper.innerHTML = "";
+      }
+      const node = document.getElementById(NATIVE_SCRIPT_ID);
+      if (node && node.parentNode) {
+        node.parentNode.removeChild(node);
+      }
+    };
+  }, [canLoadNativeAds, isRouteEligible, mounted, pathname]);
 
   if (!mounted || !isRouteEligible) {
     return null;
@@ -115,24 +112,10 @@ export function AdsterraNativeBanner({ className }: AdsterraNativeBannerProps) {
         Sponsored
       </p>
       <div
+        ref={wrapperRef}
         className="w-full overflow-hidden"
         style={{ minHeight: `${ADSTERRA_NATIVE_UNIT.minHeight}px` }}
-      >
-        <iframe
-          key={`${pathname}:native:${ADSTERRA_NATIVE_UNIT.containerId}`}
-          title="Sponsored — Native Banner"
-          srcDoc={srcDoc}
-          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-          referrerPolicy="no-referrer-when-downgrade"
-          loading="lazy"
-          onError={() => setFailed(true)}
-          className="block w-full border-0 bg-transparent"
-          style={{
-            minHeight: `${ADSTERRA_NATIVE_UNIT.minHeight}px`,
-            height: `${ADSTERRA_NATIVE_UNIT.minHeight}px`,
-          }}
-        />
-      </div>
+      />
     </aside>
   );
 }

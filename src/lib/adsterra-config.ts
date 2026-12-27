@@ -68,31 +68,41 @@ export const ADSTERRA_SOCIAL_BAR_UNIT = {
 } as const;
 
 /**
- * Routes where ALL advertising is strictly disabled:
- * - Legal, trust, contact, and admin pages
- * - Security-sensitive developer tools handling passwords, hashes, tokens, or credentials
+ * Allowlist of non-sensitive routes eligible for third-party advertising scripts.
+ *
+ * Security rationale:
+ * Adsterra's official banner and Native Banner scripts require first-party document
+ * context (cookies/origin) to render without sandbox SecurityError. Because we must
+ * NOT combine `allow-scripts` + `allow-same-origin` on same-origin srcdoc iframes,
+ * we enforce isolation at the route boundary:
+ * - Advertising is ENABLED on editorial content pages, directories, and pure math/date
+ *   calculators that never accept confidential code, tokens, or credentials.
+ * - Advertising is STRICTLY DISABLED on all sensitive developer/code/text/security tools
+ *   (JSON, Base64, Password, SHA, UUID, URL, Regex, Diff, XML, HTML/CSS/JS, Markdown, etc.)
+ *   and on all legal, contact, about, sitemap, and admin pages.
  */
-export const AD_EXCLUDED_PATH_PREFIXES = [
-  "/privacy-policy",
-  "/cookie-policy",
-  "/terms",
-  "/disclaimer",
-  "/contact",
-  "/about",
-  "/sitemap",
-  "/admin",
-  "/tools/password-generator",
-  "/tools/sha-hash-generator",
-  "/tools/base64-encoder-decoder",
-  "/tools/uuid-generator",
-] as const;
+export const AD_ELIGIBLE_EXACT_PATHS = new Set<string>([
+  "/",
+  "/blog",
+  "/tutorials",
+  "/tools",
+  "/tools/developer",
+  "/tools/text",
+  "/tools/productivity",
+  "/tools/percentage-calculator",
+  "/tools/age-calculator",
+  "/tools/date-difference-calculator",
+  "/tools/unit-converter",
+]);
 
 export function isAdEligiblePathname(pathname: string | null | undefined): boolean {
   if (!pathname) return false;
-  const normalized = pathname.toLowerCase();
-  return !AD_EXCLUDED_PATH_PREFIXES.some(
-    (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`)
-  );
+  const normalized = pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  if (AD_ELIGIBLE_EXACT_PATHS.has(normalized)) return true;
+  if (normalized.startsWith("/blog/") || normalized.startsWith("/tutorials/")) {
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -101,7 +111,7 @@ export function isAdEligiblePathname(pathname: string | null | undefined): boole
  */
 export function isEditorialExperimentPathname(pathname: string | null | undefined): boolean {
   if (!pathname || !isAdEligiblePathname(pathname)) return false;
-  const normalized = pathname.toLowerCase();
+  const normalized = pathname.toLowerCase().replace(/\/+$/, "") || "/";
   return (
     normalized === "/blog" ||
     normalized.startsWith("/blog/") ||
