@@ -265,9 +265,12 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
 
               <label className="flex items-start justify-between gap-4 rounded-lg border border-border p-3.5 cursor-pointer hover:bg-secondary/40">
                 <div>
-                  <p className="font-medium text-foreground">Advertising (Google AdSense)</p>
+                  <p className="font-medium text-foreground">
+                    Advertising (Google AdSense / Adsterra)
+                  </p>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Supports future ad delivery and measurement only after AdSense is enabled by the publisher.
+                    Allows optional display or native advertising placements only when enabled by
+                    the publisher after approval. Tool inputs remain isolated locally in your browser.
                   </p>
                 </div>
                 <input

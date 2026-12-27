@@ -74,6 +74,28 @@ export const siteConfig = {
       process.env.NODE_ENV === "development" &&
       process.env.NEXT_PUBLIC_SHOW_AD_SLOTS_DEV === "true",
   },
+  adsterra: {
+    enabled: process.env.NEXT_PUBLIC_ADSTERRA_ENABLED === "true",
+    leaderboard: {
+      key: (process.env.NEXT_PUBLIC_ADSTERRA_LEADERBOARD_KEY || "").trim(),
+      scriptUrl: (process.env.NEXT_PUBLIC_ADSTERRA_LEADERBOARD_SCRIPT_URL || "").trim(),
+    },
+    mobile: {
+      key: (process.env.NEXT_PUBLIC_ADSTERRA_MOBILE_KEY || "").trim(),
+      scriptUrl: (process.env.NEXT_PUBLIC_ADSTERRA_MOBILE_SCRIPT_URL || "").trim(),
+    },
+    rectangle: {
+      key: (process.env.NEXT_PUBLIC_ADSTERRA_RECTANGLE_KEY || "").trim(),
+      scriptUrl: (process.env.NEXT_PUBLIC_ADSTERRA_RECTANGLE_SCRIPT_URL || "").trim(),
+    },
+    native: {
+      containerId: (process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID || "").trim(),
+      scriptUrl: (process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_SCRIPT_URL || "").trim(),
+    },
+    showDevPlaceholders:
+      process.env.NODE_ENV === "development" &&
+      process.env.NEXT_PUBLIC_SHOW_AD_SLOTS_DEV === "true",
+  },
   newsletterConfigured:
     process.env.NEWSLETTER_ENABLED === "true" &&
     Boolean(process.env.RESEND_API_KEY && process.env.RESEND_AUDIENCE_ID),
@@ -84,4 +106,18 @@ export function isAdSenseReady(): boolean {
     siteConfig.adsense.enabled &&
     /^ca-pub-\d{10,20}$/.test(siteConfig.adsense.publisherId.trim())
   );
+}
+
+export function isValidHttpsScriptUrl(rawUrl: string): boolean {
+  if (!rawUrl) return false;
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.protocol === "https:" && Boolean(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
+export function isAdsterraEnabled(): boolean {
+  return siteConfig.adsterra.enabled;
 }

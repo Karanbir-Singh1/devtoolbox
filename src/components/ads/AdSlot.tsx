@@ -2,8 +2,9 @@
 
 import React, { useEffect, useRef } from "react";
 import Script from "next/script";
-import { isAdSenseReady, siteConfig } from "@/lib/config";
+import { isAdSenseReady, isAdsterraEnabled, siteConfig } from "@/lib/config";
 import { useConsent } from "@/components/consent/ConsentManager";
+import { AdsterraAd, type AdsterraFormat } from "@/components/ads/AdsterraAd";
 import { cn } from "@/lib/utils";
 
 export type AdPlacement = "header" | "sidebar" | "in-content" | "end-of-content";
@@ -77,10 +78,23 @@ export function AdSenseScriptLoader() {
   );
 }
 
+function resolveAdsterraFormat(placement: AdPlacement): AdsterraFormat {
+  switch (placement) {
+    case "header":
+      return "responsive-banner";
+    case "sidebar":
+      return "rectangle";
+    case "in-content":
+    case "end-of-content":
+      return "native";
+  }
+}
+
 /**
  * Policy-compliant reusable AdSlot component.
  * - Never renders fake ads or simulates clicks/impressions.
- * - Renders nothing in production until AdSense is enabled, configured, and consented.
+ * - Renders Google AdSense when enabled, configured, and consented; otherwise
+ *   delegates cleanly to sandboxed AdsterraAd when Adsterra is enabled & configured.
  * - Clearly separates advertising containers from tool buttons and site navigation.
  */
 export function AdSlot({ placement, slotId, className }: AdSlotProps) {
@@ -101,6 +115,11 @@ export function AdSlot({ placement, slotId, className }: AdSlotProps) {
       // AdSense script may not yet be loaded or may be blocked by user extension
     }
   }, [ready]);
+
+  // If AdSense is not active for this slot and Adsterra is enabled, render sandboxed AdsterraAd
+  if (!ready && isAdsterraEnabled()) {
+    return <AdsterraAd format={resolveAdsterraFormat(placement)} className={className} />;
+  }
 
   // In production or when unconfigured, do not display empty placeholder boxes or fake ads.
   if (!ready) {

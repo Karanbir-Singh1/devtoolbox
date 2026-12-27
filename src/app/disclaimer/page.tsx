@@ -29,7 +29,7 @@ export default function DisclaimerPage() {
 
       <article className="article-prose">
         <h1>Disclaimer</h1>
-        <p className="text-sm text-muted-foreground">Last updated: December 16, 2026</p>
+        <p className="text-sm text-muted-foreground">Last updated: December 27, 2026</p>
 
         <h2>1. General &amp; Educational Information</h2>
         <p>
@@ -76,9 +76,11 @@ export default function DisclaimerPage() {
 
         <h2>4. External Links &amp; Advertising</h2>
         <p>
-          {siteConfig.name} may link to third-party documentation and, if enabled after approval,
-          display advertisements provided by Google AdSense. Presence of third-party links or
-          advertisements does not constitute endorsement. Questions? Reach out via our{" "}
+          {siteConfig.name} may link to third-party documentation and, if enabled after publisher
+          approval and permitted by your consent preferences, display clearly labeled third-party
+          advertisements provided by networks such as Google AdSense or Adsterra. Presence of
+          third-party links or advertisements does not constitute endorsement of any advertised
+          product or service. Questions? Reach out via our{" "}
           <Link href="/contact">Contact Us</Link> page.
         </p>
       </article>

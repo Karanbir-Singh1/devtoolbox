@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
 
       <article className="article-prose">
         <h1>Privacy Policy</h1>
-        <p className="text-sm text-muted-foreground">Last updated: December 19, 2026</p>
+        <p className="text-sm text-muted-foreground">Last updated: December 27, 2026</p>
 
         <p>
           {siteConfig.name} (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) values your privacy.
@@ -88,29 +88,53 @@ export default function PrivacyPolicyPage() {
           reliability and educational content.
         </p>
 
-        <h2>5. Advertising Technologies (Google AdSense &amp; Consent Mode v2)</h2>
+        <h2>5. Third-Party Advertising Technologies (Google AdSense &amp; Adsterra)</h2>
         <p>
-          Google AdSense verification (publisher <code>ca-pub-3256696272897164</code>) is integrated
-          on this site, and we transmit Google Consent Mode v2 signals (<code>ad_storage</code>,{" "}
-          <code>ad_user_data</code>, <code>ad_personalization</code>, and{" "}
-          <code>analytics_storage</code>) that default to denied until you update your consent
-          choices. When ad delivery is active, Google and third-party vendors may use cookies or
-          similar identifiers to serve and measure advertisements based on prior visits or your
-          consent preferences. You can review how Google uses partner-site data at{" "}
-          <a
-            href="https://policies.google.com/technologies/partner-sites"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Google&apos;s Partner Sites Policy
-          </a>
-          , manage choices anytime via our Cookie Settings dialog, or opt out of personalized
-          advertising via{" "}
-          <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
-            Google Ads Settings
-          </a>
-          .
+          To keep our developer tools and tutorials free, {siteConfig.name} supports optional
+          third-party display and native advertising integrations that remain inactive unless
+          explicitly enabled by the site operator after publisher approval and permitted by your
+          consent preferences:
         </p>
+        <ul>
+          <li>
+            <strong>Google AdSense &amp; Consent Mode v2:</strong> Google AdSense verification
+            (publisher <code>ca-pub-3256696272897164</code>) is present on this site, and we
+            transmit Google Consent Mode v2 signals (<code>ad_storage</code>,{" "}
+            <code>ad_user_data</code>, <code>ad_personalization</code>, and{" "}
+            <code>analytics_storage</code>) defaulting to <code>denied</code> until you update your
+            preferences. If Google AdSense delivery is active, Google and its partners may use
+            cookies or similar identifiers to serve and measure ads. Learn more at{" "}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google&apos;s Partner Sites Policy
+            </a>{" "}
+            or manage preferences via{" "}
+            <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+              Google Ads Settings
+            </a>
+            .
+          </li>
+          <li>
+            <strong>Adsterra (Optional Display &amp; Native Banners):</strong> If Adsterra display
+            or native banner placements are enabled after publisher approval and consented to by
+            you, Adsterra and its demand partners may use cookies, IP-derived approximate region,
+            or browser metadata to deliver and measure non-intrusive display ads. Adsterra banners
+            on {siteConfig.name} are isolated inside sandboxed iframes so ad scripts cannot access
+            text or code entered into our browser tools. We do not use popunders, forced redirects,
+            or push-notification ads. Review Adsterra&apos;s data practices in the{" "}
+            <a
+              href="https://adsterra.com/privacy-policy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Adsterra Privacy Policy
+            </a>
+            .
+          </li>
+        </ul>
 
         <h2>6. Third-Party Links</h2>
         <p>

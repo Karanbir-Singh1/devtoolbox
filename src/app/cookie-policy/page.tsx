@@ -30,7 +30,7 @@ export default function CookiePolicyPage() {
 
       <article className="article-prose">
         <h1>Cookie Policy</h1>
-        <p className="text-sm text-muted-foreground">Last updated: December 19, 2026</p>
+        <p className="text-sm text-muted-foreground">Last updated: December 27, 2026</p>
 
         <p>
           This Cookie Policy explains how {siteConfig.name} uses cookies and browser{" "}
@@ -58,9 +58,10 @@ export default function CookiePolicyPage() {
           <li>
             <strong>Advertising Cookies &amp; Consent Mode v2 (Opt-In):</strong> We send Google
             Consent Mode v2 signals defaulting to <code>denied</code> for advertising and analytics
-            storage until you grant consent. When Google AdSense ad units are active and permitted
-            by your consent settings, Google and its partners may use advertising cookies to
-            deliver, cap, and measure ads.
+            storage until you grant consent. Only if third-party advertising networks (such as
+            Google AdSense or Adsterra display/native banners) are enabled by the publisher after
+            approval and permitted by your consent settings may those partners set advertising
+            cookies or similar identifiers to deliver, frequency-cap, and measure ads.
           </li>
         </ul>
 

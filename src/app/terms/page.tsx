@@ -29,7 +29,7 @@ export default function TermsPage() {
 
       <article className="article-prose">
         <h1>Terms and Conditions</h1>
-        <p className="text-sm text-muted-foreground">Last updated: December 16, 2026</p>
+        <p className="text-sm text-muted-foreground">Last updated: December 27, 2026</p>
 
         <p>
           By accessing or using {siteConfig.name} (<code>{siteConfig.url}</code>), you agree to
@@ -68,7 +68,16 @@ export default function TermsPage() {
           to use this website.
         </p>
 
-        <h2>5. Updates to Terms</h2>
+        <h2>5. Third-Party Links &amp; Optional Advertising</h2>
+        <p>
+          {siteConfig.name} may link to external developer documentation and may, if enabled by the
+          publisher after approval, display clearly labeled third-party advertisements (such as
+          Google AdSense or Adsterra display/native banners). Third-party websites and advertising
+          partners operate under their own terms and privacy policies, and {siteConfig.name} is not
+          responsible for third-party content or offers.
+        </p>
+
+        <h2>6. Updates to Terms</h2>
         <p>
           We may revise these Terms periodically. Questions may be submitted through our{" "}
           <Link href="/contact">Contact page</Link>
