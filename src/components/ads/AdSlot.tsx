@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Script from "next/script";
 import { isAdSenseReady, isAdsterraEnabled, siteConfig } from "@/lib/config";
 import { useConsent } from "@/components/consent/ConsentManager";
-import { AdsterraAd, type AdsterraFormat } from "@/components/ads/AdsterraAd";
+import { ResponsiveAd, type ResponsiveAdVariant } from "@/components/ads/ResponsiveAd";
 import { cn } from "@/lib/utils";
 
 export type AdPlacement = "header" | "sidebar" | "in-content" | "end-of-content";
@@ -78,13 +78,14 @@ export function AdSenseScriptLoader() {
   );
 }
 
-function resolveAdsterraFormat(placement: AdPlacement): AdsterraFormat {
+function resolveResponsiveVariant(placement: AdPlacement): ResponsiveAdVariant {
   switch (placement) {
     case "header":
-      return "responsive-banner";
+      return "leaderboard-mobile";
     case "sidebar":
-      return "rectangle";
+      return "desktop-sidebar";
     case "in-content":
+      return "rectangle";
     case "end-of-content":
       return "native";
   }
@@ -94,7 +95,7 @@ function resolveAdsterraFormat(placement: AdPlacement): AdsterraFormat {
  * Policy-compliant reusable AdSlot component.
  * - Never renders fake ads or simulates clicks/impressions.
  * - Renders Google AdSense when enabled, configured, and consented; otherwise
- *   delegates cleanly to sandboxed AdsterraAd when Adsterra is enabled & configured.
+ *   delegates cleanly to iframe-isolated ResponsiveAd (Adsterra) when enabled.
  * - Clearly separates advertising containers from tool buttons and site navigation.
  */
 export function AdSlot({ placement, slotId, className }: AdSlotProps) {
@@ -116,9 +117,9 @@ export function AdSlot({ placement, slotId, className }: AdSlotProps) {
     }
   }, [ready]);
 
-  // If AdSense is not active for this slot and Adsterra is enabled, render sandboxed AdsterraAd
+  // If AdSense delivery is inactive and Adsterra is enabled, delegate to ResponsiveAd
   if (!ready && isAdsterraEnabled()) {
-    return <AdsterraAd format={resolveAdsterraFormat(placement)} className={className} />;
+    return <ResponsiveAd variant={resolveResponsiveVariant(placement)} className={className} />;
   }
 
   // In production or when unconfigured, do not display empty placeholder boxes or fake ads.

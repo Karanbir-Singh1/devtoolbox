@@ -62,6 +62,7 @@ export const siteConfig = {
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",
   adsense: {
     enabled: process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true",
+    deliveryEnabled: process.env.NEXT_PUBLIC_ADSENSE_DELIVERY_ENABLED === "true",
     autoAds: process.env.NEXT_PUBLIC_ADSENSE_AUTO_ADS === "true",
     publisherId: process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID || "",
     slots: {
@@ -76,22 +77,10 @@ export const siteConfig = {
   },
   adsterra: {
     enabled: process.env.NEXT_PUBLIC_ADSTERRA_ENABLED === "true",
-    leaderboard: {
-      key: (process.env.NEXT_PUBLIC_ADSTERRA_LEADERBOARD_KEY || "").trim(),
-      scriptUrl: (process.env.NEXT_PUBLIC_ADSTERRA_LEADERBOARD_SCRIPT_URL || "").trim(),
-    },
-    mobile: {
-      key: (process.env.NEXT_PUBLIC_ADSTERRA_MOBILE_KEY || "").trim(),
-      scriptUrl: (process.env.NEXT_PUBLIC_ADSTERRA_MOBILE_SCRIPT_URL || "").trim(),
-    },
-    rectangle: {
-      key: (process.env.NEXT_PUBLIC_ADSTERRA_RECTANGLE_KEY || "").trim(),
-      scriptUrl: (process.env.NEXT_PUBLIC_ADSTERRA_RECTANGLE_SCRIPT_URL || "").trim(),
-    },
-    native: {
-      containerId: (process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID || "").trim(),
-      scriptUrl: (process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_SCRIPT_URL || "").trim(),
-    },
+    displayEnabled: process.env.NEXT_PUBLIC_ADSTERRA_DISPLAY_ENABLED === "true",
+    nativeEnabled: process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_ENABLED === "true",
+    popunderEnabled: process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_ENABLED === "true",
+    socialBarEnabled: process.env.NEXT_PUBLIC_ADSTERRA_SOCIAL_BAR_ENABLED === "true",
     showDevPlaceholders:
       process.env.NODE_ENV === "development" &&
       process.env.NEXT_PUBLIC_SHOW_AD_SLOTS_DEV === "true",
@@ -104,6 +93,7 @@ export const siteConfig = {
 export function isAdSenseReady(): boolean {
   return (
     siteConfig.adsense.enabled &&
+    siteConfig.adsense.deliveryEnabled &&
     /^ca-pub-\d{10,20}$/.test(siteConfig.adsense.publisherId.trim())
   );
 }

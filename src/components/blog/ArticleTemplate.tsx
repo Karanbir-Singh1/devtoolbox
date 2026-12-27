@@ -7,6 +7,8 @@ import { siteConfig } from "@/lib/config";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { AdsterraPopunder } from "@/components/ads/AdsterraPopunder";
+import { AdsterraSocialBar } from "@/components/ads/AdsterraSocialBar";
 import { ArticleCard } from "@/components/blog/ArticleCard";
 import {
   ArticleContentRenderer,
@@ -160,6 +162,8 @@ export function ArticleTemplate({
             </nav>
           )}
 
+          <AdSlot placement="header" />
+
           {article.slug === "what-is-rest-api" && <RestApiRequestBuilder />}
           {article.slug === "understanding-http-status-codes" && <HttpStatusLookup />}
 
@@ -240,6 +244,8 @@ export function ArticleTemplate({
           </div>
         </aside>
       </div>
+      <AdsterraPopunder />
+      <AdsterraSocialBar />
     </div>
   );
 }

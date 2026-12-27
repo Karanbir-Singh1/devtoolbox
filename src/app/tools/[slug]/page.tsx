@@ -144,6 +144,11 @@ export default async function ToolDetailPage({
         {/* Interactive Tool Workspace */}
         <ToolWorkbench tool={tool} />
 
+        {/* Responsive Leaderboard (728x90 desktop / 320x50 mobile) cleanly below the tool interface */}
+        <div className="mt-8">
+          <AdSlot placement="header" />
+        </div>
+
         {/* Educational Documentation & Instructions */}
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <section
@@ -361,8 +366,13 @@ export default async function ToolDetailPage({
           </div>
         )}
 
+        {/* Rectangle Banner (300x250) within educational content, before FAQs */}
+        <div className="my-10">
+          <AdSlot placement="in-content" />
+        </div>
+
         {/* Tool-specific FAQs */}
-        <section aria-labelledby="tool-faq-heading" className="mt-12">
+        <section aria-labelledby="tool-faq-heading" className="mt-10">
           <div className="mb-5 flex items-center gap-2.5">
             <HelpCircle className="h-5 w-5 text-primary" aria-hidden="true" />
             <h2 id="tool-faq-heading" className="font-display text-xl font-bold text-foreground">
@@ -371,10 +381,6 @@ export default async function ToolDetailPage({
           </div>
           <FaqAccordion items={tool.faqs} />
         </section>
-
-        <div className="my-10">
-          <AdSlot placement="end-of-content" />
-        </div>
 
         {/* Related Tools */}
         {relatedTools.length > 0 && (

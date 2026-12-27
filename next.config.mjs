@@ -1,32 +1,14 @@
 /** @type {import('next').NextConfig} */
 const isProd = process.env.NODE_ENV === "production";
 const isAdsterraEnabled = process.env.NEXT_PUBLIC_ADSTERRA_ENABLED === "true";
+const isAdsterraPopunderEnabled =
+  isAdsterraEnabled && process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_ENABLED === "true";
 
-function extractHttpsOrigins(urls) {
-  const origins = new Set();
-  for (const raw of urls) {
-    const val = (raw || "").trim();
-    if (!val) continue;
-    try {
-      const parsed = new URL(val);
-      if (parsed.protocol === "https:" && parsed.origin) {
-        origins.add(parsed.origin);
-      }
-    } catch {
-      // Ignore malformed env URLs
-    }
-  }
-  return Array.from(origins);
-}
-
-const adsterraOrigins = isAdsterraEnabled
-  ? extractHttpsOrigins([
-      process.env.NEXT_PUBLIC_ADSTERRA_LEADERBOARD_SCRIPT_URL,
-      process.env.NEXT_PUBLIC_ADSTERRA_MOBILE_SCRIPT_URL,
-      process.env.NEXT_PUBLIC_ADSTERRA_RECTANGLE_SCRIPT_URL,
-      process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_SCRIPT_URL,
-    ])
-  : [];
+// Allow only required Adsterra ad-serving origins when Adsterra is enabled
+const adsterraOrigins = [
+  ...(isAdsterraEnabled ? ["https://bauval.org", "https://*.bauval.org"] : []),
+  ...(isAdsterraPopunderEnabled ? ["https://abscloud.org", "https://*.abscloud.org"] : []),
+];
 
 const cspDirectives = [
   "default-src 'self'",

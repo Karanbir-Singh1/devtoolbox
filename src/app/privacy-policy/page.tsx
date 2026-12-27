@@ -118,13 +118,17 @@ export default function PrivacyPolicyPage() {
             .
           </li>
           <li>
-            <strong>Adsterra (Optional Display &amp; Native Banners):</strong> If Adsterra display
-            or native banner placements are enabled after publisher approval and consented to by
-            you, Adsterra and its demand partners may use cookies, IP-derived approximate region,
-            or browser metadata to deliver and measure non-intrusive display ads. Adsterra banners
-            on {siteConfig.name} are isolated inside sandboxed iframes so ad scripts cannot access
-            text or code entered into our browser tools. We do not use popunders, forced redirects,
-            or push-notification ads. Review Adsterra&apos;s data practices in the{" "}
+            <strong>Adsterra (Display &amp; Native Banners):</strong> When enabled by the site
+            operator and consented to by you, Adsterra display banners (728×90, 320×50, 300×250,
+            160×600) and Native Banners may use cookies, IP-derived approximate region, or browser
+            metadata to deliver and measure non-adult advertisements. Display and Native banners on{" "}
+            {siteConfig.name} are isolated inside sandboxed iframes so ad scripts cannot read text
+            or code entered into our browser tools, and advertising is completely disabled on legal
+            pages and security-sensitive tools (such as the Password Generator, SHA Hash Generator,
+            Base64 Encoder, and UUID Generator). Optional editorial formats (such as Popunder or
+            Social Bar) remain disabled by default unless separately enabled for controlled tests
+            on blog and tutorial pages with your consent. Review Adsterra&apos;s data practices in
+            the{" "}
             <a
               href="https://adsterra.com/privacy-policy/"
               target="_blank"

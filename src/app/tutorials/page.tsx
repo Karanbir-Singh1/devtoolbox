@@ -5,6 +5,8 @@ import { getAllArticles, getAllToolsWithOverrides } from "@/lib/content-service"
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { AdsterraPopunder } from "@/components/ads/AdsterraPopunder";
+import { AdsterraSocialBar } from "@/components/ads/AdsterraSocialBar";
 
 export const metadata = buildMetadata({
   title: "Developer Tutorials & Learning Tracks",
@@ -60,6 +62,8 @@ export default async function TutorialsPage() {
       </div>
 
       <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
+        <AdSlot placement="header" />
+
         <div className="space-y-8">
           {TUTORIAL_TRACKS.map((track, idx) => (
             <section
@@ -170,6 +174,9 @@ export default async function TutorialsPage() {
 
         <AdSlot placement="end-of-content" />
       </div>
+
+      <AdsterraPopunder />
+      <AdsterraSocialBar />
     </div>
   );
 }
