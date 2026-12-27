@@ -7,9 +7,10 @@ import { ToolSearchDirectory } from "@/components/tools/ToolSearchDirectory";
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: { q?: string };
+  searchParams: Promise<{ q?: string }>;
 }): Promise<Metadata> {
-  const hasSearchQuery = Boolean(typeof searchParams.q === "string" && searchParams.q.trim());
+  const resolved = await searchParams;
+  const hasSearchQuery = Boolean(typeof resolved.q === "string" && resolved.q.trim());
   return buildMetadata({
     title: "All 33 Free Developer, Text & Productivity Tools",
     description:
@@ -22,10 +23,10 @@ export async function generateMetadata({
 export default async function AllToolsPage({
   searchParams,
 }: {
-  searchParams: { q?: string };
+  searchParams: Promise<{ q?: string }>;
 }) {
-  const tools = await getAllToolsWithOverrides();
-  const initialQuery = typeof searchParams.q === "string" ? searchParams.q : "";
+  const [tools, resolved] = await Promise.all([getAllToolsWithOverrides(), searchParams]);
+  const initialQuery = typeof resolved.q === "string" ? resolved.q : "";
   const breadcrumbItems = [
     { name: "Home", href: "/" },
     { name: "All Tools", href: "/tools" },

@@ -13,8 +13,8 @@ export const metadata = buildMetadata({
   noFollow: true,
 });
 
-export default function AdminPage() {
-  const authenticated = isAuthenticatedAdmin();
+export default async function AdminPage() {
+  const authenticated = await isAuthenticatedAdmin();
   const adminConfigured = isAdminConfigured();
 
   return (

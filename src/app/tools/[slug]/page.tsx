@@ -38,14 +38,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const tool = getToolBySlug(params.slug);
+  const { slug } = await params;
+  const tool = getToolBySlug(slug);
   if (!tool) {
     return buildMetadata({
       title: "Tool Not Found",
       description: "The requested tool could not be found.",
-      path: `/tools/${params.slug}`,
+      path: `/tools/${slug}`,
       noIndex: true,
     });
   }
@@ -60,10 +61,11 @@ export async function generateMetadata({
 export default async function ToolDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
+  const { slug } = await params;
   const allTools = await getAllToolsWithOverrides();
-  const tool = allTools.find((t) => t.slug === params.slug);
+  const tool = allTools.find((t) => t.slug === slug);
   if (!tool) {
     notFound();
   }

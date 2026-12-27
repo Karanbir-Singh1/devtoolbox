@@ -8,13 +8,14 @@ import { AdSlot } from "@/components/ads/AdSlot";
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: { q?: string; category?: string };
+  searchParams: Promise<{ q?: string; category?: string }>;
 }): Promise<Metadata> {
+  const resolved = await searchParams;
   const hasFilterParam = Boolean(
-    (typeof searchParams.q === "string" && searchParams.q.trim()) ||
-      (typeof searchParams.category === "string" &&
-        searchParams.category.trim() &&
-        searchParams.category !== "all")
+    (typeof resolved.q === "string" && resolved.q.trim()) ||
+      (typeof resolved.category === "string" &&
+        resolved.category.trim() &&
+        resolved.category !== "all")
   );
   return buildMetadata({
     title: "Developer Blog — REST API, HTTP & JSON Guides",
@@ -28,16 +29,17 @@ export async function generateMetadata({
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: { q?: string; category?: string };
+  searchParams: Promise<{ q?: string; category?: string }>;
 }) {
-  const [articles, categories] = await Promise.all([
+  const [articles, categories, resolved] = await Promise.all([
     getAllArticles(),
     getAllArticleCategories(),
+    searchParams,
   ]);
 
-  const initialQuery = typeof searchParams.q === "string" ? searchParams.q : "";
+  const initialQuery = typeof resolved.q === "string" ? resolved.q : "";
   const initialCategory =
-    typeof searchParams.category === "string" ? searchParams.category : "all";
+    typeof resolved.category === "string" ? resolved.category : "all";
 
   const breadcrumbItems = [
     { name: "Home", href: "/" },

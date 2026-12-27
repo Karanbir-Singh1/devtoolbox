@@ -12,14 +12,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const article = await getArticleBySlugMerged(params.slug);
+  const { slug } = await params;
+  const article = await getArticleBySlugMerged(slug);
   if (!article) {
     return buildMetadata({
       title: "Article Not Found",
       description: "The requested article could not be found.",
-      path: `/blog/${params.slug}`,
+      path: `/blog/${slug}`,
       noIndex: true,
     });
   }
@@ -39,10 +40,11 @@ export async function generateMetadata({
 export default async function BlogArticlePage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
+  const { slug } = await params;
   const [article, allArticles, allTools] = await Promise.all([
-    getArticleBySlugMerged(params.slug),
+    getArticleBySlugMerged(slug),
     getAllArticles(),
     getAllToolsWithOverrides(),
   ]);

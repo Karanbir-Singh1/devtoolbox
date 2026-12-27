@@ -11,7 +11,7 @@ const AnnouncementSchema = z.object({
 });
 
 export async function GET() {
-  if (!isAuthenticatedAdmin()) {
+  if (!(await isAuthenticatedAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const prisma = getPrisma();
@@ -25,7 +25,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  if (!isAuthenticatedAdmin()) {
+  if (!(await isAuthenticatedAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const prisma = getPrisma();
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (!isAuthenticatedAdmin()) {
+  if (!(await isAuthenticatedAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const prisma = getPrisma();

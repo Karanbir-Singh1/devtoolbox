@@ -68,7 +68,8 @@ export function verifyAdminSessionToken(token: string | undefined): boolean {
   }
 }
 
-export function isAuthenticatedAdmin(): boolean {
-  const token = cookies().get(ADMIN_COOKIE_NAME)?.value;
+export async function isAuthenticatedAdmin(): Promise<boolean> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
   return verifyAdminSessionToken(token);
 }
