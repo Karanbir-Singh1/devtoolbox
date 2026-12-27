@@ -3,111 +3,219 @@ import type { Article } from "@/types/article";
 export const PART3_TOOLING_PRODUCTIVITY_ARTICLES: Article[] = [
   {
     slug: "common-programming-mistakes",
-    title: "10 Common Programming Mistakes and How to Avoid Them",
-    seoTitle: "10 Common Programming Mistakes & How to Fix Them",
+    title: "Common Programming Mistakes and How to Fix Them",
+    seoTitle: "Common Programming Mistakes and How to Fix Them",
     excerpt:
-      "Recognize and prevent everyday software bugs—off-by-one errors, unvalidated inputs, floating-point traps, hardcoded secrets, and silent failures.",
+      "Recognize and prevent realistic software bugs—unvalidated JSON, unhandled fetch errors, floating-point currency math, UTC date traps, mutated state, and exposed secrets.",
     seoDescription:
-      "Avoid 10 common programming mistakes: unvalidated JSON, timezone date bugs, floating-point currency errors, mutated state, and exposed frontend secrets.",
+      "Fix 10 common programming mistakes with incorrect vs. corrected JavaScript & TypeScript examples covering JSON validation, fetch(), dates, floats, and security.",
     category: "Developer Craft & Productivity",
     categorySlug: "developer-craft-productivity",
-    tags: ["Best Practices", "Debugging", "Code Quality", "Security"],
+    tags: ["Programming Mistakes", "Best Practices", "Debugging", "Code Quality", "Security"],
     authorName: "Elena Novak",
     authorRole: "Security & Platform Architect",
     publishedAt: "2026-11-02",
-    updatedAt: "2026-12-19",
-    readingTimeMin: 7,
-    featured: false,
-    relatedToolSlugs: ["json-validator", "regex-tester", "unix-timestamp-converter", "case-converter", "password-generator"],
+    updatedAt: "2026-12-27",
+    readingTimeMin: 9,
+    featured: true,
+    relatedToolSlugs: ["json-validator", "regex-tester", "unix-timestamp-converter", "date-difference-calculator", "case-converter"],
     relatedArticleSlugs: [
       "javascript-fundamentals",
+      "how-to-validate-json-data",
+      "what-is-rest-api",
       "programming-productivity-tips",
-      "how-to-generate-secure-passwords",
     ],
-    content: `## Bugs Repeat Because Humans Repeat Patterns
+    faqs: [
+      {
+        question: "What is the most common bug when calling REST APIs with JavaScript fetch()?",
+        answer:
+          "Forgetting to check response.ok before parsing JSON. fetch() only rejects on network failures, so 404 or 500 responses resolve normally and cause confusing parse errors unless you check if (!response.ok) first.",
+      },
+      {
+        question: "Why does 0.1 + 0.2 not equal 0.3 in JavaScript and Python?",
+        answer:
+          "Binary IEEE-754 floating-point numbers cannot represent base-10 fractions like 0.1 or 0.2 exactly. Store currency amounts as integer minor units (cents) and format to decimals only for display.",
+      },
+      {
+        question: "How can developers catch common bugs before code reaches production?",
+        answer:
+          "Enable TypeScript strict mode, run ESLint in CI, validate external JSON payloads with Zod or JSON Schema, normalize calendar math to UTC, and write unit tests for boundary inputs.",
+      },
+    ],
+    content: `## Why Production Bugs Repeat—and How to Eliminate Them
 
-Most production outages are not caused by obscure compiler quirks—they come from predictable habits under deadline pressure. Spotting these patterns early turns hours of frantic debugging into routine code-review catches.
+Most production outages are not caused by obscure compiler quirks—they come from predictable patterns written under deadline pressure. Learning to spot these **common programming mistakes** during development and code review turns hours of incident debugging into routine 30-second fixes.
+
+| Mistake Category | Symptom in Production | Reliable Prevention |
+| --- | --- | --- |
+| **Unvalidated JSON / API input** | \`TypeError: Cannot read properties of undefined\` | Validate boundaries with Zod or [JSON Validator](/tools/json-validator) |
+| **Ignoring \`response.ok\` in \`fetch()\`** | Silent \`404\`/\`500\` treated as valid data | Throw on \`!res.ok\` before calling \`res.json()\` |
+| **Floating-point currency math** | \`$19.999999999999996\` invoice totals | Store money as integer cents |
+| **Local-timezone date parsing** | Off-by-one day bugs across timezones | Normalize calendar dates to UTC midnight |
+| **In-place React state mutation** | UI fails to re-render after updates | Use immutable copies (\`map\`, \`filter\`, spread) |
+| **Leaked \`NEXT_PUBLIC_\` secrets** | API keys exposed in browser bundles | Keep secrets strictly in server-only env vars |
 
 ## 1. Trusting Unvalidated User or API Input
 
-Assuming an incoming payload always contains expected fields leads straight to runtime \`TypeError: Cannot read properties of undefined\`. Validate boundaries with a schema validator like Zod and verify raw payloads with tools like our [JSON Validator](/tools/json-validator).
+Assuming an incoming JSON payload always contains expected fields leads straight to runtime crashes. Always validate syntax and shape at the boundary (see our [How to Validate JSON Guide](/blog/how-to-validate-json-data)):
 
-## 2. Swallowing Errors Silently
+\`\`\`typescript
+// INCORRECT: crashes if payload.user is missing
+function getEmail(payload: any) {
+  return payload.user.email.toLowerCase();
+}
 
-Writing empty \`catch (err) {}\` blocks hides real failures and leaves your UI stuck in a broken loading state. Always log context safely and surface clear, actionable error messages to users.
+// CORRECT: narrow and validate before reading nested properties
+function getEmailSafe(payload: unknown): string | null {
+  if (
+    typeof payload === "object" &&
+    payload !== null &&
+    "user" in payload &&
+    typeof (payload as { user?: { email?: unknown } }).user?.email === "string"
+  ) {
+    return (payload as { user: { email: string } }).user.email.trim().toLowerCase();
+  }
+  return null;
+}
+\`\`\`
 
-## 3. Hardcoding Secrets or Credentials in Frontend Code
+## 2. Ignoring \`response.ok\` in \`fetch()\` Calls
 
-Anything inside client-side React components or prefixed with \`NEXT_PUBLIC_\` ships directly to user browsers. Store database credentials, admin passwords, and private API keys strictly in server environment variables.
+Unlike Axios, native \`fetch()\` does **not** reject on HTTP \`404\` or \`500\` responses—it only rejects on network failures:
+
+\`\`\`javascript
+// INCORRECT: tries to parse an HTML 502 error page as JSON
+const data = await fetch("/api/orders").then((r) => r.json());
+
+// CORRECT: check status first and surface actionable errors
+const response = await fetch("/api/orders");
+if (!response.ok) {
+  throw new Error(\`API failed with HTTP \${response.status}\`);
+}
+const data = await response.json();
+\`\`\`
+
+## 3. Floating-Point Arithmetic for Currency
+
+In IEEE-754 floating point, \`0.1 + 0.2 === 0.30000000000000004\`. Never sum prices as raw floats:
+
+\`\`\`javascript
+// INCORRECT: floating-point drift
+const total = 0.1 + 0.2; // 0.30000000000000004
+
+// CORRECT: compute in integer cents, format only at display time
+const totalCents = 10 + 20; // 30
+const formatted = \`$\${(totalCents / 100).toFixed(2)}\`; // "$0.30"
+\`\`\`
 
 ## 4. Off-by-One and Timezone Bugs in Dates
 
-Using \`new Date("2026-03-01")\` across timezones can shift dates backward by one day in local midnight conversions, and forgetting whether an end date is inclusive causes off-by-one sprint counts. Normalize calendar calculations in UTC (as our [Date Difference Calculator](/tools/date-difference-calculator) demonstrates).
+Parsing \`new Date("2026-03-01")\` in UTC and reading \`.getDate()\` in a negative UTC offset shifts the date back to February 28. Always normalize calendar math to UTC—check exact spans with our [Date Difference Calculator](/tools/date-difference-calculator) or inspect epoch values with the [Unix Timestamp Converter](/tools/unix-timestamp-converter).
 
-## 5. Mutating Shared State Directly
+## 5. Mutating Shared React State Directly
 
-In React and concurrent JavaScript, mutating arrays or objects in place prevents change detection and introduces spooky side effects across components. Prefer immutable updates (\`map\`, \`filter\`, spread syntax).
+\`\`\`javascript
+// INCORRECT: mutates array in place; React skips re-render
+items.push(newItem);
+setItems(items);
 
-## 6. Floating-Point Arithmetic for Currency
+// CORRECT: create a new array reference
+setItems((prev) => [...prev, newItem]);
+\`\`\`
 
-In IEEE-754 floating point, \`0.1 + 0.2 === 0.30000000000000004\`. Store money as integer cents rather than floats, and round explicitly at display boundaries.
+## 6. Swallowing Errors Silently & Hardcoding Frontend Secrets
 
-## 7. Inconsistent Naming Conventions
+- **Never write empty \`catch (err) {}\` blocks:** Log structured error context and show a clear recovery message in the UI.
+- **Never prefix secrets with \`NEXT_PUBLIC_\`:** Any variable prefixed with \`NEXT_PUBLIC_\` is compiled into client JavaScript visible in browser DevTools. Keep database URLs, admin passwords, and private API tokens strictly server-side.
+- **Standardize naming conventions:** Avoid mixing \`user_id\` and \`userId\` in the same layer; convert cleanly with our [Case Converter](/tools/case-converter) and verify regex validation patterns with our [Regex Tester](/tools/regex-tester).
 
-Mixing \`user_id\`, \`userId\`, and \`UserID\` inside the same module slows down teammates. Standardize with a quick check in the [Case Converter](/tools/case-converter) and enforce lint rules.`,
+## Authoritative References
+
+- [MDN Web Docs — Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+- [OWASP Top 10 Web Application Security Risks](https://owasp.org/www-project-top-ten/)`,
   },
   {
     slug: "useful-developer-tools-for-beginners",
     title: "Useful Developer Tools for Beginners: Build Faster Without Bloat",
-    seoTitle: "Useful Developer Tools for Beginners (2026 List)",
+    seoTitle: "Useful Developer Tools for Beginners (Complete List)",
     excerpt:
-      "A curated checklist of essential everyday utilities—code editors, browser DevTools, formatters, Markdown previewers, and Git—for new programmers.",
+      "A curated checklist of essential everyday utilities—code editors, browser DevTools, JSON formatters, regex testers, Markdown previewers, and Git—for new programmers.",
     seoDescription:
-      "Discover essential free developer tools for beginners: code editors, DevTools, JSON Formatter, CSS Minifier, Regex Tester, Markdown Previewer, and Git.",
+      "Essential free developer tools for beginners: VS Code, browser DevTools, JSON Formatter & Validator, CSS Minifier, Regex Tester, Markdown Previewer, and Git.",
     category: "Developer Craft & Productivity",
     categorySlug: "developer-craft-productivity",
-    tags: ["Beginners", "Tools", "Productivity", "Web Development"],
+    tags: ["Beginners", "Developer Tools", "Productivity", "Web Development"],
     authorName: "Clara Osei",
     authorRole: "Principal Frontend Engineer",
     publishedAt: "2026-11-05",
-    updatedAt: "2026-12-19",
-    readingTimeMin: 6,
+    updatedAt: "2026-12-27",
+    readingTimeMin: 8,
     featured: false,
     relatedToolSlugs: ["json-formatter", "css-minifier", "regex-tester", "lorem-ipsum-generator", "markdown-previewer"],
     relatedArticleSlugs: [
       "introduction-to-web-development",
       "introduction-to-git-and-github",
       "programming-productivity-tips",
+      "common-programming-mistakes",
+    ],
+    faqs: [
+      {
+        question: "Do beginner developers need paid software to start coding?",
+        answer:
+          "No. Free tools like VS Code, Git, browser DevTools, Node.js, Python, and browser-based utilities on DevToolBox cover virtually every requirement from learning fundamentals to shipping production web apps.",
+      },
+      {
+        question: "Why should I use browser-local online developer tools instead of server-based ones?",
+        answer:
+          "Browser-local utilities process JSON, Base64, URLs, and configs inside your browser's memory so staging tokens, API payloads, and private drafts are never uploaded to third-party servers.",
+      },
     ],
     content: `## Great Tools Remove Friction So You Can Focus on Logic
 
-When starting out in software development, you do not need dozens of paid subscriptions. A lean, reliable toolkit covers 95% of daily engineering tasks:
+When starting out in software development, you do not need dozens of paid subscriptions or complex desktop suites. A lean, standards-based toolkit covers 95% of everyday engineering tasks from day one:
 
-## 1. A Capable Code Editor & Terminal
+| Category | Recommended Tool | What It Solves Daily |
+| --- | --- | --- |
+| **Code Editor** | VS Code / Zed | Syntax highlighting, TypeScript autocomplete, integrated terminal |
+| **Browser Inspection** | Chrome / Firefox DevTools (\`F12\`) | Live CSS edits, Network status codes, Console debugging, Lighthouse |
+| **API & Data Cleanup** | [JSON Formatter](/tools/json-formatter) & [JSON Validator](/tools/json-validator) | Pretty-printing and line-checking compact API payloads locally |
+| **Encoding & URLs** | [URL Encoder](/tools/url-encoder-decoder) & [Base64 Tool](/tools/base64-encoder-decoder) | Escaping query params and inspecting UTF-8 Base64 tokens |
+| **Pattern & Diff Checks** | [Regex Tester](/tools/regex-tester) & [Text Diff Checker](/tools/text-diff-checker) | Verifying regular expressions and comparing config file edits |
+| **Documentation** | [Markdown Previewer](/tools/markdown-previewer) & [Word Counter](/tools/word-counter) | Polishing GitHub READMEs and checking meta character limits |
 
-Modern editors like VS Code provide syntax highlighting, TypeScript autocomplete, integrated terminal panes, and Git diff views out of the box. Learn basic keyboard shortcuts for file search and multi-cursor editing early—they pay dividends every day.
+## 1. Master Your Code Editor & Terminal First
 
-## 2. Browser Developer Tools
+Learn five keyboard shortcuts in your first week—they save hours every month:
 
-Pressing \`F12\` (or \`Cmd+Option+I\`) opens your browser's inspection suite:
+- **Quick file open** (\`Ctrl+P\` / \`Cmd+P\`): Jump to any file without clicking through folders.
+- **Global search** (\`Ctrl+Shift+F\` / \`Cmd+Shift+F\`): Trace functions and error messages across the repo.
+- **Multi-cursor edit** (\`Ctrl+D\` / \`Cmd+D\`): Rename repeated tokens cleanly in seconds.
+- **Integrated terminal** (\`Ctrl+~\` / \`Ctrl+Backtick\`): Run \`npm run dev\`, \`git status\`, and tests side by side.
 
-- **Elements / Inspector:** Test CSS tweaks live and verify semantic HTML landmarks.
-- **Console:** View runtime warnings and run quick JavaScript expressions.
-- **Network Tab:** Inspect HTTP status codes, headers, and API response times.
-- **Lighthouse:** Measure accessibility, SEO, and Core Web Vitals locally.
+## 2. Use Browser DevTools Like a Pro
 
-## 3. Fast Browser-Side Formatters and Encoders
+Pressing \`F12\` (or \`Cmd+Option+I\`) gives you immediate visibility into every web page:
 
-Instead of opening a heavy IDE just to check an API response or clean up a list, keep lightweight single-purpose utilities bookmarked:
+- **Elements Panel:** Inspect semantic HTML landmarks and test CSS spacing changes live.
+- **Network Panel:** Check exact HTTP status codes (\`200\`, \`301\`, \`400\`, \`500\`), headers, and JSON bodies (see our [HTTP Status Codes Guide](/blog/understanding-http-status-codes)).
+- **Console & Lighthouse:** Catch runtime JavaScript errors and audit Core Web Vitals locally.
 
-- [JSON Formatter](/tools/json-formatter) & [JSON Validator](/tools/json-validator) for API payloads.
-- [Base64 Encoder & Decoder](/tools/base64-encoder-decoder) and [URL Encoder & Decoder](/tools/url-encoder-decoder) for tokens and query strings.
-- [Markdown Previewer](/tools/markdown-previewer) for polishing GitHub READMEs before committing.
-- [Word Counter](/tools/word-counter) and [Character Counter](/tools/character-counter) for documentation and SEO meta tags.
+## 3. Keep Fast Browser-Side Utilities Bookmarked
 
-## 4. Version Control with Git
+Instead of spinning up a scratch script just to sort a list, minify a CSS snippet, or check an ISO timestamp, use single-purpose browser tools:
 
-Even for solo weekend projects, Git lets you experiment fearlessly on branches and undo mistakes in seconds. Combine clean commits with clear READMEs to build a portfolio employers can immediately understand.`,
+- Format messy markup with the [HTML Formatter](/tools/html-formatter) and shrink stylesheets with the [CSS Minifier](/tools/css-minifier).
+- Generate wireframing copy with the [Lorem Ipsum Generator](/tools/lorem-ipsum-generator) (and always replace placeholder text before publishing!).
+- Check SEO title and description lengths with the [Character Counter](/tools/character-counter).
+
+## 4. Adopt Git Early—Even on Solo Projects
+
+Version control lets you experiment freely on feature branches and revert broken experiments in one command. Follow our [Git and GitHub for Beginners Guide](/blog/introduction-to-git-and-github) to build clean commit habits from your very first repository.
+
+## Authoritative References
+
+- [Chrome DevTools Official Documentation](https://developer.chrome.com/docs/devtools/)
+- [Visual Studio Code Tips and Tricks](https://code.visualstudio.com/docs/getstarted/tips-and-tricks)`,
   },
   {
     slug: "how-to-create-a-qr-code",
@@ -116,15 +224,15 @@ Even for solo weekend projects, Git lets you experiment fearlessly on branches a
     excerpt:
       "Learn how QR codes store URLs and text, what error correction levels (L, M, Q, H) mean, and how to export crisp PNG and SVG codes that never expire.",
     seoDescription:
-      "Learn how to create static QR codes that never expire, choose L/M/Q/H error correction levels, and export print-ready PNG or vector SVG files.",
+      "Learn how to create static QR codes that never expire, compare L/M/Q/H error correction levels, encode Wi-Fi payloads, and export print-ready PNG or SVG.",
     category: "Productivity & Security",
     categorySlug: "productivity-security",
     tags: ["QR Code", "Productivity", "SVG", "Marketing"],
     authorName: "Clara Osei",
     authorRole: "Principal Frontend Engineer",
     publishedAt: "2026-11-08",
-    updatedAt: "2026-12-19",
-    readingTimeMin: 6,
+    updatedAt: "2026-12-27",
+    readingTimeMin: 7,
     featured: false,
     relatedToolSlugs: ["qr-code-generator", "base64-image-converter", "url-encoder-decoder", "text-to-slug"],
     relatedArticleSlugs: [
@@ -132,48 +240,90 @@ Even for solo weekend projects, Git lets you experiment fearlessly on branches a
       "useful-developer-tools-for-beginners",
       "how-to-generate-secure-passwords",
     ],
+    faqs: [
+      {
+        question: "Do static QR codes ever expire?",
+        answer:
+          "No. A static QR code encodes your exact URL or text directly into the matrix pattern with no intermediary redirect server, so it works forever as long as your destination URL stays live.",
+      },
+      {
+        question: "What is the minimum recommended print size for a QR code?",
+        answer:
+          "For close-range scanning (business cards, flyers, packaging), print QR codes at least 2 cm × 2 cm (0.8 × 0.8 inches) with a clean white quiet-zone border around all four sides.",
+      },
+      {
+        question: "Should I download PNG or SVG for printed materials?",
+        answer:
+          "Always choose SVG for print design, posters, and banners because vector paths scale to any resolution without blurry pixel edges. Use PNG for slide decks, emails, or messaging apps.",
+      },
+    ],
     content: `## How QR Codes Work Under the Hood
 
-A **QR (Quick Response) code** is a two-dimensional matrix barcode invented in 1994 by Denso Wave. Unlike traditional 1D barcodes that hold a handful of digits horizontally, QR codes encode text, URLs, contact cards, or Wi-Fi credentials across both horizontal and vertical modules—complete with three corner finder squares so phone cameras can detect orientation from any angle.
+A **QR (Quick Response) code** is a two-dimensional matrix barcode standardized under **ISO/IEC 18004**. Unlike 1D barcodes that store a few digits horizontally, QR codes encode URLs, plain text, vCards, or Wi-Fi credentials across both axes—complete with three corner finder patterns so smartphone cameras orient and decode them in milliseconds.
 
-## Static vs. Dynamic QR Codes: Why Privacy Matters
+## Static vs. Dynamic QR Codes Compared
 
-Many commercial generators wrap your destination URL inside their own tracking shortlink (a "dynamic" QR code). While convenient for marketing analytics, those codes stop working if the vendor goes down or puts scans behind a paid subscription.
+| Feature | Static QR Code | Dynamic QR Code (SaaS Shortlink) |
+| --- | --- | --- |
+| **Expiration** | Never expires | Breaks if subscription lapses or vendor shuts down |
+| **Privacy** | Zero third-party tracking redirects | Vendor logs every user scan & IP |
+| **Editable Target** | Fixed once printed | Redirect target can be edited later |
+| **Best Use Case** | Docs, product manuals, permanent URLs, Wi-Fi | Short-lived paid ad campaigns needing scan analytics |
 
-A **static QR code**, like those created by the [DevToolBox QR Code Generator](/tools/qr-code-generator), encodes your exact URL or text directly into the pattern. There is no intermediary redirect server, no tracking cookie, and **zero expiration date**.
+Create permanent, zero-tracking static codes locally in your browser with the [DevToolBox QR Code Generator](/tools/qr-code-generator).
 
-## Choosing the Right Error Correction Level
+## Choosing the Right Reed–Solomon Error Correction Level
 
-QR codes use Reed-Solomon error correction so damaged or partially obscured labels still scan reliably:
+| Level | Max Damage Recovery | Matrix Density | Recommended Use |
+| --- | --- | --- | --- |
+| **L** | ~7% | Lowest (easiest to scan small) | Clean digital screens & slide decks |
+| **M** | ~15% | Balanced (default) | Flyers, business cards, brochures |
+| **Q** | ~25% | Medium-high | Packaging, product labels, event badges |
+| **H** | ~30% | Highest | Outdoor signage, stickers, harsh environments |
 
-- **Level L (~7% recovery):** Produces the simplest, least dense pattern—great for clean digital screens.
-- **Level M (~15% recovery):** The best all-around default for flyers, slides, and business cards.
-- **Level Q (~25% recovery):** Recommended for packaging or labels exposed to wear.
-- **Level H (~30% recovery):** Best for outdoor signage or harsh environments.
+## Useful QR Payload Formats You Can Paste Directly
 
-## PNG vs. SVG Export
+\`\`\`text
+# 1. Clean HTTPS Website URL (keep short for lower module density)
+https://www.devtool.quest/tools
 
-- Choose **PNG** when pasting into slide decks, documents, or chat messages.
-- Choose **SVG** for print design, posters, or responsive websites—vector graphics scale to billboard dimensions with razor-sharp edges.
+# 2. Wi-Fi Auto-Join Payload (works on iOS & Android cameras)
+WIFI:T:WPA;S:OfficeGuest;P:StrongPass2026;;
 
-> Always maintain strong contrast between foreground and background colors (dark ink on a light background) and test your printed code with two different phone cameras before mass printing.`,
+# 3. Direct Email Composition
+mailto:support@devtool.quest?subject=Feedback
+\`\`\`
+
+If your destination URL includes query parameters with spaces or symbols, verify percent-encoding first with our [URL Encoder & Decoder](/tools/url-encoder-decoder).
+
+## Print & Contrast Checklist Before Mass Printing
+
+- **Maintain high contrast:** Always use a dark foreground on a light background; inverted light-on-dark QR codes fail on older camera apps.
+- **Preserve the quiet zone:** Keep an empty margin of at least 4 modules around all four sides so camera edge detection locks on cleanly.
+- **Export SVG for print, PNG for slides:** If you need to inline a tiny generated QR icon inside HTML/CSS, convert it cleanly with our [Base64 Image Converter](/tools/base64-image-converter).
+- **Test with two devices:** Always scan a printed proof on both iOS and Android before sending files to print.
+
+## Authoritative References
+
+- [ISO/IEC 18004 — QR Code Bar Code Symbology Specification](https://www.iso.org/standard/83389.html)
+- [Denso Wave — QR Code Standardization & Error Correction](https://www.qrcode.com/en/about/error_correction.html)`,
   },
   {
     slug: "how-to-generate-secure-passwords",
     title: "How to Generate Secure Passwords: Entropy, Length, and Safe Storage",
     seoTitle: "How to Generate Secure Passwords: Entropy Guide",
     excerpt:
-      "Understand why password length beats obscure character tricks, how cryptographic randomness works, and practical rules for account security.",
+      "Understand why password length beats obscure character tricks, how Web Crypto cryptographic randomness works, and how developers hash passwords safely.",
     seoDescription:
-      "Learn how password entropy works, why 16+ random characters beat leetspeak, and how Web Crypto generates secure passwords without server uploads.",
+      "Learn how password entropy is calculated, why 16+ random characters beat leetspeak, how Web Crypto avoids modulo bias, and how to hash passwords with Argon2id.",
     category: "Productivity & Security",
     categorySlug: "productivity-security",
     tags: ["Security", "Passwords", "Cryptography", "Privacy"],
     authorName: "Elena Novak",
     authorRole: "Security & Platform Architect",
     publishedAt: "2026-11-11",
-    updatedAt: "2026-12-19",
-    readingTimeMin: 6,
+    updatedAt: "2026-12-27",
+    readingTimeMin: 8,
     featured: true,
     relatedToolSlugs: ["password-generator", "sha-hash-generator", "uuid-generator", "base64-encoder-decoder"],
     relatedArticleSlugs: [
@@ -181,45 +331,93 @@ QR codes use Reed-Solomon error correction so damaged or partially obscured labe
       "common-programming-mistakes",
       "how-to-create-a-qr-code",
     ],
+    faqs: [
+      {
+        question: "Why is Math.random() unsafe for generating passwords or API tokens?",
+        answer:
+          "Math.random() is a non-cryptographic pseudorandom generator designed for speed, not unpredictability. Always use window.crypto.getRandomValues() in browsers or crypto.randomBytes() in Node.js.",
+      },
+      {
+        question: "How long should a strong password be in 2026?",
+        answer:
+          "At least 16 random characters (over 100 bits of entropy across mixed character sets) for important accounts, stored uniquely in a password manager and paired with MFA.",
+      },
+      {
+        question: "Should developers store user passwords using SHA-256?",
+        answer:
+          "No. Fast hashes like SHA-256 can be brute-forced at billions of guesses per second on GPUs. Always use a slow, memory-hard, salted password hashing algorithm such as Argon2id, scrypt, or bcrypt.",
+      },
+    ],
     content: `## Why Length and Unpredictability Beat Clever Substitutions
 
-Humans are notoriously predictable at inventing "complex" passwords. Swapping \`a\` for \`@\` or capitalizing the first letter and adding \`2026!\` at the end fools almost no modern password-cracking dictionary—attackers specifically encode common leetspeak rules into GPU cracking rigs.
+Humans are notoriously predictable at inventing "complex" passwords. Swapping \`a\` for \`@\` or capitalizing the first letter and adding \`2026!\` fools almost no modern password-cracking dictionary—attackers specifically encode common leetspeak rules into GPU cracking rigs.
 
-What actually resists brute-force and dictionary attacks is **entropy**: choosing characters uniformly at random from a large character pool over a generous length.
+What actually resists brute-force and dictionary attacks is **entropy**: choosing characters uniformly at random from a large pool over a generous length (\`Entropy = Length × log₂(PoolSize)\`).
 
-## Measuring Password Strength in Bits of Entropy
+## Password Strength & Entropy Reference Table
 
-Every additional random character multiplies the search space exponentially. With a 90-character pool (uppercase, lowercase, digits, symbols):
+| Length (91-Char Pool) | Entropy (Bits) | Resistance to Offline GPU Cracking | Recommended Use |
+| --- | --- | --- | --- |
+| **8 characters** | ~52 bits | Weak (crackable if hash leaks) | Avoid |
+| **12 characters** | ~78 bits | Moderate to Strong | Minimum for low-risk accounts |
+| **16 characters** | ~104 bits | Very Strong (practically infeasible) | Banking, cloud, email, admin panels |
+| **24+ characters** | ~156+ bits | Extreme | Master vault keys, database secrets |
 
-- **8 characters:** ~52 bits (weak against offline GPU cracking if a hash leaks)
-- **12 characters:** ~78 bits (solid for standard accounts)
-- **16+ characters:** ~104+ bits (practically infeasible to brute-force)
+Generate high-entropy credentials locally with our [Secure Password Generator](/tools/password-generator) (strictly ad-free and 100% browser-local).
 
-Generate high-entropy credentials locally in your browser using the [DevToolBox Password Generator](/tools/password-generator), which relies strictly on \`window.crypto.getRandomValues()\` with unbiased rejection sampling—never \`Math.random()\`.
+## Generating Unbiased Random Passwords in JavaScript (Incorrect vs. Corrected)
+
+\`\`\`javascript
+// INCORRECT: Math.random() is NOT cryptographically secure
+function insecureToken(len = 16) {
+  const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  return Array.from({ length: len }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+}
+
+// CORRECT: Web Crypto with rejection sampling to eliminate modulo bias
+function securePassword(length = 16, charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*") {
+  const maxValid = Math.floor(256 / charset.length) * charset.length;
+  const result = [];
+  const buf = new Uint8Array(1);
+  while (result.length < length) {
+    crypto.getRandomValues(buf);
+    if (buf[0] < maxValid) {
+      result.push(charset[buf[0] % charset.length]);
+    }
+  }
+  return result.join("");
+}
+\`\`\`
 
 ## Four Practical Rules for Everyday Security
 
-1. **Never reuse passwords across sites:** If one small forum suffers a data breach, attackers replay those exact email/password pairs against banks and cloud accounts (credential stuffing).
-2. **Use a dedicated password manager:** You only need to memorize one strong master passphrase; let your password manager store unique 16–24 character passwords everywhere else.
-3. **Enable Multi-Factor Authentication (MFA):** Hardware security keys or authenticator apps block attackers even if a password is leaked via phishing.
-4. **Developers: hash passwords server-side with Argon2id or bcrypt:** Never store plaintext or Base64-encoded passwords in a database.`,
+1. **Never reuse passwords across sites:** Credential stuffing replays leaked email/password pairs from minor breaches against cloud and financial accounts.
+2. **Use a dedicated password manager:** Memorize one strong master passphrase and let your manager generate and autofill unique 16–24 character passwords everywhere else.
+3. **Enable Multi-Factor Authentication (MFA):** Passkeys, hardware security keys, or TOTP apps stop attackers even if a password leaks.
+4. **Developers — hash with Argon2id or bcrypt, not bare SHA-256 or Base64:** Use our [SHA Hash Generator](/tools/sha-hash-generator) only for checksums and integrity verification, never bare password storage, and never treat [Base64 Encoding](/blog/base64-encoding-explained) as encryption.
+
+## Authoritative References
+
+- [NIST SP 800-63B — Digital Identity Guidelines (Memorized Secrets)](https://pages.nist.gov/800-63-3/sp800-63b.html)
+- [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [MDN Web Docs — Crypto.getRandomValues()](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)`,
   },
   {
     slug: "introduction-to-git-and-github",
     title: "Introduction to Git and GitHub: Commits, Branches, and Pull Requests",
-    seoTitle: "Git and GitHub for Beginners: Commits & PRs",
+    seoTitle: "Git and GitHub for Beginners: Commits, Branches & PRs",
     excerpt:
-      "Get comfortable with distributed version control—staging changes, writing clean commits, branching safely, and collaborating with GitHub pull requests.",
+      "Get comfortable with distributed version control—staging changes, writing clean commits, branching safely, resolving diffs, and collaborating with GitHub pull requests.",
     seoDescription:
-      "Learn Git and GitHub fundamentals: staging files, writing clean commits, branching safely, diffing changes, and opening pull requests.",
+      "Learn Git and GitHub fundamentals with practical CLI commands: init, status, commit, branching, pull requests, .gitignore security, and diff best practices.",
     category: "Developer Craft & Productivity",
     categorySlug: "developer-craft-productivity",
     tags: ["Git", "GitHub", "Version Control", "Workflow"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-11-14",
-    updatedAt: "2026-12-19",
-    readingTimeMin: 7,
+    updatedAt: "2026-12-27",
+    readingTimeMin: 8,
     featured: false,
     relatedToolSlugs: ["text-diff-checker", "markdown-previewer", "uuid-generator", "json-formatter"],
     relatedArticleSlugs: [
@@ -227,38 +425,66 @@ Generate high-entropy credentials locally in your browser using the [DevToolBox 
       "programming-productivity-tips",
       "common-programming-mistakes",
     ],
-    content: `## Git vs. GitHub: Knowing the Difference
+    faqs: [
+      {
+        question: "What is the difference between git pull and git fetch?",
+        answer:
+          "git fetch downloads new commits and branch metadata from the remote repository without modifying your local working files. git pull runs git fetch followed immediately by a merge (or rebase) into your current branch.",
+      },
+      {
+        question: "What should never be committed to a Git repository?",
+        answer:
+          "Never commit .env files containing API keys or database passwords, private SSH keys, build output folders (.next, dist), or node_modules. Add them to .gitignore before your very first commit.",
+      },
+      {
+        question: "How do I undo my last commit safely without losing my code changes?",
+        answer:
+          "Run git reset --soft HEAD~1 to move the branch pointer back one commit while keeping all your file edits staged in the index.",
+      },
+    ],
+    content: `## Git vs. GitHub: Understanding the Difference
 
-New developers often treat Git and GitHub as synonyms, but they play distinct roles:
+New developers often treat Git and GitHub as synonyms, but they play distinct roles in modern software engineering:
 
-- **Git** is the distributed version control tool running locally on your computer that tracks file snapshots (commits) over time.
-- **GitHub** (along with GitLab and Bitbucket) is a cloud hosting platform built around Git repositories that adds pull requests, code review, issue tracking, and automated CI/CD workflows.
+| Aspect | Git | GitHub |
+| --- | --- | --- |
+| **What It Is** | Distributed version control CLI running locally | Cloud platform hosting Git repositories |
+| **Works Offline?** | Yes (commits, branches, diffs run locally) | Requires internet for push, pull requests, CI/CD |
+| **Core Features** | Commits, branches, merges, tags, history | Pull requests, code review, Actions CI, Issues |
 
 ## Essential Everyday Git Commands
 
 \`\`\`bash
-# Initialize a new repository or inspect current state
-git init
+# 1. Inspect working tree and staged changes
 git status
+git diff
 
-# Stage modified files and record a snapshot
-git add src/
-git commit -m "Add JSON validation diagnostics"
+# 2. Create and switch to a clean feature branch
+git switch -c feat/markdown-preview
 
-# Create and switch to a feature branch
-git checkout -b feat/markdown-preview
+# 3. Stage specific files and record an atomic commit
+git add src/components/MarkdownPreview.tsx
+git commit -m "Add sanitized Markdown preview component"
 
-# Push branch to remote origin
+# 4. Push branch to origin and open a Pull Request
 git push -u origin feat/markdown-preview
 \`\`\`
 
-## Writing Commits Future-You Will Thank You For
+## Writing Commits and Pull Requests Teammates Appreciate
 
-Keep each commit focused on one logical change, and write imperative commit subjects that explain *why* or *what* changed (e.g., \`Fix UTC offset in age calculator\` instead of \`updates\`). Never commit \`.env\` secrets, API keys, or \`node_modules/\`—list them in \`.gitignore\` from commit zero.
+- **Keep commits atomic:** One logical change per commit makes \`git revert\` and \`git bisect\` effortless.
+- **Write imperative subjects:** Prefer \`Fix UTC offset in age calculator\` over \`updates\` or \`fixed bug\`.
+- **Inspect diffs before committing:** Compare config or JSON revisions quickly with our [Text Diff Checker](/tools/text-diff-checker) and keep JSON files consistently indented with the [JSON Formatter](/tools/json-formatter).
+- **Guard secrets in \`.gitignore\`:** Exclude \`.env\`, \`.env.local\`, and \`node_modules/\` from commit zero.
 
 ## Documenting Repositories with Clean Markdown
 
-Every strong repository starts with an informative \`README.md\` explaining setup steps, environment variables, and architecture. Preview your README formatting cleanly before pushing with our [Markdown Previewer](/tools/markdown-previewer).`,
+Every strong repository begins with a clear \`README.md\` explaining setup commands, required environment variables, and architecture. Preview tables, code blocks, and headings locally before pushing using our [Markdown Previewer](/tools/markdown-previewer).
+
+## Authoritative References
+
+- [Pro Git Book (Official Free Reference)](https://git-scm.com/book/en/v2)
+- [GitHub Docs — Pull Requests & Collaborative Workflow](https://docs.github.com/en/pull-requests)`,
   },
   {
     slug: "how-to-improve-website-performance",
@@ -380,19 +606,19 @@ Combine content-hashed filenames with \`Cache-Control: public, max-age=31536000,
   {
     slug: "introduction-to-sql",
     title: "Introduction to SQL: Queries, Joins, Indexes, and Safe Parameterization",
-    seoTitle: "Introduction to SQL: Queries, Joins & Indexes",
+    seoTitle: "Introduction to SQL: Queries, Joins & Indexes Guide",
     excerpt:
-      "Learn relational database basics—SELECT, WHERE, JOIN, GROUP BY, primary keys, and why parameterized queries prevent SQL injection.",
+      "Learn relational database fundamentals—SELECT, WHERE, JOIN, GROUP BY, UUID vs integer primary keys, B-tree indexes, and preventing SQL injection.",
     seoDescription:
-      "Learn SQL fundamentals with PostgreSQL examples: SELECT, WHERE, JOIN, GROUP BY, UUID primary keys, B-tree indexes, and preventing SQL injection.",
+      "Learn SQL fundamentals with PostgreSQL examples: SELECT, INNER vs LEFT JOIN, GROUP BY, B-tree indexes, UUID primary keys, and parameterized queries.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
     tags: ["SQL", "PostgreSQL", "Databases", "Backend"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-11-20",
-    updatedAt: "2026-12-19",
-    readingTimeMin: 7,
+    updatedAt: "2026-12-27",
+    readingTimeMin: 8,
     featured: false,
     relatedToolSlugs: ["uuid-generator", "csv-to-json", "json-to-csv", "case-converter"],
     relatedArticleSlugs: [
@@ -400,9 +626,26 @@ Combine content-hashed filenames with \`Cache-Control: public, max-age=31536000,
       "common-programming-mistakes",
       "what-is-rest-api",
     ],
+    faqs: [
+      {
+        question: "What is the difference between INNER JOIN and LEFT JOIN in SQL?",
+        answer:
+          "INNER JOIN returns only rows that have matching keys in both tables. LEFT JOIN returns every row from the left table, filling unmatched right-table columns with NULL.",
+      },
+      {
+        question: "Why do parameterized queries prevent SQL injection?",
+        answer:
+          "Parameterized queries transmit the SQL statement template and user values separately to the database engine so user input is always treated as literal data, never executable SQL syntax.",
+      },
+      {
+        question: "When should I add a database index?",
+        answer:
+          "Add indexes on columns frequently used in WHERE filters, JOIN keys, and ORDER BY clauses on large tables—avoid over-indexing rarely queried columns because every index adds write overhead.",
+      },
+    ],
     content: `## Why Relational Databases and SQL Endure
 
-Decades after its creation, **SQL (Structured Query Language)** remains the backbone of PostgreSQL, MySQL, and SQLite. Relational databases organize data into strongly typed tables connected by foreign keys, guaranteeing ACID transactions so financial records, user accounts, and inventory counts stay consistent under concurrent writes.
+Decades after its creation, **SQL (Structured Query Language)** remains the backbone of PostgreSQL, MySQL, and SQLite. Relational databases organize data into strongly typed tables connected by foreign keys, guaranteeing **ACID** transactions so financial records, user accounts, and inventory counts stay consistent under concurrent writes.
 
 ## Core Queries You Will Write Every Week
 
@@ -414,41 +657,65 @@ WHERE published = true
 ORDER BY published_at DESC
 LIMIT 10;
 
--- Aggregate article counts per category with JOIN
+-- Aggregate article counts per category with LEFT JOIN
 SELECT c.name, COUNT(a.id) AS article_count
 FROM article_categories c
 LEFT JOIN articles a ON a.category_id = c.id
-GROUP BY c.id, c.name;
+GROUP BY c.id, c.name
+ORDER BY article_count DESC;
 \`\`\`
+
+## SQL JOIN Types Compared
+
+| JOIN Type | Rows Returned | Typical Use Case |
+| --- | --- | --- |
+| **INNER JOIN** | Only rows matching in both tables | Orders with valid customer records |
+| **LEFT JOIN** | All rows from left table + matching right rows (\`NULL\` if none) | All categories including those with 0 articles |
+| **RIGHT JOIN** | All rows from right table + matching left rows | Mirror of \`LEFT JOIN\` (usually rewritten as \`LEFT JOIN\`) |
+| **FULL OUTER JOIN** | All rows from both tables, matched where possible | Reconciling two datasets for missing records |
 
 ## Primary Keys: Auto-Increment vs. UUIDs
 
-Tables can identify rows with sequential integers (\`BIGSERIAL\`) or globally unique 128-bit identifiers (**UUIDs**). UUIDs prevent ID enumeration in public URLs and simplify merging records across distributed services (generate test IDs anytime with our [UUID Generator](/tools/uuid-generator)).
+Tables identify rows with sequential integers (\`BIGSERIAL\`) or globally unique 128-bit **UUIDs**. UUIDs prevent ID enumeration in public REST URLs and simplify merging records across distributed services—generate RFC 4122 test IDs locally with our [UUID Generator](/tools/uuid-generator), and convert SQL CSV exports cleanly with our [CSV to JSON Converter](/tools/csv-to-json) or [JSON to CSV Converter](/tools/json-to-csv).
 
-## Indexes and Query Speed
+## Indexes & Query Speed
 
-Without an index, \`WHERE slug = '...'\` forces PostgreSQL to scan every row in the table. Adding an index on frequently filtered columns turns linear scans into millisecond B-tree lookups.
+Without an index, \`WHERE slug = 'what-is-rest-api'\` forces PostgreSQL to scan every row sequentially. Adding a B-tree index (\`CREATE INDEX idx_articles_slug ON articles (slug);\`) turns linear table scans into sub-millisecond lookups. Standardize \`snake_case\` column names with our [Case Converter](/tools/case-converter).
 
-## Preventing SQL Injection Forever
+## Preventing SQL Injection (Incorrect vs. Corrected)
 
-> Never concatenate user input into raw SQL strings. Always use parameterized queries or a type-safe ORM like Prisma, which binds parameters separately from SQL syntax.`,
+\`\`\`typescript
+// INCORRECT: vulnerable to SQL injection via string concatenation
+const unsafeQuery = \`SELECT * FROM users WHERE email = '\${userEmail}'\`;
+
+// CORRECT: parameterized query binds user input safely as data
+const safeResult = await db.query(
+  "SELECT id, email FROM users WHERE email = $1",
+  [userEmail]
+);
+\`\`\`
+
+## Authoritative References
+
+- [PostgreSQL Official Documentation — The SQL Language](https://www.postgresql.org/docs/current/sql.html)
+- [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)`,
   },
   {
     slug: "programming-productivity-tips",
     title: "Programming Productivity Tips: Focus, Tooling, and Sustainable Habits",
-    seoTitle: "Programming Productivity Tips for Developers",
+    seoTitle: "Programming Productivity Tips for Software Developers",
     excerpt:
-      "Practical ways software engineers protect deep focus, automate repetitive text chores, write clearer specs, and avoid burnout.",
+      "Practical ways software engineers protect deep focus, automate repetitive text and cron chores, ship smaller pull requests, and avoid burnout.",
     seoDescription:
-      "Practical programming productivity tips: protect deep focus, automate text cleanup, schedule cron jobs cleanly, and ship smaller pull requests.",
+      "Actionable programming productivity tips for developers: protect deep-work blocks, automate text & diff chores, verify cron schedules, and ship smaller PRs.",
     category: "Developer Craft & Productivity",
     categorySlug: "developer-craft-productivity",
     tags: ["Productivity", "Workflow", "Engineering", "Career"],
     authorName: "Clara Osei",
     authorRole: "Principal Frontend Engineer",
     publishedAt: "2026-11-23",
-    updatedAt: "2026-12-19",
-    readingTimeMin: 6,
+    updatedAt: "2026-12-27",
+    readingTimeMin: 7,
     featured: false,
     relatedToolSlugs: [
       "percentage-calculator",
@@ -462,28 +729,46 @@ Without an index, \`WHERE slug = '...'\` forces PostgreSQL to scan every row in 
       "common-programming-mistakes",
       "introduction-to-git-and-github",
     ],
+    faqs: [
+      {
+        question: "What is the single biggest drain on developer productivity?",
+        answer:
+          "Frequent context switching from chat notifications, unplanned meetings, and oversized pull requests. Protecting uninterrupted 90-minute focus blocks typically yields larger output gains than working longer hours.",
+      },
+      {
+        question: "How large should a pull request be for fast code reviews?",
+        answer:
+          "Aim for 100–250 lines of focused, cohesive changes per PR. Small pull requests receive thorough reviews in minutes rather than sitting unreviewed for days.",
+      },
+    ],
     content: `## Productivity Is About Clarity, Not Typing Speed
 
-Writing great software is mostly reading code, clarifying requirements, and testing edge cases. Typing faster rarely ships features sooner—reducing context switches and eliminating friction does.
+Writing reliable software is mostly reading existing code, clarifying edge cases, and verifying behavior. Typing faster rarely ships features sooner—reducing context switches and eliminating repetitive friction does.
 
-## 1. Batch Interruptions and Protect Deep-Work Blocks
+## Everyday Friction vs. High-Leverage Engineering Habits
 
-Checking Slack or email every five minutes fragments working memory. Reserve dedicated 90-minute blocks with notifications silenced for complex architecture or debugging tasks, and batch communication windows afterward.
+| Common Bottleneck | Better Engineering Habit | Helper Utility |
+| --- | --- | --- |
+| Manually cleaning duplicate log/CSV rows | One-click order-preserving deduplication | [Duplicate Line Remover](/tools/duplicate-line-remover) |
+| Guessing UTC cron syntax before deploy | Preview next 5 UTC & local run times | [Cron Expression Generator](/tools/cron-expression-generator) |
+| Eyeballing config or JSON changes | Line-by-line LCS diff check | [Text Diff Checker](/tools/text-diff-checker) |
+| Rough sprint day estimates | Exact Mon–Fri business day calculation | [Date Difference Calculator](/tools/date-difference-calculator) |
+| Checking latency or bundle reductions | Instant percentage change formulas | [Percentage Calculator](/tools/percentage-calculator) |
 
-## 2. Automate Repetitive Cleanup Tasks
+## 1. Batch Interruptions and Protect 90-Minute Deep-Work Blocks
 
-Whenever you find yourself manually alphabetizing imports, stripping duplicate log lines, or reformatting JSON snippets by hand, reach for fast single-purpose utilities:
+Checking Slack or email every five minutes fragments working memory—it often takes 15–20 minutes to rebuild a mental model of a complex bug. Silence notifications during two 90-minute focus blocks per day and batch messages between blocks.
 
-- Clean up duplicated exports with the [Duplicate Line Remover](/tools/duplicate-line-remover).
-- Organize config lists with the [Text Sorter](/tools/text-sorter).
-- Plan realistic sprint timelines with the [Date Difference Calculator](/tools/date-difference-calculator).
+## 2. Ship Smaller, Easier-to-Review Pull Requests
 
-## 3. Write Smaller Pull Requests
+A 150-line pull request gets thoughtful review in 10 minutes. A 2,000-line pull request sits untouched for days and hides subtle regressions. Separate mechanical refactors from behavioral feature changes (see our [Git and GitHub Guide](/blog/introduction-to-git-and-github)).
 
-A 150-line pull request gets thoughtful review in 10 minutes. A 2,000-line pull request sits untouched for days and hides subtle bugs. Split refactors from feature additions whenever possible.
+## 3. Automate Repetitive Cleanup & Verification
 
-## 4. Leave Breadcrumbs Before Stopping for the Day
+Whenever you catch yourself manually sorting imports, stripping duplicate lines, or checking a percentage reduction by hand, offload it to fast browser-local tools like our [Text Sorter](/tools/text-sorter), [Duplicate Line Remover](/tools/duplicate-line-remover), and [Percentage Calculator](/tools/percentage-calculator).
 
-End each work session by writing a two-line note or a failing unit test describing the very next step. You will resume in seconds the next morning instead of spending half an hour reloading context.`,
+## 4. Leave Breadcrumbs Before Ending Your Day
+
+Before closing your editor, write a two-line note or a single failing unit test describing the exact next step. You will resume in 30 seconds the next morning instead of spending half an hour reloading context.`,
   },
 ];

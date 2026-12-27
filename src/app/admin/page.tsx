@@ -10,6 +10,7 @@ export const metadata = buildMetadata({
   description: "Administrative content and platform configuration dashboard.",
   path: "/admin",
   noIndex: true,
+  noFollow: true,
 });
 
 export default function AdminPage() {

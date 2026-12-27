@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Check, Copy, Download, RotateCcw, Sparkles, Trash2 } from "lucide-react";
 import { cn, downloadTextFile } from "@/lib/utils";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 interface ToolActionBarProps {
   output?: string;
@@ -26,9 +28,11 @@ export function ToolActionBar({
   extraActions,
 }: ToolActionBarProps) {
   const [copied, setCopied] = useState(false);
+  const pathname = usePathname() || "";
 
   const handleCopy = async () => {
     if (!output) return;
+    trackAnalyticsEvent("tool_copy", { page_path: pathname });
     try {
       await navigator.clipboard.writeText(output);
       setCopied(true);
@@ -93,7 +97,14 @@ export function ToolActionBar({
         {downloadFilename && (
           <button
             type="button"
-            onClick={() => output && downloadTextFile(output, downloadFilename, downloadMimeType)}
+            onClick={() => {
+              if (!output) return;
+              trackAnalyticsEvent("tool_download", {
+                page_path: pathname,
+                file_ext: downloadFilename.split(".").pop() || "txt",
+              });
+              downloadTextFile(output, downloadFilename, downloadMimeType);
+            }}
             disabled={!output}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.98]",

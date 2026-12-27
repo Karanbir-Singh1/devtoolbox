@@ -41,7 +41,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: buildSitemapUrl(baseUrl, "/cookie-policy"), lastModified: fallbackDate, changeFrequency: "monthly", priority: 0.4 },
     { url: buildSitemapUrl(baseUrl, "/terms"), lastModified: fallbackDate, changeFrequency: "monthly", priority: 0.4 },
     { url: buildSitemapUrl(baseUrl, "/disclaimer"), lastModified: fallbackDate, changeFrequency: "monthly", priority: 0.4 },
-    { url: buildSitemapUrl(baseUrl, "/sitemap"), lastModified: fallbackDate, changeFrequency: "weekly", priority: 0.4 },
   ];
 
   const toolRoutes: MetadataRoute.Sitemap = tools

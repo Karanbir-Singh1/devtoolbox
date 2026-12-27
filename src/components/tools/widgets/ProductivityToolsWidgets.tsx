@@ -428,6 +428,13 @@ export function PercentageCalculatorWidget() {
   const [adjustPct, setAdjustPct] = useState("20");
   const [adjustDir, setAdjustDir] = useState<"decrease" | "increase">("decrease");
 
+  const [revFinal, setRevFinal] = useState("200");
+  const [revPct, setRevPct] = useState("20");
+  const [revDir, setRevDir] = useState<"decrease" | "increase">("decrease");
+
+  const [diffA, setDiffA] = useState("80");
+  const [diffB, setDiffB] = useState("100");
+
   const mode1 = useMemo(() => {
     const a = Number(pctA);
     const b = Number(valB);
@@ -480,12 +487,52 @@ export function PercentageCalculatorWidget() {
     };
   }, [adjustDir, adjustPct, baseAmount]);
 
+  const mode5 = useMemo(() => {
+    const finalV = Number(revFinal);
+    const pct = Number(revPct);
+    if (revFinal === "" || revPct === "" || Number.isNaN(finalV) || Number.isNaN(pct)) {
+      return null;
+    }
+    const factor = revDir === "increase" ? 1 + pct / 100 : 1 - pct / 100;
+    if (factor === 0) {
+      return { error: "Factor cannot be zero (e.g., 100% discount leaves no recoverable base)." };
+    }
+    const original = finalV / factor;
+    return {
+      result: Number(original.toFixed(4)),
+      formula: `${finalV} ÷ (1 ${revDir === "increase" ? "+" : "-"} ${pct}/100) = ${Number(original.toFixed(4))}`,
+    };
+  }, [revDir, revFinal, revPct]);
+
+  const mode6 = useMemo(() => {
+    const a = Number(diffA);
+    const b = Number(diffB);
+    if (diffA === "" || diffB === "" || Number.isNaN(a) || Number.isNaN(b)) {
+      return null;
+    }
+    const avg = (Math.abs(a) + Math.abs(b)) / 2;
+    if (avg === 0) {
+      return { error: "Both values cannot be zero." };
+    }
+    const pctDiff = (Math.abs(a - b) / avg) * 100;
+    return {
+      result: `${Number(pctDiff.toFixed(4))}%`,
+      formula: `(|${a} - ${b}| ÷ ((|${a}| + |${b}|) ÷ 2)) × 100 = ${Number(pctDiff.toFixed(4))}%`,
+    };
+  }, [diffA, diffB]);
+
   const summaryText = [
     mode1 ? `${pctA}% of ${valB} = ${mode1.result}` : "",
     mode2 && "result" in mode2 ? `${partX} is ${mode2.result} of ${wholeY}` : "",
     mode3 && "result" in mode3 ? `Change from ${fromVal} to ${toVal}: ${mode3.result}` : "",
     mode4
       ? `${baseAmount} ${adjustDir === "increase" ? "+" : "-"} ${adjustPct}% = ${mode4.result}`
+      : "",
+    mode5 && "result" in mode5
+      ? `Original before ${revPct}% ${revDir} to ${revFinal}: ${mode5.result}`
+      : "",
+    mode6 && "result" in mode6
+      ? `Percentage difference between ${diffA} and ${diffB}: ${mode6.result}`
       : "",
   ]
     .filter(Boolean)
@@ -671,6 +718,80 @@ export function PercentageCalculatorWidget() {
             <p className="text-xs text-muted-foreground font-mono">
               {mode4.formula} ({adjustDir === "decrease" ? "Saved" : "Added"}: {mode4.delta})
             </p>
+          )}
+        </div>
+
+        <div className="rounded-xl border border-border bg-secondary/40 p-4 space-y-3">
+          <h3 className="text-sm font-semibold text-foreground">
+            5. Reverse Percentage (Find Original Value Before Discount or Tax)
+          </h3>
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span>Final value</span>
+            <input
+              type="number"
+              aria-label="Final value after percentage change"
+              value={revFinal}
+              onChange={(e) => setRevFinal(e.target.value)}
+              className="w-24 rounded-md border border-border bg-card px-3 py-1.5 text-sm"
+            />
+            <span>after a</span>
+            <input
+              type="number"
+              aria-label="Reverse percentage rate"
+              value={revPct}
+              onChange={(e) => setRevPct(e.target.value)}
+              className="w-20 rounded-md border border-border bg-card px-3 py-1.5 text-sm"
+            />
+            <span>%</span>
+            <select
+              aria-label="Reverse direction"
+              value={revDir}
+              onChange={(e) => setRevDir(e.target.value as "decrease" | "increase")}
+              className="rounded-md border border-border bg-card px-2.5 py-1.5 text-sm"
+            >
+              <option value="decrease">discount (−)</option>
+              <option value="increase">tax / increase (+)</option>
+            </select>
+            <span>→ Original =</span>
+            <strong className="rounded-md bg-primary/10 px-3 py-1.5 text-primary">
+              {mode5 && "result" in mode5 ? mode5.result : "—"}
+            </strong>
+          </div>
+          {mode5 && "error" in mode5 && <p className="text-xs text-destructive">{mode5.error}</p>}
+          {mode5 && "formula" in mode5 && (
+            <p className="text-xs text-muted-foreground font-mono">{mode5.formula}</p>
+          )}
+        </div>
+
+        <div className="rounded-xl border border-border bg-secondary/40 p-4 space-y-3">
+          <h3 className="text-sm font-semibold text-foreground">
+            6. Percentage Difference Between Two Values
+          </h3>
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span>Between</span>
+            <input
+              type="number"
+              aria-label="First value A"
+              value={diffA}
+              onChange={(e) => setDiffA(e.target.value)}
+              className="w-24 rounded-md border border-border bg-card px-3 py-1.5 text-sm"
+            />
+            <span>and</span>
+            <input
+              type="number"
+              aria-label="Second value B"
+              value={diffB}
+              onChange={(e) => setDiffB(e.target.value)}
+              className="w-24 rounded-md border border-border bg-card px-3 py-1.5 text-sm"
+            />
+            <span>=</span>
+            <strong className="rounded-md bg-primary/10 px-3 py-1.5 text-primary">
+              {mode6 && "result" in mode6 ? mode6.result : "—"}
+            </strong>
+          </div>
+          {mode6 && "error" in mode6 && <p className="text-xs text-destructive">{mode6.error}</p>}
+          {mode6 && "formula" in mode6 && (
+            <p className="text-xs text-muted-foreground font-mono">{mode6.formula}</p>
           )}
         </div>
       </div>

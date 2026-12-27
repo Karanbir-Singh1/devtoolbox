@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import dynamic from "next/dynamic";
 import { ShieldCheck, Terminal } from "lucide-react";
 import type { ToolDefinition } from "@/types/tool";
 import { useRecordRecentTool } from "@/components/tools/RecentlyUsedTools";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 function WidgetSkeleton() {
   return (
@@ -159,6 +160,13 @@ const HtmlEntityWidget = dynamic(
 
 export function ToolWorkbench({ tool }: { tool: ToolDefinition }) {
   useRecordRecentTool(tool.slug);
+
+  useEffect(() => {
+    trackAnalyticsEvent("tool_open", {
+      tool_slug: tool.slug,
+      tool_category: tool.category,
+    });
+  }, [tool.category, tool.slug]);
 
   const renderWidget = () => {
     switch (tool.slug) {

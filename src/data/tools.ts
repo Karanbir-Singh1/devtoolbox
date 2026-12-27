@@ -84,12 +84,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "json-validator",
     name: "JSON Validator",
-    seoTitle: "Validate JSON Online — Free JSON Syntax Checker",
+    seoTitle: "Free Online JSON Validator & Error Checker",
     shortDescription: "Validate JSON syntax with line and column error diagnostics plus structure summary.",
     description:
       "Check whether a JSON document conforms to RFC 8259 syntax rules, inspect line and column error locations, and view key, depth, and byte statistics.",
     seoDescription:
-      "Validate JSON online against RFC 8259 syntax rules with exact line and column errors. Catch trailing commas, missing quotes, and structural issues locally.",
+      "Validate JSON online free against RFC 8259 syntax rules with exact line and column error diagnostics. Catch trailing commas, missing quotes, and invalid escapes locally.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "CheckCircle2",
@@ -169,12 +169,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "url-encoder-decoder",
     name: "URL Encoder & Decoder",
-    seoTitle: "URL Encoder & Decoder — Percent Encoding Tool",
+    seoTitle: "URL Encoder & Decoder – Percent-Encode Online",
     shortDescription: "Percent-encode query parameters or decode complex URLs with query inspection.",
     description:
       "Safely encode or decode URLs and query string components using standard RFC 3986 percent-encoding, with automatic query parameter breakdown.",
     seoDescription:
-      "Encode and decode URLs and query parameters online using RFC 3986 percent-encoding. Switch between encodeURIComponent and encodeURI with live query parsing.",
+      "Percent-encode and decode URLs and query strings online using RFC 3986 rules. Compare JavaScript encodeURIComponent vs encodeURI with live parameter parsing.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Link2",
@@ -206,12 +206,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "html-formatter",
     name: "HTML Formatter",
-    seoTitle: "HTML Formatter Online — Beautify & Minify HTML",
+    seoTitle: "Free HTML Formatter & Beautifier Online",
     shortDescription: "Pretty-print messy HTML markup with clean indentation or minify it for production.",
     description:
       "Cleanly indent nested HTML tags, preserve void elements, or compress HTML markup into a compact string directly in your browser.",
     seoDescription:
-      "Format and beautify messy HTML online free with 2- or 4-space indentation, HTML5 void-tag support, and one-click HTML minification directly in your browser.",
+      "Free online HTML formatter and beautifier with 2- or 4-space indentation, HTML5 void-element support, and one-click HTML minification locally in your browser.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "Code2",
@@ -244,12 +244,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "css-minifier",
     name: "CSS Minifier & Beautifier",
-    seoTitle: "Minify CSS Online — Free Minifier & Beautifier",
+    seoTitle: "CSS Minifier – Compress CSS Online for Free",
     shortDescription: "Compress stylesheets or beautify minified CSS with calc() protection and byte stats.",
     description:
       "Minify CSS by removing comments and redundant whitespace while preserving strings and calc() operators, or beautify compact stylesheets with 2- or 4-space indentation.",
     seoDescription:
-      "Minify CSS online free with instant byte-size savings. Strip comments and whitespace while keeping calc() and CSS variables intact, or beautify compact CSS.",
+      "Compress and minify CSS online for free with instant byte-size savings. Strip comments and whitespace while preserving calc() and CSS variables, or beautify CSS.",
     category: "developer",
     categoryLabel: "Developer Tools",
     iconName: "FileCode2",
@@ -752,16 +752,25 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "percentage-calculator",
     name: "Percentage Calculator",
-    seoTitle: "Percentage Calculator — % Of, Change & Finder",
-    shortDescription: "Compute percentages, percentage share, and percentage change with step-by-step math.",
+    seoTitle: "Percentage Calculator Online – Free & Instant",
+    shortDescription: "Compute percentages, percentage change, reverse percentages, and percentage difference.",
     description:
-      "Solve everyday percentage problems cleanly: find X% of Y, determine what percentage X is of Y, calculate percentage increase or decrease, and apply discounts or markups.",
+      "Solve every percentage problem online: find X% of Y, what percent X is of Y, percentage increase/decrease, discounts/markups, reverse percentage, and percentage difference.",
     seoDescription:
-      "Free online percentage calculator with step-by-step formulas. Find X% of a number, exam marks percentage, discounts, and percentage increase or decrease.",
+      "Free online percentage calculator with instant formulas. Compute X% of a number, percentage increase/decrease, reverse percentages, discounts, and % difference.",
     category: "productivity",
     categoryLabel: "Productivity Tools",
     iconName: "Percent",
-    keywords: ["percentage calculator", "percentage finder", "percent", "percentage increase", "percentage decrease", "discount", "marks percentage"],
+    keywords: [
+      "percentage calculator",
+      "percentage calculator online",
+      "percent calculator",
+      "percentage finder",
+      "percentage increase",
+      "percentage decrease",
+      "reverse percentage calculator",
+      "percentage difference",
+    ],
     supportsDownload: false,
     exampleInput: "20% of 250 = 50",
     instructions: [
@@ -789,6 +798,14 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "How do I calculate a final price after a percentage discount?",
         answer: "Multiply the original price by (1 − Discount% ÷ 100). For example, 20% off $250 is $250 × 0.80 = $200 (saving $50). Use Mode 4 above to calculate discounts and markups instantly.",
+      },
+      {
+        question: "How does reverse percentage calculation work?",
+        answer: "Divide the final value by (1 − P/100) for a discount or (1 + P/100) for a tax/increase. For example, if a jacket costs $200 after 20% off, the original price was $200 ÷ 0.80 = $250.",
+      },
+      {
+        question: "What is the difference between percentage change and percentage difference?",
+        answer: "Percentage change is directional from an original value to a new value: ((New − Old) ÷ |Old|) × 100. Percentage difference is symmetric between two unordered values: (|A − B| ÷ ((|A| + |B|) ÷ 2)) × 100.",
       },
     ],
     relatedToolSlugs: ["unit-converter", "age-calculator", "date-difference-calculator"],

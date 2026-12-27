@@ -77,8 +77,13 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/tools/regex-tester" className="transition-colors hover:text-primary">
-                  Regex Tester
+                <Link href="/tools/html-formatter" className="transition-colors hover:text-primary">
+                  HTML Formatter
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/url-encoder-decoder" className="transition-colors hover:text-primary">
+                  URL Encoder &amp; Decoder
                 </Link>
               </li>
               <li>
@@ -123,6 +128,22 @@ export function SiteFooter() {
                   className="transition-colors hover:text-primary"
                 >
                   How to Validate JSON
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog/html-vs-css-vs-javascript"
+                  className="transition-colors hover:text-primary"
+                >
+                  HTML vs CSS vs JavaScript
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog/how-url-encoding-works"
+                  className="transition-colors hover:text-primary"
+                >
+                  Percent-Encoding Guide
                 </Link>
               </li>
               <li>

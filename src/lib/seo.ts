@@ -12,6 +12,7 @@ interface BuildMetadataOptions {
   authors?: string[];
   tags?: string[];
   noIndex?: boolean;
+  noFollow?: boolean;
 }
 
 export function buildMetadata({
@@ -25,6 +26,7 @@ export function buildMetadata({
   authors,
   tags,
   noIndex = false,
+  noFollow = false,
 }: BuildMetadataOptions): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = `${siteConfig.url}${normalizedPath === "/" ? "/" : normalizedPath}`;
@@ -37,7 +39,7 @@ export function buildMetadata({
       canonical: canonicalUrl,
     },
     robots: noIndex
-      ? { index: false, follow: false }
+      ? { index: false, follow: !noFollow }
       : {
           index: true,
           follow: true,
@@ -153,7 +155,7 @@ export function buildWebApplicationJsonLd(options: {
 
   return {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": ["WebApplication", "SoftwareApplication"],
     "@id": `${siteConfig.url}/tools/${options.slug}#webapp`,
     name: options.name,
     description: options.description,

@@ -48,7 +48,7 @@ export function ArticleTemplate({
 
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": ["Article", "BlogPosting"],
     headline: article.title,
     description: article.seoDescription || article.excerpt,
     articleSection: article.category,

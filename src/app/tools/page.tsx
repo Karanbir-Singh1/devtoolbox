@@ -1,14 +1,23 @@
+import type { Metadata } from "next";
 import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildMetadata } from "@/lib/seo";
 import { getAllToolsWithOverrides } from "@/lib/content-service";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ToolSearchDirectory } from "@/components/tools/ToolSearchDirectory";
 
-export const metadata = buildMetadata({
-  title: "All 33 Free Developer, Text & Productivity Tools",
-  description:
-    "Browse 33 free browser tools: JSON Formatter, JSON Validator, CSS Minifier, Percentage Calculator, Base64, Regex Tester, QR Code & Password Generators.",
-  path: "/tools",
-});
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: { q?: string };
+}): Promise<Metadata> {
+  const hasSearchQuery = Boolean(typeof searchParams.q === "string" && searchParams.q.trim());
+  return buildMetadata({
+    title: "All 33 Free Developer, Text & Productivity Tools",
+    description:
+      "Browse 33 free browser tools: JSON Formatter, JSON Validator, CSS Minifier, Percentage Calculator, Base64, Regex Tester, QR Code & Password Generators.",
+    path: "/tools",
+    noIndex: hasSearchQuery,
+  });
+}
 
 export default async function AllToolsPage({
   searchParams,

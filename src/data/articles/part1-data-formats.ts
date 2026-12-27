@@ -224,75 +224,132 @@ Want to test UTF-8 text, emojis, or URL-safe Base64 tokens right now? Try the [D
   },
   {
     slug: "how-url-encoding-works",
-    title: "How URL Encoding Works (Percent-Encoding Explained)",
-    seoTitle: "How URL Encoding Works: Percent-Encoding Guide",
+    title: "How URL Encoding Works (Percent-Encoding in JavaScript Explained)",
+    seoTitle: "Percent-Encoding in JavaScript: URL Encoding Guide",
     excerpt:
-      "Learn why spaces and symbols break URLs, how percent-encoding translates UTF-8 bytes, and when to use encodeURI versus encodeURIComponent.",
+      "Learn how percent-encoding works per RFC 3986, when to use encodeURIComponent vs encodeURI vs URLSearchParams in JavaScript, and how to avoid double-encoding bugs.",
     seoDescription:
-      "Understand RFC 3986 percent-encoding, why spaces become %20, UTF-8 multi-byte URLs, and when to use encodeURI vs encodeURIComponent in JavaScript.",
+      "Master percent-encoding in JavaScript and URLs (RFC 3986). Compare encodeURIComponent vs encodeURI vs URLSearchParams with working examples and common bug fixes.",
     category: "Data Formats & APIs",
     categorySlug: "data-formats-apis",
-    tags: ["URLs", "HTTP", "SEO", "Web Standards"],
+    tags: ["Percent-Encode", "URL Encoding", "JavaScript", "HTTP", "RFC 3986"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-10-25",
-    updatedAt: "2026-12-19",
-    readingTimeMin: 6,
-    featured: false,
+    updatedAt: "2026-12-27",
+    readingTimeMin: 8,
+    featured: true,
     relatedToolSlugs: ["url-encoder-decoder", "text-to-slug", "html-entity-encoder-decoder", "base64-encoder-decoder"],
     relatedArticleSlugs: [
       "base64-encoding-explained",
       "understanding-http-status-codes",
+      "what-is-rest-api",
       "how-apis-work",
     ],
-    content: `## Why Certain Characters Cannot Appear Raw in URLs
+    faqs: [
+      {
+        question: "What is the difference between encodeURI and encodeURIComponent in JavaScript?",
+        answer:
+          "encodeURIComponent() escapes structural URL delimiters such as ?, &, =, /, and : so it is safe for individual query parameter values or path segments. encodeURI() leaves those structural characters untouched and should only be used on a complete URL.",
+      },
+      {
+        question: "Why do spaces sometimes appear as %20 and sometimes as + in URLs?",
+        answer:
+          "RFC 3986 percent-encoding encodes spaces as %20 everywhere (including URL paths). The application/x-www-form-urlencoded format used by HTML forms and URLSearchParams encodes spaces as + inside query strings.",
+      },
+      {
+        question: "How do I avoid double percent-encoding (turning %20 into %2520)?",
+        answer:
+          "Always encode raw, unencoded values once at the boundary where you construct the URL—never pass an already-encoded URL string back into encodeURIComponent().",
+      },
+    ],
+    content: `## Why Certain Characters Must Be Percent-Encoded in URLs
 
 Look closely at a search URL in your browser address bar:
 
-\`https://example.com/search?q=json%20formatter%20%26%20validator\`
+\`https://www.devtool.quest/tools?q=json%20formatter%20%26%20validator\`
 
-Notice how spaces became \`%20\` and the ampersand \`&\` inside the query value became \`%26\`. That transformation is called **URL encoding** or **percent-encoding** (standardized in RFC 3986).
+Notice how spaces became \`%20\` and the ampersand \`&\` inside the query value became \`%26\`. That transformation is called **URL encoding** or **percent-encoding**, standardized in **RFC 3986**.
 
-URLs reserve specific characters to act as structural delimiters:
+URLs reserve specific ASCII characters as structural delimiters:
 
-- \`?\` starts the query string.
-- \`&\` separates key-value pairs.
-- \`=\` separates a parameter name from its value.
-- \`#\` introduces a client-side fragment identifier.
-- \`/\` separates path segments.
+| Character | Structural Role in a URL | Percent-Encoded Form |
+| --- | --- | --- |
+| \`?\` | Starts the query string | \`%3F\` |
+| \`&\` | Separates key-value query pairs | \`%26\` |
+| \`=\` | Separates a parameter name from its value | \`%3D\` |
+| \`#\` | Starts a client-side fragment identifier | \`%23\` |
+| \`/\` | Separates path segments | \`%2F\` |
+| \` \` (space) | Invalid raw character in URIs | \`%20\` (or \`+\` in form queries) |
 
-If a user searches for \`C++ & JavaScript\` and your code appends it raw as \`?q=C++ & JavaScript\`, the server assumes \`& JavaScript\` is a separate empty parameter and truncates the search term at the ampersand.
+If a user searches for \`C++ & JavaScript\` and your code builds \`?q=C++ & JavaScript\` without encoding, the server interprets \`& JavaScript\` as a separate empty parameter and truncates the search term at the ampersand.
 
-## How Percent-Encoding Represents Characters
+## How Percent-Encoding Converts UTF-8 Bytes
 
-Percent-encoding converts a character into its **UTF-8 byte sequence** and writes each byte as a \`%\` followed by two uppercase hexadecimal digits:
+Percent-encoding converts each character into its **UTF-8 byte sequence** and writes every byte as \`%\` followed by two uppercase hexadecimal digits:
 
 - Space (ASCII 32, hex \`0x20\`) → \`%20\`
 - Ampersand \`&\` (ASCII 38, hex \`0x26\`) → \`%26\`
 - Slash \`/\` (ASCII 47, hex \`0x2F\`) → \`%2F\`
 - Euro sign \`€\` (3 UTF-8 bytes: \`E2 82 AC\`) → \`%E2%82%AC\`
 
-Only **unreserved characters**—\`A–Z\`, \`a–z\`, \`0–9\`, hyphen \`-\`, underscore \`_\`, period \`.\`, and tilde \`~\`—are guaranteed never to need encoding.
+Only **unreserved characters**—\`A–Z\`, \`a–z\`, \`0–9\`, hyphen \`-\`, underscore \`_\`, period \`.\`, and tilde \`~\`—never require percent-encoding.
 
-## encodeURI vs. encodeURIComponent in JavaScript
+## Percent-Encoding in JavaScript: \`encodeURI\` vs. \`encodeURIComponent\` vs. \`URLSearchParams\`
 
-One of the most frequent bugs in frontend code is picking the wrong built-in encoder:
+| JavaScript API | Escapes \`? & = /\`? | Encodes Space As | Best Use Case |
+| --- | --- | --- | --- |
+| \`encodeURIComponent(str)\` | Yes | \`%20\` | Single query value, path segment, or nested redirect URL |
+| \`encodeURI(url)\` | No | \`%20\` | Escaping spaces/Unicode in a complete, already-structured URL |
+| \`new URLSearchParams({ ... })\` | Yes | \`+\` | Building multi-parameter query strings cleanly without string concatenation |
+
+### Incorrect vs. Corrected JavaScript Examples
 
 \`\`\`javascript
-const redirectUrl = "https://devtoolbox.example.com/tools?cat=text&sort=asc";
+const redirectUrl = "https://www.devtool.quest/tools?cat=text&sort=asc";
 
-// WRONG for query parameter values: leaves ? & = unencoded
-encodeURI(redirectUrl);
+// INCORRECT: encodeURI leaves ? & = unencoded, breaking the outer query string
+const brokenLink = "/login?next=" + encodeURI(redirectUrl);
 
-// RIGHT for query parameter values: escapes ?, &, =, :, /
+// CORRECT: encodeURIComponent escapes ?, &, =, :, and /
 const safeLink = "/login?next=" + encodeURIComponent(redirectUrl);
+
+// BEST for multiple query parameters: URL + URLSearchParams
+const apiUrl = new URL("https://api.example.com/v1/search");
+apiUrl.searchParams.set("q", "C++ & JavaScript");
+apiUrl.searchParams.set("page", "1");
+console.log(apiUrl.toString());
+// https://api.example.com/v1/search?q=C%2B%2B+%26+JavaScript&page=1
 \`\`\`
 
-Use **encodeURIComponent** whenever you encode a single query parameter value, path segment, or nested URL. Use **encodeURI** only when fixing an entire URL whose protocol, domain, and slashes should stay intact.
+### Strict RFC 3986 Percent-Encoding Helper in JavaScript
+
+JavaScript's \`encodeURIComponent()\` leaves \`!\`, \`'\`, \`(\`, \`)\`, and \`*\` unencoded. Some OAuth 1.0a and AWS SigV4 signing algorithms require encoding those five characters as well:
+
+\`\`\`javascript
+export function fixedEncodeURIComponent(str) {
+  return encodeURIComponent(str).replace(
+    /[!'()*]/g,
+    (c) => \`%\${c.charCodeAt(0).toString(16).toUpperCase()}\`
+  );
+}
+\`\`\`
+
+## Common Percent-Encoding Mistakes and Fixes
+
+- **Double-encoding (\`%2520\`):** Encoding a string twice turns \`%20\` into \`%2520\`. Always decode or inspect suspicious strings with our [URL Encoder & Decoder](/tools/url-encoder-decoder) before debugging backend routes.
+- **Unhandled \`URIError\` during decoding:** Calling \`decodeURIComponent("100%")\` throws \`URIError: URI malformed\` because \`%\` is not followed by two hex digits. Always wrap untrusted decode calls in \`try/catch\`.
+- **Confusing percent-encoding with HTML escaping:** Percent-encoding is for URLs, not HTML markup. When rendering decoded query values inside HTML, escape \`<\`, \`>\`, and \`&\` with our [HTML Entity Encoder & Decoder](/tools/html-entity-encoder-decoder).
 
 ## Percent-Encoding vs. SEO Slugs
 
-While percent-encoding ensures technical validity for query parameters and dynamic inputs, human-facing blog and tool URLs should avoid encoded symbols altogether. Using lowercase words separated by hyphens creates readable, shareable permalinks—something you can generate instantly with our [Text to Slug Converter](/tools/text-to-slug) or inspect using the [URL Encoder & Decoder](/tools/url-encoder-decoder).`,
+While percent-encoding keeps dynamic query parameters valid, human-facing blog and tool routes should use clean lowercase hyphenated slugs—generate them instantly with our [Text to Slug Converter](/tools/text-to-slug) and test full query strings with the [URL Encoder & Decoder](/tools/url-encoder-decoder).
+
+## Authoritative References
+
+- [RFC 3986 — Uniform Resource Identifier (URI): Generic Syntax](https://datatracker.ietf.org/doc/html/rfc3986)
+- [MDN Web Docs — encodeURIComponent()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent)
+- [MDN Web Docs — URLSearchParams](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams)`,
   },
   {
     slug: "how-to-validate-json-data",

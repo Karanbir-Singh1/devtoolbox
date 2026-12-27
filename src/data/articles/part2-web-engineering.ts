@@ -4,33 +4,57 @@ export const PART2_WEB_ENGINEERING_ARTICLES: Article[] = [
   {
     slug: "html-vs-css-vs-javascript",
     title: "HTML vs CSS vs JavaScript: How the Web Stack Works Together",
-    seoTitle: "HTML vs CSS vs JavaScript: Web Stack Explained",
+    seoTitle: "HTML vs CSS vs JavaScript: Complete Web Stack Guide",
     excerpt:
-      "A clear, practical breakdown of the three core web technologies—HTML structure, CSS presentation, and JavaScript behavior—with examples.",
+      "A clear, practical comparison of HTML, CSS, and JavaScript—how structure, layout, and interactivity combine in modern browsers with working code examples.",
     seoDescription:
-      "Compare HTML, CSS, and JavaScript with practical code examples. Learn how structure, styling, and interactivity work together to build fast websites.",
+      "Compare HTML, CSS, and JavaScript side by side with a full comparison table, working code examples, accessibility best practices, and free browser tools.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
-    tags: ["HTML", "CSS", "JavaScript", "Web Fundamentals"],
+    tags: ["HTML", "CSS", "JavaScript", "HTML CSS JavaScript", "Web Fundamentals"],
     authorName: "Clara Osei",
     authorRole: "Principal Frontend Engineer",
     publishedAt: "2026-10-28",
-    updatedAt: "2026-12-19",
-    readingTimeMin: 7,
+    updatedAt: "2026-12-27",
+    readingTimeMin: 8,
     featured: true,
     relatedToolSlugs: ["html-formatter", "css-minifier", "javascript-minifier", "html-entity-encoder-decoder"],
     relatedArticleSlugs: [
       "introduction-to-web-development",
       "javascript-fundamentals",
       "how-to-improve-website-performance",
+      "common-programming-mistakes",
+    ],
+    faqs: [
+      {
+        question: "Can you build a website with only HTML and CSS without JavaScript?",
+        answer:
+          "Yes. Static informational pages, portfolios, and documentation sites work cleanly with semantic HTML and modern CSS (Flexbox, Grid, media queries, and :hover/:focus states). JavaScript is only required when you need dynamic client-side state, API fetching, or interactive utilities.",
+      },
+      {
+        question: "In what order should beginners learn HTML, CSS, and JavaScript?",
+        answer:
+          "Learn semantic HTML first (structure and accessibility), then CSS (box model, Flexbox, Grid, and responsive layouts), and then JavaScript (DOM events, fetch API, and asynchronous logic).",
+      },
+      {
+        question: "Why does CSS block rendering while JavaScript can be deferred?",
+        answer:
+          "Browsers wait for stylesheets to build the CSSOM so users do not see an unstyled flash of content. External scripts using the defer attribute download in parallel and execute after HTML parsing completes.",
+      },
     ],
     content: `## The Three Pillars of Every Web Page
 
-Every website you open—from a simple personal blog to a full-featured browser workspace—relies on three foundational browser technologies working in harmony: **HTML**, **CSS**, and **JavaScript**. Understanding the responsibility of each layer makes it dramatically easier to debug layout bugs, improve accessibility, and keep codebases maintainable.
+Every website you open—from a simple personal blog to a full-featured browser workspace—relies on three foundational browser technologies working in harmony: **HTML**, **CSS**, and **JavaScript**. Understanding the exact responsibility of each layer makes it dramatically easier to debug layout issues, improve accessibility, and keep Core Web Vitals fast.
 
-## 1. HTML: Structure and Meaning
+| Layer | Full Name | Core Responsibility | Browser Tree / Engine | DevToolBox Utility |
+| --- | --- | --- | --- | --- |
+| **HTML** | HyperText Markup Language | Document structure, landmarks, headings, links, forms | Parses into the **DOM** | [HTML Formatter](/tools/html-formatter) |
+| **CSS** | Cascading Style Sheets | Colors, typography, Flexbox/Grid layouts, responsive themes | Parses into the **CSSOM** | [CSS Minifier](/tools/css-minifier) |
+| **JavaScript** | ECMAScript (JS) | Interactivity, DOM events, validation, \`fetch()\` API calls | Runs on the **JS Engine** (V8/SpiderMonkey) | [JavaScript Minifier](/tools/javascript-minifier) |
 
-**HTML (HyperText Markup Language)** defines *what* content exists on the page and *what role* each piece plays. Semantic HTML tags tell browsers, screen readers, and search engines whether a block is a heading (\`<h1>\`), navigation bar (\`<nav>\`), article body (\`<article>\`), button (\`<button>\`), or data table (\`<table>\`).
+## 1. HTML: Semantic Structure and Meaning
+
+**HTML** defines *what* content exists on the page and *what role* each element plays. Semantic tags (\`<header>\`, \`<main>\`, \`<article>\`, \`<nav>\`, \`<button>\`, \`<table>\`) give browsers, screen readers, and Google's crawler unambiguous structure before any styling loads.
 
 \`\`\`html
 <article class="tip-card">
@@ -40,40 +64,63 @@ Every website you open—from a simple personal blog to a full-featured browser 
 </article>
 \`\`\`
 
-Keep your markup clean and consistently indented using the [DevToolBox HTML Formatter](/tools/html-formatter).
+Clean up nested or minified templates locally using our [Free Online HTML Formatter](/tools/html-formatter).
 
 ## 2. CSS: Layout, Typography, and Visual Design
 
-**CSS (Cascading Style Sheets)** controls *how* HTML elements look across screen sizes and themes: colors, fonts, spacing, Flexbox and Grid layouts, responsive breakpoints, and dark mode variables.
+**CSS** controls *how* HTML elements look across desktop, tablet, and mobile viewports: colors, dark/light custom properties (\`--var\`), Flexbox and CSS Grid layouts, spacing, and transitions.
 
 \`\`\`css
 .tip-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: #141419;
+  color: #f5f5f7;
+  border: 1px solid #27272f;
   border-radius: 12px;
   padding: 20px;
 }
+
+.tip-card button:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
 \`\`\`
 
-Because stylesheets block initial page rendering until downloaded, optimizing them matters. For production builds or inline critical styles, you can trim file size with our [CSS Minifier](/tools/css-minifier).
+Because stylesheets are render-blocking, shrinking production CSS with our [CSS Minifier](/tools/css-minifier) directly improves First Contentful Paint (see our [Website Performance Guide](/blog/how-to-improve-website-performance)).
 
-## 3. JavaScript: Interactivity and Dynamic State
+## 3. JavaScript: Interactivity and Dynamic Behavior
 
-**JavaScript** adds *behavior*—responding to clicks, validating forms, updating DOM state, fetching API data, or running browser-side calculations like JSON formatting and password generation without reloading the page.
+**JavaScript** brings pages to life—responding to clicks, validating forms, running client-side tools (like JSON validation or percentage math), and calling REST APIs with \`fetch()\`.
 
 \`\`\`javascript
-document.getElementById("save-btn")?.addEventListener("click", () => {
-  console.log("Tip saved locally!");
+const saveButton = document.getElementById("save-btn");
+
+saveButton?.addEventListener("click", () => {
+  saveButton.textContent = "Saved!";
+  saveButton.setAttribute("aria-pressed", "true");
 });
 \`\`\`
 
-When shipping standalone scripts, trimming comments and extra whitespace with the [JavaScript Minifier](/tools/javascript-minifier) helps keep payloads lean.
+For standalone scripts or embeds, compress comments and whitespace safely with our [JavaScript Minifier](/tools/javascript-minifier).
 
-## How to Decide Which Layer Handles a Task
+## Common Layer Mistakes (Incorrect vs. Corrected)
+
+\`\`\`html
+<!-- INCORRECT: clickable div breaks keyboard Tab/Enter and screen readers -->
+<div class="btn" onclick="submitForm()">Submit</div>
+
+<!-- CORRECT: native button works with keyboard, focus rings, and ARIA out of the box -->
+<button type="submit" class="btn">Submit</button>
+\`\`\`
 
 - **Need structure, headings, or links?** Use **HTML**.
-- **Need hover states, responsive columns, or spacing?** Prefer **CSS** instead of JavaScript layout math.
-- **Need form validation, clipboard copy, or dynamic calculations?** Use **JavaScript**.`,
+- **Need hover states, responsive columns, or dark mode?** Prefer **CSS** over JavaScript layout math.
+- **Need form validation, clipboard copy, or API requests?** Use **JavaScript**.
+
+## Authoritative References
+
+- [MDN Web Docs — HTML: HyperText Markup Language](https://developer.mozilla.org/en-US/docs/Web/HTML)
+- [MDN Web Docs — CSS: Cascading Style Sheets](https://developer.mozilla.org/en-US/docs/Web/CSS)
+- [MDN Web Docs — JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)`,
   },
   {
     slug: "javascript-fundamentals",
@@ -201,53 +248,117 @@ Great web developers think about keyboard navigation, color contrast, descriptiv
   {
     slug: "frontend-vs-backend-development",
     title: "Frontend vs Backend Development: Responsibilities, Tools, and How They Connect",
-    seoTitle: "Frontend vs Backend: Roles, Stack & Security",
+    seoTitle: "Frontend vs Backend Development: Roles & Stack Guide",
     excerpt:
-      "Compare frontend and backend engineering—languages, security boundaries, performance concerns, and how full-stack frameworks bridge both.",
+      "Compare frontend and backend engineering—languages, security boundaries, performance concerns, APIs, and how full-stack frameworks bridge both layers.",
     seoDescription:
-      "Compare frontend vs backend development: responsibilities, tech stacks, security boundaries, APIs, and how full-stack frameworks connect both layers.",
+      "Compare frontend vs backend development with a complete comparison table, real API request-response examples, security boundaries, and full-stack career tips.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
-    tags: ["Frontend", "Backend", "Architecture", "Full-Stack"],
+    tags: ["Frontend", "Backend", "Architecture", "Full-Stack", "Web Development"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-11-07",
-    updatedAt: "2026-12-19",
-    readingTimeMin: 7,
+    updatedAt: "2026-12-27",
+    readingTimeMin: 8,
     featured: false,
     relatedToolSlugs: ["json-formatter", "css-minifier", "sha-hash-generator", "password-generator"],
     relatedArticleSlugs: [
       "introduction-to-web-development",
       "how-apis-work",
+      "what-is-rest-api",
       "introduction-to-sql",
     ],
-    content: `## Two Halves of One Application
+    faqs: [
+      {
+        question: "Which is easier to learn first: frontend or backend development?",
+        answer:
+          "Many beginners start with frontend (HTML, CSS, JavaScript) because changes appear immediately in the browser. Developers who enjoy databases, APIs, and system logic often prefer starting with backend (Node.js, Python, or SQL). Learning HTTP and JSON bridges both.",
+      },
+      {
+        question: "Why can't frontend validation replace backend validation?",
+        answer:
+          "Browser code runs on the user's device, where anyone can open DevTools or send a direct cURL request bypassing UI checks. Frontend validation improves UX; backend validation enforces security and data integrity.",
+      },
+      {
+        question: "How do frontend and backend applications communicate?",
+        answer:
+          "They exchange structured data—most commonly JSON—over HTTP/HTTPS using REST APIs, GraphQL, or Server Actions.",
+      },
+    ],
+    content: `## Two Halves of One Modern Web Application
 
-Modern web applications split work cleanly between the **frontend** (code running inside the user's browser) and the **backend** (code running on controlled servers). Each side has distinct priorities, constraints, and failure modes.
+Every interactive web application splits responsibilities cleanly between the **frontend** (code running inside the user's browser) and the **backend** (code running on controlled servers or serverless functions). Understanding how both halves interact prevents security leaks, slow page loads, and fragile integrations.
 
-## What Frontend Engineers Focus On
+| Dimension | Frontend Development | Backend Development |
+| --- | --- | --- |
+| **Execution Environment** | User's browser (Chrome, Safari, Firefox, mobile) | Controlled servers, containers, or serverless functions |
+| **Core Languages** | HTML, CSS, JavaScript, TypeScript | TypeScript/Node.js, Python, Go, Java, C#, Rust, SQL |
+| **Primary Concerns** | Accessibility, responsive layout, Core Web Vitals, UX | Auth, authorization, database integrity, rate limiting, scaling |
+| **Data Storage** | \`localStorage\`, IndexedDB, cookies (untrusted) | PostgreSQL, MySQL, Redis, object storage (trusted) |
+| **Optimization Tools** | [HTML Formatter](/tools/html-formatter), [CSS Minifier](/tools/css-minifier) | [JSON Validator](/tools/json-validator), [SHA Hash Generator](/tools/sha-hash-generator) |
 
-The frontend owns everything the user sees and interacts with:
+## What Frontend Engineers Own
 
-- **User Interface & Responsiveness:** Rendering accessible layouts across phones, tablets, and wide monitors.
-- **Client State & Interactivity:** Handling forms, search filters, theme toggles, and browser-side tools.
-- **Web Performance:** Minimizing JavaScript bundle weight, optimizing images, and keeping Core Web Vitals healthy.
-- **Tech Stack:** HTML, CSS, Tailwind CSS, TypeScript, React, Next.js.
+The frontend owns everything the visitor sees, reads, and interacts with:
 
-## What Backend Engineers Focus On
+- **Semantic Markup & Accessibility:** Landmarks, keyboard navigation, contrast ratios, and screen-reader labels.
+- **Responsive Design & Client State:** Mobile-first CSS Grid/Flexbox layouts, interactive forms, and local browser utilities.
+- **Loading Performance:** Keeping JavaScript bundles lean, reserving space to prevent layout shifts (CLS), and minifying stylesheets (see our [Website Performance Guide](/blog/how-to-improve-website-performance)).
 
-The backend owns data integrity, authorization, and system integration:
+## What Backend Engineers Own
 
-- **Business Logic & Validation:** Enforcing rules that cannot be trusted to client browsers (since users can inspect and modify browser code).
-- **Databases & Persistence:** Designing relational schemas in PostgreSQL, indexing queries, and running migrations with ORMs like Prisma.
-- **Authentication & Secrets:** Managing API keys, password hashes, rate limits, and session tokens safely away from client bundles.
-- **Tech Stack:** Node.js, Python, Go, Java, PostgreSQL, Redis, REST/GraphQL APIs.
+The backend owns data durability, identity, and system-to-system reliability:
 
-## Where the Security Boundary Lies
+- **Schema Validation & Business Rules:** Validating every incoming JSON body before touching the database.
+- **Databases & Persistence:** Modeling relational tables, B-tree indexes, and ACID transactions (see [Introduction to SQL](/blog/introduction-to-sql)).
+- **Authentication & Secret Management:** Hashing passwords with Argon2id/bcrypt, signing session tokens, and keeping API keys strictly server-side.
 
-> Never rely solely on frontend validation or hidden UI buttons for security. Any secret or check shipped to the browser is visible to anyone opening DevTools.
+## How Frontend and Backend Connect Over HTTP
 
-Always enforce authentication, rate limiting, and schema validation (e.g., via Zod) inside server routes, while keeping browser-side utilities free of unnecessary server uploads.`,
+Here is a complete round-trip between a React frontend and a Next.js API route:
+
+\`\`\`typescript
+// Frontend: sends validated form data to backend API
+const res = await fetch("/api/contact", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ name: "Maya", email: "maya@example.com", message: "Hello!" }),
+});
+if (!res.ok) throw new Error(\`Request failed: HTTP \${res.status}\`);
+const result = await res.json();
+\`\`\`
+
+\`\`\`typescript
+// Backend (Next.js Route Handler): validates input & never trusts raw client data
+import { NextResponse } from "next/server";
+import { z } from "zod";
+
+const ContactSchema = z.object({
+  name: z.string().min(2).max(100),
+  email: z.string().email(),
+  message: z.string().min(10).max(2000),
+});
+
+export async function POST(request: Request) {
+  const parsed = ContactSchema.safeParse(await request.json());
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid input" }, { status: 400 });
+  }
+  return NextResponse.json({ ok: true }, { status: 201 });
+}
+\`\`\`
+
+## The Critical Security Boundary
+
+> **Rule of thumb:** Never rely solely on frontend validation or hidden UI buttons for security. Anything sent to the browser—including \`NEXT_PUBLIC_\` environment variables—is visible to anyone opening DevTools.
+
+Inspect API payloads locally with our [JSON Formatter](/tools/json-formatter) and continue with our [How to Use a REST API Guide](/blog/what-is-rest-api) and [HTTP Status Codes Guide](/blog/understanding-http-status-codes).
+
+## Authoritative References
+
+- [MDN Web Docs — Client-Server Overview](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview)
+- [OWASP Cheat Sheet Series — Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)`,
   },
   {
     slug: "how-apis-work",
@@ -341,18 +452,18 @@ Ready to send real \`GET\`, \`POST\`, \`PATCH\`, and \`DELETE\` requests with Ja
   {
     slug: "what-is-rest-api",
     title: "How to Use a REST API: Beginner's Guide with Examples",
-    seoTitle: "How to Use a REST API: Step-by-Step Examples",
+    seoTitle: "How to Use REST APIs: Step-by-Step Guide with Examples",
     excerpt:
       "Learn what a REST API is and how to call one step by step using GET, POST, PUT, PATCH, and DELETE with JavaScript fetch, cURL, Python, headers, JSON payloads, and status codes.",
     seoDescription:
-      "Learn how to use a REST API step by step with an interactive request builder, JavaScript fetch, cURL & Python examples, HTTP methods, auth, and JSON.",
+      "Step-by-step REST API tutorial with an interactive request builder, JavaScript fetch, cURL & Python examples, HTTP methods, auth headers, and JSON payloads.",
     category: "Data Formats & APIs",
     categorySlug: "data-formats-apis",
-    tags: ["REST API", "How to Use REST API", "APIs", "HTTP", "JavaScript", "cURL"],
+    tags: ["REST API", "How to Use REST API", "REST API Tutorial", "APIs", "HTTP", "JavaScript", "cURL"],
     authorName: "Arjun Mehta",
     authorRole: "Staff Backend Engineer",
     publishedAt: "2026-11-12",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-27",
     readingTimeMin: 11,
     featured: true,
     relatedToolSlugs: [
@@ -576,18 +687,18 @@ Production REST APIs rarely return 100,000 rows in one response. Expect query pa
   {
     slug: "understanding-http-status-codes",
     title: "HTTP Status Codes Explained: 2xx, 3xx, 4xx & 5xx Guide",
-    seoTitle: "HTTP Status Codes: 2xx, 3xx, 4xx & 5xx Guide",
+    seoTitle: "HTTP Status Codes Explained: Complete Developer Guide",
     excerpt:
       "Complete reference to HTTP status codes—1xx informational, 2xx success, 3xx redirection (not always errors), 4xx client errors, and 5xx server errors—with an interactive lookup, tables, and SEO impact.",
     seoDescription:
-      "Interactive guide to 2xx, 3xx, 4xx, and 5xx HTTP status codes. Compare 200 vs 201 vs 204, 301 vs 302 vs 307 vs 308 redirects, and fix API & SEO errors.",
+      "Complete developer guide to 1xx, 2xx, 3xx, 4xx, and 5xx HTTP status codes. Compare 200 vs 201 vs 204, 301 vs 302 vs 308 redirects, and fix API & SEO issues.",
     category: "Web Engineering",
     categorySlug: "web-engineering",
     tags: ["HTTP Status Codes", "2xx Status Code", "3xx Status Code", "4xx", "5xx", "SEO", "REST API"],
     authorName: "Elena Novak",
     authorRole: "Security & Platform Architect",
     publishedAt: "2026-11-15",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-27",
     readingTimeMin: 12,
     featured: true,
     relatedToolSlugs: ["url-encoder-decoder", "json-formatter", "json-validator", "json-schema-validator"],

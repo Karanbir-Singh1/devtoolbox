@@ -1,15 +1,29 @@
+import type { Metadata } from "next";
 import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildMetadata } from "@/lib/seo";
 import { getAllArticleCategories, getAllArticles } from "@/lib/content-service";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { BlogDirectory } from "@/components/blog/BlogDirectory";
 import { AdSlot } from "@/components/ads/AdSlot";
 
-export const metadata = buildMetadata({
-  title: "Developer Blog — REST API, HTTP & JSON Guides",
-  description:
-    "Read 20 practical engineering guides on REST APIs, HTTP status codes (2xx, 3xx, 4xx, 5xx), JSON validation, CSS minification, SQL, Git, and web speed.",
-  path: "/blog",
-});
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: { q?: string; category?: string };
+}): Promise<Metadata> {
+  const hasFilterParam = Boolean(
+    (typeof searchParams.q === "string" && searchParams.q.trim()) ||
+      (typeof searchParams.category === "string" &&
+        searchParams.category.trim() &&
+        searchParams.category !== "all")
+  );
+  return buildMetadata({
+    title: "Developer Blog — REST API, HTTP & JSON Guides",
+    description:
+      "Read 20 practical engineering guides on REST APIs, HTTP status codes (2xx, 3xx, 4xx, 5xx), JSON validation, CSS minification, SQL, Git, and web speed.",
+    path: "/blog",
+    noIndex: hasFilterParam,
+  });
+}
 
 export default async function BlogPage({
   searchParams,
