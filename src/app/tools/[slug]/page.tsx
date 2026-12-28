@@ -384,6 +384,10 @@ export default async function ToolDetailPage({
           <FaqAccordion items={tool.faqs} />
         </section>
 
+        <div className="my-10">
+          <AdSlot placement="end-of-content" />
+        </div>
+
         {/* Related Tools */}
         {relatedTools.length > 0 && (
           <section aria-labelledby="related-tools-heading" className="mt-12">

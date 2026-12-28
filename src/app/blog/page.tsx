@@ -95,6 +95,8 @@ export default async function BlogPage({
           initialQuery={initialQuery}
           initialCategory={initialCategory}
         />
+
+        <AdSlot placement="end-of-content" />
       </div>
     </div>
   );

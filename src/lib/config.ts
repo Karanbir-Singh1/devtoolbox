@@ -79,6 +79,7 @@ export const siteConfig = {
     enabled: process.env.NEXT_PUBLIC_ADSTERRA_ENABLED === "true",
     displayEnabled: process.env.NEXT_PUBLIC_ADSTERRA_DISPLAY_ENABLED === "true",
     nativeEnabled: process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_ENABLED === "true",
+    smartlinkEnabled: process.env.NEXT_PUBLIC_ADSTERRA_SMARTLINK_ENABLED !== "false",
     popunderEnabled: process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_ENABLED === "true",
     socialBarEnabled: process.env.NEXT_PUBLIC_ADSTERRA_SOCIAL_BAR_ENABLED === "true",
     showDevPlaceholders:

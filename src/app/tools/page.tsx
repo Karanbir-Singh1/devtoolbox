@@ -3,6 +3,7 @@ import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildMetadata } from 
 import { getAllToolsWithOverrides } from "@/lib/content-service";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ToolSearchDirectory } from "@/components/tools/ToolSearchDirectory";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 export async function generateMetadata({
   searchParams,
@@ -72,8 +73,10 @@ export default async function AllToolsPage({
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+        <AdSlot placement="header" />
         <ToolSearchDirectory tools={tools} initialQuery={initialQuery} />
+        <AdSlot placement="end-of-content" />
       </div>
     </div>
   );

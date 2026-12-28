@@ -32,6 +32,7 @@ import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { ToolCard } from "@/components/tools/ToolCard";
 import { ArticleCard } from "@/components/blog/ArticleCard";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { AdsterraSmartlink } from "@/components/ads/AdsterraSmartlink";
 import { ToolIcon } from "@/components/icons/ToolIcon";
 import { Reveal, SpotlightCard } from "@/components/motion/MotionPrimitives";
 
@@ -762,6 +763,7 @@ export default async function HomePage() {
         )}
 
         <AdSlot placement="end-of-content" />
+        <AdsterraSmartlink />
 
         {/* G. Dramatic Minimal Final CTA */}
         <Reveal>

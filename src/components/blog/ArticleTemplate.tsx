@@ -8,6 +8,7 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdsterraPopunder } from "@/components/ads/AdsterraPopunder";
+import { AdsterraSmartlink } from "@/components/ads/AdsterraSmartlink";
 import { AdsterraSocialBar } from "@/components/ads/AdsterraSocialBar";
 import { ArticleCard } from "@/components/blog/ArticleCard";
 import {
@@ -195,6 +196,7 @@ export function ArticleTemplate({
           </div>
 
           <AdSlot placement="end-of-content" />
+          <AdsterraSmartlink />
 
           {relatedArticles.length > 0 && (
             <section aria-labelledby="related-articles-heading" className="mt-12">
@@ -240,7 +242,7 @@ export function ArticleTemplate({
           )}
 
           <div className="hidden lg:block sticky top-24">
-            <AdSlot placement="sidebar" />
+            <AdSlot placement={wordCount >= 450 ? "sidebar" : "sidebar-short"} />
           </div>
         </aside>
       </div>

@@ -16,6 +16,7 @@ export interface AdConsentState {
   isEditorialExperimentEligible: boolean;
   canLoadDisplayAds: boolean;
   canLoadNativeAds: boolean;
+  canLoadSmartlink: boolean;
   canLoadPopunder: boolean;
   canLoadSocialBar: boolean;
   openConsentSettings: () => void;
@@ -43,6 +44,7 @@ export function useAdConsent(): AdConsentState {
     isEditorialExperimentEligible,
     canLoadDisplayAds: adsterraMaster && siteConfig.adsterra.displayEnabled,
     canLoadNativeAds: adsterraMaster && siteConfig.adsterra.nativeEnabled,
+    canLoadSmartlink: adsterraMaster && siteConfig.adsterra.smartlinkEnabled,
     canLoadPopunder:
       adsterraMaster &&
       isEditorialExperimentEligible &&

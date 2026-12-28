@@ -12,24 +12,30 @@ import { cn } from "@/lib/utils";
 
 interface AdsterraBannerProps {
   unit: AdsterraBannerUnitId;
+  /** Defer script injection via IntersectionObserver for below-the-fold placements */
+  lazy?: boolean;
   className?: string;
 }
 
 /**
- * Production Adsterra Display Banner component supporting all 4 official units:
+ * Production Adsterra Display Banner component supporting all 6 official units:
+ * - sidebar160x300 (160x300)
  * - sidebar160x600 (160x600)
  * - rectangle300x250 (300x250)
  * - mobile320x50 (320x50)
+ * - tablet468x60 (468x60)
  * - leaderboard728x90 (728x90)
  *
  * Uses a serialized global `atOptions` queue so multiple banners on the same page
- * initialize in strict synchronous order without key/dimension collisions, and runs
- * exclusively on client-side non-sensitive content routes after user consent.
+ * initialize in strict synchronous order without collisions, reserves exact dimensions
+ * to prevent CLS, and optionally defers below-the-fold script loading via IntersectionObserver.
  */
-export function AdsterraBanner({ unit, className }: AdsterraBannerProps) {
+export function AdsterraBanner({ unit, lazy = false, className }: AdsterraBannerProps) {
   const { pathname, canLoadDisplayAds, isRouteEligible } = useAdConsent();
   const [mounted, setMounted] = useState(false);
+  const [inView, setInView] = useState(!lazy);
   const [failed, setFailed] = useState(false);
+  const asideRef = useRef<HTMLElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
 
   const spec = ADSTERRA_BANNER_UNITS[unit];
@@ -39,7 +45,35 @@ export function AdsterraBanner({ unit, className }: AdsterraBannerProps) {
   }, []);
 
   useEffect(() => {
-    if (!mounted || !canLoadDisplayAds || !isRouteEligible) return;
+    if (!lazy) {
+      setInView(true);
+      return;
+    }
+    setInView(false);
+  }, [lazy, pathname]);
+
+  useEffect(() => {
+    if (!mounted || !lazy || inView || !canLoadDisplayAds || !isRouteEligible) return;
+    const el = asideRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [canLoadDisplayAds, inView, isRouteEligible, lazy, mounted]);
+
+  useEffect(() => {
+    if (!mounted || !canLoadDisplayAds || !isRouteEligible || !inView) return;
     const container = slotRef.current;
     if (!container) return;
 
@@ -58,7 +92,7 @@ export function AdsterraBanner({ unit, className }: AdsterraBannerProps) {
         container.innerHTML = "";
       }
     };
-  }, [canLoadDisplayAds, isRouteEligible, mounted, pathname, spec]);
+  }, [canLoadDisplayAds, inView, isRouteEligible, mounted, pathname, spec]);
 
   if (!mounted || !isRouteEligible) {
     return null;
@@ -89,6 +123,7 @@ export function AdsterraBanner({ unit, className }: AdsterraBannerProps) {
 
   return (
     <aside
+      ref={asideRef}
       aria-label="Advertisement"
       className={cn(
         "my-6 flex flex-col items-center justify-center overflow-hidden rounded-xl border border-border bg-secondary/35 px-3 py-3 text-center",

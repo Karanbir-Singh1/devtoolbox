@@ -1,7 +1,9 @@
 export type AdsterraBannerUnitId =
+  | "sidebar160x300"
   | "sidebar160x600"
   | "rectangle300x250"
   | "mobile320x50"
+  | "tablet468x60"
   | "leaderboard728x90";
 
 export interface AdsterraBannerUnit {
@@ -14,6 +16,14 @@ export interface AdsterraBannerUnit {
 }
 
 export const ADSTERRA_BANNER_UNITS: Record<AdsterraBannerUnitId, AdsterraBannerUnit> = {
+  sidebar160x300: {
+    id: "sidebar160x300",
+    label: "Desktop Sidebar 160×300",
+    key: "424e004f85f3e7a3233ec4fbb225a45b",
+    width: 160,
+    height: 300,
+    scriptUrl: "https://bauval.org/22/424e004f85f3e7a3233ec4fbb225a45b",
+  },
   sidebar160x600: {
     id: "sidebar160x600",
     label: "Desktop Sidebar 160×600",
@@ -38,6 +48,14 @@ export const ADSTERRA_BANNER_UNITS: Record<AdsterraBannerUnitId, AdsterraBannerU
     height: 50,
     scriptUrl: "https://bauval.org/22/362ffe3f7ab2c5894be01bb631a251c6",
   },
+  tablet468x60: {
+    id: "tablet468x60",
+    label: "Tablet Banner 468×60",
+    key: "eb2ccc55654eeca6f3f4e1875e2f6c49",
+    width: 468,
+    height: 60,
+    scriptUrl: "https://bauval.org/22/eb2ccc55654eeca6f3f4e1875e2f6c49",
+  },
   leaderboard728x90: {
     id: "leaderboard728x90",
     label: "Desktop Leaderboard 728×90",
@@ -55,6 +73,11 @@ export const ADSTERRA_NATIVE_UNIT = {
   minHeight: 250,
 } as const;
 
+export const ADSTERRA_SMARTLINK_UNIT = {
+  label: "Sponsored Resource",
+  href: "https://araplhn.org/4/4b4f4969d0c7365b0401f005aa66e2c7",
+} as const;
+
 export const ADSTERRA_POPUNDER_UNIT = {
   label: "Popunder",
   scriptId: "adsterra-popunder-script",
@@ -68,18 +91,13 @@ export const ADSTERRA_SOCIAL_BAR_UNIT = {
 } as const;
 
 /**
- * Allowlist of non-sensitive routes eligible for third-party advertising scripts.
+ * Allowlist of non-sensitive routes eligible for third-party advertising.
  *
- * Security rationale:
- * Adsterra's official banner and Native Banner scripts require first-party document
- * context (cookies/origin) to render without sandbox SecurityError. Because we must
- * NOT combine `allow-scripts` + `allow-same-origin` on same-origin srcdoc iframes,
- * we enforce isolation at the route boundary:
- * - Advertising is ENABLED on editorial content pages, directories, and pure math/date
- *   calculators that never accept confidential code, tokens, or credentials.
- * - Advertising is STRICTLY DISABLED on all sensitive developer/code/text/security tools
- *   (JSON, Base64, Password, SHA, UUID, URL, Regex, Diff, XML, HTML/CSS/JS, Markdown, etc.)
- *   and on all legal, contact, about, sitemap, and admin pages.
+ * Security & Quality Rationale:
+ * - Enabled on editorial content pages, directories, and pure math/date calculators.
+ * - Strictly disabled on all sensitive developer/code/text/security tools (JSON, Base64,
+ *   Password, SHA, UUID, URL, Regex, Diff, XML, HTML/CSS/JS, Markdown, etc.) and on all
+ *   legal, contact, about, sitemap, admin, and error/404 pages.
  */
 export const AD_ELIGIBLE_EXACT_PATHS = new Set<string>([
   "/",

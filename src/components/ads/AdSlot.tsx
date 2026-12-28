@@ -7,7 +7,12 @@ import { useConsent } from "@/components/consent/ConsentManager";
 import { ResponsiveAd, type ResponsiveAdVariant } from "@/components/ads/ResponsiveAd";
 import { cn } from "@/lib/utils";
 
-export type AdPlacement = "header" | "sidebar" | "in-content" | "end-of-content";
+export type AdPlacement =
+  | "header"
+  | "sidebar"
+  | "sidebar-short"
+  | "in-content"
+  | "end-of-content";
 
 interface AdSlotProps {
   placement: AdPlacement;
@@ -29,6 +34,11 @@ const placementConfig: Record<
     minHeightClass: "min-h-[250px]",
     format: "rectangle",
   },
+  "sidebar-short": {
+    label: "Compact Desktop Sidebar Placement",
+    minHeightClass: "min-h-[250px]",
+    format: "rectangle",
+  },
   "in-content": {
     label: "In-Article Placement",
     minHeightClass: "min-h-[120px]",
@@ -46,6 +56,7 @@ function resolveEnvSlot(placement: AdPlacement): string {
     case "header":
       return siteConfig.adsense.slots.header;
     case "sidebar":
+    case "sidebar-short":
       return siteConfig.adsense.slots.sidebar;
     case "in-content":
       return siteConfig.adsense.slots.inContent;
@@ -84,6 +95,8 @@ function resolveResponsiveVariant(placement: AdPlacement): ResponsiveAdVariant {
       return "leaderboard-mobile";
     case "sidebar":
       return "desktop-sidebar";
+    case "sidebar-short":
+      return "desktop-sidebar-short";
     case "in-content":
       return "rectangle";
     case "end-of-content":
